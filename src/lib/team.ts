@@ -1,3 +1,8 @@
+import { unstable_cache } from "next/cache";
+import { isDatabaseConfigured, prisma } from "@/lib/prisma";
+
+export const TEAM_MEMBERS_CACHE_TAG = "team-members";
+
 export interface TeamMemberItem {
   id: string;
   fullName: string;
@@ -66,10 +71,43 @@ export const DEV_PREVIEW_TEAM_MEMBERS: TeamMemberItem[] = [
   },
 ];
 
+const fetchCachedTeamMembers = unstable_cache(
+  async (): Promise<TeamMemberItem[]> => {
+    const rows = await prisma.teamMember.findMany({
+      orderBy: [{ order: "asc" }, { createdAt: "asc" }],
+      select: {
+        id: true,
+        fullName: true,
+        role: true,
+        bio: true,
+        photoUrl: true,
+        linkedin: true,
+        github: true,
+        order: true,
+      },
+    });
+    return rows;
+  },
+  ["team-members-list"],
+  {
+    tags: [TEAM_MEMBERS_CACHE_TAG],
+    revalidate: 60,
+  },
+);
+
 /**
- * Phase 2 stub: returns an empty array until Phase 3 connects this to Prisma.
- * Never returns DEV_PREVIEW_TEAM_MEMBERS in production.
+ * Loads Team 15 members from Postgres ordered by `order` with Next.js cache tag
+ * `team-members`. Returns `[]` gracefully if DATABASE_URL is missing or DB is unreachable.
  */
 export async function getTeamMembers(): Promise<TeamMemberItem[]> {
-  return [];
+  if (!isDatabaseConfigured()) {
+    return [];
+  }
+
+  try {
+    return await fetchCachedTeamMembers();
+  } catch (error) {
+    console.error("[team] Failed to load TeamMember records from Prisma:", error);
+    return [];
+  }
 }
