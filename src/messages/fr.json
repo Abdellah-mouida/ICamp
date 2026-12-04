@@ -4,19 +4,239 @@
     "demoBadge": "Démo / données fictives",
     "tagline": "Banque virtuelle protégée par IA — adoptez le bon réflexe avant d'agir."
   },
+  "nav": {
+    "problem": "Le risque",
+    "solution": "Réflexe",
+    "features": "Bouclier",
+    "demo": "Tester l'IA",
+    "team": "Équipe 15",
+    "tryDemo": "Essayer la démo",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
+  },
+  "hero": {
+    "eyebrow": "iCamp · IA & Cybersécurité · Équipe 15",
+    "headline": "Arrêtez. Vérifiez. Signalez. Avant d'agir.",
+    "subheadline": "Wafa Shield est une banque virtuelle de démonstration dotée d'un bouclier IA qui repère les tentatives d'arnaque, explique le danger en clair et vous guide vers le bon réflexe.",
+    "primaryCta": "Essayer l'analyse en direct",
+    "secondaryCta": "Voir comment ça marche",
+    "mockTitle": "Analyse en direct · Aperçu",
+    "mockChannel": "SMS suspect détecté",
+    "mockMessage": "URGENT : Votre carte bancaire est bloquée. Validez votre code OTP ici : https://wafa-verif-secure.xyz",
+    "mockFlags": {
+      "urgency": "Fausse urgence",
+      "otp": "Demande de code OTP",
+      "link": "Lien frauduleux"
+    },
+    "mockRiskLabel": "Dangereux",
+    "floatingCardOneTitle": "Protection pré-virement",
+    "floatingCardOneValue": "Blocage avant validation",
+    "floatingCardTwoTitle": "Données masquées",
+    "floatingCardTwoValue": "PII anonymisées avant IA"
+  },
+  "problem": {
+    "eyebrow": "Le problème",
+    "title": "En 90 secondes, une manipulation bien rodée pousse à agir trop vite.",
+    "subtitle": "Les fraudeurs exploitent la peur, l'urgence ou un faux conseiller bancaire pour contourner votre vigilance avant même que vous ne raccrochiez.",
+    "stats": {
+      "speedValue": 90,
+      "speedSuffix": "s",
+      "speedLabel": "Temps moyen d'une attaque par ingénierie sociale",
+      "otpValue": 84,
+      "otpSuffix": "%",
+      "otpLabel": "Des fraudes reposent sur l'urgence et le partage de code",
+      "preventValue": 3,
+      "preventSuffix": " étapes",
+      "preventLabel": "Pour bloquer le piège avant toute perte"
+    },
+    "timeline": {
+      "step1Title": "1. Contact trompeur",
+      "step1Desc": "Un SMS, appel ou message WhatsApp imite votre banque, la livraison ou un proche.",
+      "step2Title": "2. Pression psychologique",
+      "step2Desc": "On vous annonce un blocage immédiat ou un virement suspect pour bloquer votre réflexion.",
+      "step3Title": "3. Demande d'un code ou lien",
+      "step3Desc": "L'interlocuteur réclame un code OTP, vos identifiants ou une validation sur un faux site.",
+      "step4Title": "4. Argent transféré",
+      "step4Desc": "Une fois le code validé ou le virement confirmé, l'argent quitte le compte."
+    }
+  },
+  "solution": {
+    "eyebrow": "La méthode Wafa Shield",
+    "title": "Trois étapes pour reprendre le contrôle avant d'agir.",
+    "subtitle": "Au lieu de vous laisser seul face au doute, l'IA intervient au moment décisif.",
+    "steps": {
+      "spot": {
+        "badge": "01 · Repérer",
+        "title": "Spot — Repérer les signaux d'alerte",
+        "desc": "Collez un SMS, un e-mail, un lien ou initiez un virement : Wafa Shield détecte l'urgence artificielle, les domaines suspects et les demandes de code secret.",
+        "visualLabel": "Détection multi-signaux"
+      },
+      "understand": {
+        "badge": "02 · Comprendre",
+        "title": "Understand — Comprendre le risque sans jargon",
+        "desc": "Chaque alerte traduit les indices en langage simple et sans jamais culpabiliser le client. Vous voyez exactement pourquoi la situation est risquée.",
+        "visualLabel": "Explication claire & empathique"
+      },
+      "react": {
+        "badge": "03 · Réagir",
+        "title": "React — Adopter le réflexe Arrêter · Vérifier · Signaler",
+        "desc": "Un plan d'action immédiat s'affiche : mettre en pause, vérifier uniquement via le canal officiel de la banque, puis signaler la tentative.",
+        "visualLabel": "Réflexe guidé"
+      }
+    }
+  },
+  "features": {
+    "eyebrow": "Fonctionnalités",
+    "title": "Un bouclier complet intégré à la banque de démonstration.",
+    "subtitle": "Chaque module protège un moment clé du parcours bancaire.",
+    "items": {
+      "analyzer": {
+        "title": "Scam Analyzer",
+        "desc": "Analysez instantanément un SMS, e-mail, URL ou script d'appel avant de cliquer ou de répondre.",
+        "tag": "Temps réel"
+      },
+      "guard": {
+        "title": "Transaction Guard",
+        "desc": "Interception intelligente avant validation d'un virement vers un nouveau bénéficiaire ou sous pression.",
+        "tag": "Pré-virement"
+      },
+      "coach": {
+        "title": "AI Coach",
+        "desc": "Un conseiller anti-arnaque calme et bienveillant qui répond à vos doutes étape par étape.",
+        "tag": "Empathique"
+      },
+      "academy": {
+        "title": "Academy",
+        "desc": "Entraînez-vous sur des scénarios réalistes inspirés d'arnaques courantes au Maroc.",
+        "tag": "Interactif"
+      },
+      "reports": {
+        "title": "Reports",
+        "desc": "Signalez une tentative suspecte en quelques secondes et gardez une trace de vos alertes.",
+        "tag": "Traçabilité"
+      }
+    }
+  },
+  "demo": {
+    "eyebrow": "Mini-démo en direct",
+    "title": "Testez l'analyse sur un message suspect.",
+    "subtitle": "Aperçu local par règles de mots-clés (mode démo). Aucune donnée réelle n'est collectée ou envoyée.",
+    "mockNotice": "Aperçu par mots-clés (mock local) — le moteur hybride Gemini + heuristiques prendra le relais dans la version connectée.",
+    "inputLabel": "Collez un SMS, un message WhatsApp ou une demande reçue",
+    "inputPlaceholder": "Ex : Urgent, votre compte est bloqué. Confirmez votre code OTP sur...",
+    "analyzeButton": "Analyser le message",
+    "charCount": "{count} / 600",
+    "examplesLabel": "Exemples cliquables :",
+    "examples": {
+      "otp": {
+        "label": "Faux conseiller OTP",
+        "text": "Bonjour, je suis votre conseiller bancaire du service fraude. Un virement suspect est en cours. Communiquez-moi votre code OTP SMS immédiatement pour bloquer l'opération."
+      },
+      "phishing": {
+        "label": "SMS carte bloquée",
+        "text": "URGENT : Votre carte bancaire est suspendue suite à une activité inhabituelle. Réactivez-la sous 24h sur https://wafa-secure-verif.xyz"
+      },
+      "safe": {
+        "label": "Message légitime",
+        "text": "Info Wafa Shield : Votre relevé mensuel est disponible dans votre espace client habituel. Aucune action ni code requis."
+      }
+    },
+    "resultTitle": "Verdict de l'analyse",
+    "scoreLabel": "Score de risque",
+    "riskLevels": {
+      "safe": "Fiable",
+      "suspicious": "Suspect",
+      "dangerous": "Dangereux"
+    },
+    "scamTypes": {
+      "otp_theft": "Vol de code OTP",
+      "phishing_link": "Lien de hameçonnage",
+      "urgent_transfer": "Virement ou paiement piégé",
+      "impersonation": "Usurpation d'identité",
+      "legitimate": "Aucun indice d'arnaque détecté"
+    },
+    "redFlagsTitle": "Signaux détectés",
+    "noFlags": "Aucun signal critique détecté par les règles rapides. Restez vigilant et ne partagez jamais de code.",
+    "redFlags": {
+      "urgency": "Pression d'urgence artificielle",
+      "otpRequest": "Demande de code secret / OTP",
+      "suspiciousLink": "Lien externe suspect",
+      "impersonation": "Prise d'identité d'un organisme ou conseiller",
+      "unusualPayment": "Incitation au virement ou paiement inhabituel"
+    }
+  },
+  "architecture": {
+    "eyebrow": "Architecture hybride & sécurité",
+    "title": "Comment vos données sont protégées avant même d'atteindre l'IA.",
+    "subtitle": "Aucun secret côté client, masquage des données personnelles et repli déterministe garanti.",
+    "nodes": {
+      "customer": {
+        "title": "Client",
+        "desc": "Saisie dans l'app"
+      },
+      "nextjs": {
+        "title": "Next.js API",
+        "desc": "Zod + Rate limit"
+      },
+      "redaction": {
+        "title": "Anonymisation",
+        "desc": "Masquage RIB, CB, OTP"
+      },
+      "heuristics": {
+        "title": "Heuristiques",
+        "desc": "Pré-score déterministe"
+      },
+      "ai": {
+        "title": "Moteur IA",
+        "desc": "JSON strict validé"
+      },
+      "verdict": {
+        "title": "Verdict",
+        "desc": "Arrêter · Vérifier · Signaler"
+      },
+      "database": {
+        "title": "Base Postgres",
+        "desc": "Journal anonymisé"
+      }
+    }
+  },
+  "team": {
+    "eyebrow": "Équipe 15",
+    "title": "Les bâtisseurs de Wafa Shield pour iCamp.",
+    "subtitle": "Une équipe pluridisciplinaire mobilisée autour d'un objectif : donner le bon réflexe avant l'erreur irréversible.",
+    "emptyTitle": "L'Équipe 15 s'assemble...",
+    "emptyDesc": "Les profils des membres apparaîtront ici dès leur ajout depuis l'espace de gestion d'équipe.",
+    "linkedinLabel": "Profil LinkedIn de {name}",
+    "githubLabel": "Profil GitHub de {name}"
+  },
+  "sponsors": {
+    "eyebrow": "Partenaires & Challenge",
+    "title": "Réalisé dans le cadre d'iCamp",
+    "thanks": "Merci à la Fondation Attijariwafa bank, à INJAZ Al-Maghrib et aux organisateurs d'iCamp pour leur accompagnement sur le challenge IA & Cybersécurité."
+  },
+  "footer": {
+    "builtBy": "Construit avec ♥ par l'Équipe 15 pour iCamp",
+    "disclaimer": "Banque de démonstration virtuelle — tous les comptes, soldes, bénéficiaires et opérations sont entièrement fictifs. Ne saisissez jamais de vraies données bancaires.",
+    "links": {
+      "problem": "Le risque",
+      "solution": "Réflexe",
+      "demo": "Tester l'IA",
+      "team": "Équipe 15"
+    }
+  },
   "reflex": {
     "stop": "Arrêter",
     "verify": "Vérifier",
     "report": "Signaler",
-    "stopDesc": "Arrêtez tout. Ne cliquez pas sur ce lien et ne partagez jamais votre code.",
-    "verifyDesc": "Vérifiez à la source via le canal officiel de votre banque.",
-    "reportDesc": "Signalez la tentative dans Wafa Shield pour protéger d'autres clients."
+    "stopDesc": "Arrêtez tout. Ne cliquez pas sur ce lien et ne partagez jamais votre code. Un vrai conseiller ne vous pressera jamais ainsi.",
+    "verifyDesc": "Vérifiez à la source. Fermez ce message et contactez votre banque uniquement via son site ou canal officiel.",
+    "reportDesc": "Signalez l'alerte. Enregistrez cette tentative dans Wafa Shield pour garder une trace et protéger d'autres clients."
   },
   "controls": {
     "themeLabel": "Changer le thème",
     "light": "Clair",
     "dark": "Sombre",
     "localeLabel": "Langue",
-    "rtlCheck": "Direction du texte : de gauche à droite (LTR)"
+    "rtlCheck": "Direction du texte : gauche à droite (LTR)"
   }
 }
