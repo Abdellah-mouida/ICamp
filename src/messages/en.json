@@ -221,7 +221,74 @@
       "problem": "The Risk",
       "solution": "Reflex",
       "demo": "Try AI",
-      "team": "Team 15"
+      "team": "Team 15",
+      "manageTeam": "Manage team"
+    }
+  },
+  "teamManage": {
+    "eyebrow": "Team 15 Admin",
+    "title": "Manage Team 15",
+    "subtitle": "Add, edit, reorder, or remove the builders displayed on the landing page.",
+    "backHome": "Back to home",
+    "signOut": "Lock",
+    "addMember": "Add member",
+    "editMember": "Edit member",
+    "reorderHint": "Drag and drop cards to update the display order on the landing page.",
+    "dragHandle": "Reorder {name}",
+    "emptyTitle": "No team members yet",
+    "emptyDesc": "Add the first Team 15 member and they will appear on the landing page right away.",
+    "gateTitle": "Team 15 Admin Access",
+    "gateDesc": "Enter the TEAM_ADMIN_CODE passcode to manage the team roster.",
+    "gateLabel": "Passcode",
+    "gatePlaceholder": "Enter team passcode",
+    "gateSubmit": "Unlock console",
+    "gateSubmitting": "Verifying...",
+    "gateErrors": {
+      "invalid_code": "Incorrect passcode. Please check and try again.",
+      "rate_limited": "Too many attempts. Try again in {seconds}s.",
+      "not_configured": "TEAM_ADMIN_CODE is not configured in environment variables.",
+      "missing_code": "Please enter a passcode."
+    },
+    "form": {
+      "fullName": "Full name",
+      "fullNamePlaceholder": "e.g. Salma Bennani",
+      "role": "Role",
+      "rolePlaceholder": "e.g. AI & Cybersecurity Lead",
+      "bio": "Short bio",
+      "bioPlaceholder": "One or two sentences about what they built for Wafa Shield.",
+      "linkedin": "LinkedIn URL (optional)",
+      "linkedinPlaceholder": "https://www.linkedin.com/in/...",
+      "github": "GitHub URL (optional)",
+      "githubPlaceholder": "https://github.com/...",
+      "cancel": "Cancel",
+      "saveCreate": "Add member",
+      "saveEdit": "Save changes",
+      "saving": "Saving...",
+      "validation": {
+        "fullName": "Full name must be between 2 and 60 characters.",
+        "role": "Role must be between 2 and 60 characters.",
+        "bio": "Bio must be between 1 and 280 characters.",
+        "linkedin": "Enter a valid LinkedIn URL (linkedin.com).",
+        "github": "Enter a valid GitHub URL (github.com)."
+      }
+    },
+    "deleteDialog": {
+      "title": "Remove this member?",
+      "desc": "{name} will be removed from the landing page immediately.",
+      "confirm": "Remove",
+      "deleting": "Removing...",
+      "cancel": "Cancel"
+    },
+    "actions": {
+      "edit": "Edit",
+      "delete": "Remove"
+    },
+    "toasts": {
+      "created": "Member added and published to the landing page.",
+      "updated": "Member updated.",
+      "deleted": "Member removed.",
+      "reordered": "Display order saved.",
+      "error": "Something went wrong. Please try again."
     }
   },
   "reflex": {

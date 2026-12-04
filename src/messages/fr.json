@@ -221,7 +221,74 @@
       "problem": "Le risque",
       "solution": "Réflexe",
       "demo": "Tester l'IA",
-      "team": "Équipe 15"
+      "team": "Équipe 15",
+      "manageTeam": "Gérer l'équipe"
+    }
+  },
+  "teamManage": {
+    "eyebrow": "Administration Équipe 15",
+    "title": "Gérer l'Équipe 15",
+    "subtitle": "Ajoutez, modifiez, réordonnez ou supprimez les membres affichés sur la page d'accueil.",
+    "backHome": "Retour à l'accueil",
+    "signOut": "Verrouiller",
+    "addMember": "Ajouter un membre",
+    "editMember": "Modifier le membre",
+    "reorderHint": "Glissez-déposez les cartes pour changer l'ordre d'affichage sur la page d'accueil.",
+    "dragHandle": "Réordonner {name}",
+    "emptyTitle": "Aucun membre pour l'instant",
+    "emptyDesc": "Ajoutez le premier membre de l'Équipe 15 pour qu'il apparaisse immédiatement sur la page d'accueil.",
+    "gateTitle": "Accès réservé à l'Équipe 15",
+    "gateDesc": "Saisissez le code administrateur TEAM_ADMIN_CODE pour gérer la liste des membres.",
+    "gateLabel": "Code d'accès",
+    "gatePlaceholder": "Entrez le code équipe",
+    "gateSubmit": "Déverrouiller l'espace",
+    "gateSubmitting": "Vérification...",
+    "gateErrors": {
+      "invalid_code": "Code incorrect. Vérifiez votre saisie.",
+      "rate_limited": "Trop de tentatives. Réessayez dans {seconds} s.",
+      "not_configured": "TEAM_ADMIN_CODE n'est pas configuré dans les variables d'environnement.",
+      "missing_code": "Veuillez saisir un code d'accès."
+    },
+    "form": {
+      "fullName": "Nom complet",
+      "fullNamePlaceholder": "Ex. Salma Bennani",
+      "role": "Rôle dans l'équipe",
+      "rolePlaceholder": "Ex. Lead IA & Cybersécurité",
+      "bio": "Courte bio",
+      "bioPlaceholder": "Décrivez en une ou deux phrases sa contribution au projet Wafa Shield.",
+      "linkedin": "URL LinkedIn (optionnel)",
+      "linkedinPlaceholder": "https://www.linkedin.com/in/...",
+      "github": "URL GitHub (optionnel)",
+      "githubPlaceholder": "https://github.com/...",
+      "cancel": "Annuler",
+      "saveCreate": "Ajouter le membre",
+      "saveEdit": "Enregistrer",
+      "saving": "Enregistrement...",
+      "validation": {
+        "fullName": "Le nom doit contenir entre 2 et 60 caractères.",
+        "role": "Le rôle doit contenir entre 2 et 60 caractères.",
+        "bio": "La bio doit contenir entre 1 et 280 caractères.",
+        "linkedin": "Entrez une URL LinkedIn valide (linkedin.com).",
+        "github": "Entrez une URL GitHub valide (github.com)."
+      }
+    },
+    "deleteDialog": {
+      "title": "Supprimer ce membre ?",
+      "desc": "{name} sera retiré de la page d'accueil immédiatement.",
+      "confirm": "Supprimer",
+      "deleting": "Suppression...",
+      "cancel": "Annuler"
+    },
+    "actions": {
+      "edit": "Modifier",
+      "delete": "Supprimer"
+    },
+    "toasts": {
+      "created": "Membre ajouté et publié sur la page d'accueil.",
+      "updated": "Profil mis à jour.",
+      "deleted": "Membre supprimé.",
+      "reordered": "Ordre mis à jour.",
+      "error": "Une erreur est survenue. Veuillez réessayer."
     }
   },
   "reflex": {

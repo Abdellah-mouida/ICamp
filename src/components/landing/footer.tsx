@@ -2,6 +2,7 @@ import { Shield } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import type { ReactElement } from "react";
+import { Link } from "@/i18n/navigation";
 
 export async function Footer(): Promise<ReactElement> {
   const tFooter = await getTranslations("footer");
@@ -39,6 +40,12 @@ export async function Footer(): Promise<ReactElement> {
             <a href="#team" className="hover:text-text">
               {tFooter("links.team")}
             </a>
+            <Link
+              href="/team/manage"
+              className="text-muted/80 underline-offset-4 hover:text-text hover:underline"
+            >
+              {tFooter("links.manageTeam")}
+            </Link>
           </nav>
         </div>
 

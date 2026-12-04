@@ -221,7 +221,74 @@
       "problem": "المخاطر",
       "solution": "رد الفعل",
       "demo": "جرّب الذكاء",
-      "team": "الفريق 15"
+      "team": "الفريق 15",
+      "manageTeam": "إدارة الفريق"
+    }
+  },
+  "teamManage": {
+    "eyebrow": "إدارة الفريق 15",
+    "title": "إدارة أعضاء الفريق 15",
+    "subtitle": "أضف أو عدّل أو أعد ترتيب الأعضاء المعروضين في الصفحة الرئيسية.",
+    "backHome": "العودة للرئيسية",
+    "signOut": "قفل الجلسة",
+    "addMember": "إضافة عضو",
+    "editMember": "تعديل العضو",
+    "reorderHint": "اسحب البطاقات وأفلتها لتغيير ترتيب الظهور في الصفحة الرئيسية.",
+    "dragHandle": "إعادة ترتيب {name}",
+    "emptyTitle": "لا يوجد أعضاء بعد",
+    "emptyDesc": "أضف أول عضو في الفريق 15 ليظهر فوراً في الصفحة الرئيسية.",
+    "gateTitle": "دخول إدارة الفريق 15",
+    "gateDesc": "أدخل رمز الإدارة TEAM_ADMIN_CODE لإدارة قائمة الأعضاء.",
+    "gateLabel": "رمز الدخول",
+    "gatePlaceholder": "أدخل رمز الفريق",
+    "gateSubmit": "فتح لوحة الإدارة",
+    "gateSubmitting": "جارٍ التحقق...",
+    "gateErrors": {
+      "invalid_code": "الرمز غير صحيح. حاول مرة أخرى.",
+      "rate_limited": "محاولات كثيرة جداً. حاول بعد {seconds} ثانية.",
+      "not_configured": "رمز TEAM_ADMIN_CODE غير مضبوط في إعدادات البيئة.",
+      "missing_code": "يرجى إدخال رمز الدخول."
+    },
+    "form": {
+      "fullName": "الاسم الكامل",
+      "fullNamePlaceholder": "مثال: سلمى بناني",
+      "role": "الدور في الفريق",
+      "rolePlaceholder": "مثال: قائدة الذكاء والأمن السيبراني",
+      "bio": "نبذة قصيرة",
+      "bioPlaceholder": "جملة أو جملتان حول مساهمة العضو في مشروع Wafa Shield.",
+      "linkedin": "رابط لينكدإن (اختياري)",
+      "linkedinPlaceholder": "https://www.linkedin.com/in/...",
+      "github": "رابط غيتهاب (اختياري)",
+      "githubPlaceholder": "https://github.com/...",
+      "cancel": "إلغاء",
+      "saveCreate": "إضافة العضو",
+      "saveEdit": "حفظ التعديلات",
+      "saving": "جارٍ الحفظ...",
+      "validation": {
+        "fullName": "يجب أن يكون الاسم بين 2 و60 حرفاً.",
+        "role": "يجب أن يكون الدور بين 2 و60 حرفاً.",
+        "bio": "يجب أن تكون النبذة بين 1 و280 حرفاً.",
+        "linkedin": "أدخل رابط لينكدإن صحيحاً (linkedin.com).",
+        "github": "أدخل رابط غيتهاب صحيحاً (github.com)."
+      }
+    },
+    "deleteDialog": {
+      "title": "حذف هذا العضو؟",
+      "desc": "سيتم إزالة {name} من الصفحة الرئيسية فوراً.",
+      "confirm": "حذف",
+      "deleting": "جارٍ الحذف...",
+      "cancel": "إلغاء"
+    },
+    "actions": {
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "toasts": {
+      "created": "تمت إضافة العضو ونشره في الصفحة الرئيسية.",
+      "updated": "تم تحديث الملف الشخصي.",
+      "deleted": "تم حذف العضو.",
+      "reordered": "تم حفظ الترتيب الجديد.",
+      "error": "حدث خطأ. يرجى المحاولة مرة أخرى."
     }
   },
   "reflex": {
