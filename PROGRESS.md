@@ -3,7 +3,7 @@
 Checklist for the pivot to **Vigilance IA** ("Un doute ? Vérifiez avant d'agir.") — iCamp Team 15.
 
 - [x] **Step A**: Diagnose Vercel route issue (`next build` vs `--turbopack`, `vercel.json` invalid `functions` glob, `(bank)` `force-dynamic`, `team.ts` 2s timeout guard, `robots.ts` & `sitemap.ts`, `scripts/check-routes.mjs`), create `PROGRESS.md`
-- [ ] **Step B**: Skills inventory; update `CLAUDE.md` and `DESIGN.md` for Vigilance IA concept, palette, typography, and rules
+- [x] **Step B**: Skills inventory; update `CLAUDE.md` and `DESIGN.md` for Vigilance IA concept, palette, typography, and rules
 - [ ] **Step C**: Process sponsor logos with `sharp` (`trim()`), save PNGs with real dimensions, remove root originals & placeholder SVGs, build `<SponsorLogos />` & iCamp typographic wordmark
 - [ ] **Step D**: Rebuild design system (`globals.css`, Tailwind tokens, Montserrat/Open Sans/Cairo) & shared components (`PhoneFrame`, `TrafficLight`, `RiskBadge`, `ClueChip`, `ReflexPanel`, `StepTimeline`, `BeforeAfterSplit`, `PersonaCard`, `CanvasGrid`, `Marquee`, `Reveal`, `Tilt`, `CountUp`, `PageTransition`)
 - [ ] **Step E**: Prisma schema migration (`LinkCheck`, `CallCheck`, `IdentityCheck`, `User.profile` & `textScale`, `Channel` enum `CALL`/`LINK`/`QR`, `RiskLevel` `SAFE`/`SUSPICIOUS`/`DANGEROUS`), `fixtures/` (40 links, 10 QR, 15 SMS, 12 call scripts), updated seed
