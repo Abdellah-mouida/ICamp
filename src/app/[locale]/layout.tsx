@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Cairo, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactElement, ReactNode } from "react";
 import { LenisProvider } from "@/components/motion/lenis-provider";
@@ -58,6 +58,7 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
   const messages = await getMessages();
+  const tControls = await getTranslations({ locale, namespace: "controls" });
   const dir = locale === "ar" ? "rtl" : "ltr";
 
   return (
@@ -68,6 +69,12 @@ export default async function LocaleLayout({
       className={`${plusJakartaSans.variable} ${inter.variable} ${cairo.variable}`}
     >
       <body className="min-h-screen bg-bg text-text antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-text focus:shadow-lg"
+        >
+          {tControls("skipToContent")}
+        </a>
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
             attribute="class"

@@ -149,7 +149,7 @@ export function BankShell({
           </div>
         </header>
 
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">{children}</main>
       </div>
     );
   }
@@ -291,6 +291,7 @@ export function BankShell({
                   <Link
                     key={item.href}
                     href={item.href}
+                    aria-current={active ? "page" : undefined}
                     className={cn(
                       "flex min-h-[44px] items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors",
                       active
@@ -341,7 +342,7 @@ export function BankShell({
           </div>
         </aside>
 
-        <main className="min-w-0 flex-1 pb-24 lg:pb-10">
+        <main id="main-content" className="min-w-0 flex-1 pb-24 lg:pb-10">
           <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
             <div className="mb-4 flex items-center justify-between gap-2 md:hidden">
               <Badge
@@ -369,6 +370,7 @@ export function BankShell({
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium transition-colors",
                   active ? "text-primary" : "text-muted hover:text-text",

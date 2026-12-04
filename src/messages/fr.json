@@ -12,7 +12,9 @@
     "team": "Équipe 15",
     "tryDemo": "Essayer la démo",
     "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu"
+    "closeMenu": "Fermer le menu",
+    "primaryNav": "Navigation principale",
+    "mobileNav": "Navigation mobile"
   },
   "hero": {
     "eyebrow": "iCamp · IA & Cybersécurité · Équipe 15",
@@ -702,6 +704,20 @@
     "light": "Clair",
     "dark": "Sombre",
     "localeLabel": "Langue",
-    "rtlCheck": "Direction du texte : gauche à droite (LTR)"
+    "rtlCheck": "Direction du texte : gauche à droite (LTR)",
+    "skipToContent": "Aller au contenu principal"
+  },
+  "errors": {
+    "title": "Un imprévu s'est produit",
+    "description": "Le service a rencontré une erreur temporaire. Vos données de démonstration restent intactes.",
+    "retry": "Réessayer",
+    "backHome": "Retour à l'accueil",
+    "backDashboard": "Retour au tableau de bord"
+  },
+  "notFound": {
+    "badge": "Erreur 404",
+    "title": "Page introuvable",
+    "description": "Cette page n'existe pas ou a été déplacée dans Wafa Shield.",
+    "backHome": "Retour à l'accueil"
   }
 }

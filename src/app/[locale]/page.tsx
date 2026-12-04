@@ -43,7 +43,7 @@ export default async function HomePage({
   return (
     <div className="flex min-h-screen flex-col bg-bg text-text">
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <HeroSection />
         <ProblemSection />
         <SolutionSection />

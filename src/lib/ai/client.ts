@@ -151,12 +151,21 @@ async function withKeyFailover<T>(
 
     try {
       const client = getClientForKey(selection.index, selection.key, remainingMs);
-      const value = await executeAttempt(
-        client,
-        selection.index,
-        controller.signal,
-        remainingMs,
-      );
+      const timeoutPromise = new Promise<never>((_, reject) => {
+        if (controller.signal.aborted) {
+          reject(new Error("request_timeout"));
+          return;
+        }
+        controller.signal.addEventListener(
+          "abort",
+          () => reject(new Error("request_timeout")),
+          { once: true },
+        );
+      });
+      const value = await Promise.race([
+        executeAttempt(client, selection.index, controller.signal, remainingMs),
+        timeoutPromise,
+      ]);
       clearTimeout(timer);
       reportKeySuccess(selection.index);
       console.info(
@@ -360,7 +369,15 @@ export async function streamText(options: {
         throw new Error("empty_stream");
       }
 
+      const firstFinish = first.value.candidates?.[0]?.finishReason;
+      if (firstFinish && /safety|prohibited|recitation/i.test(firstFinish)) {
+        throw new Error(`safety_blocked:${firstFinish}`);
+      }
+
       const firstChunk = first.value.text ?? "";
+      if (!firstChunk) {
+        throw new Error("empty_stream");
+      }
 
       async function* textGenerator(): AsyncGenerator<string, void, unknown> {
         if (firstChunk) yield firstChunk;

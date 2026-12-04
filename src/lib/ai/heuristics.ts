@@ -61,7 +61,7 @@ const RULES: HeuristicRule[] = [
     id: "secrecy_pressure",
     weight: 26,
     pattern:
-      /(?<![\p{L}\p{N}])(ne\s*dites\s*à\s*personne|gardez\s*(?:ça\s*)?secret|entre\s*nous|don'?t\s*tell\s*anyone|keep\s*(?:it|this)\s*secret|no\s*one\s*else|لا\s*تخبر\s*أحداً|خليها\s*بيناتنا|سري\s*للغاية)(?![\p{L}\p{N}])/giu,
+      /(?<![\p{L}\p{N}])(ne\s*dites\s*à\s*personne|gardez\s*(?:ça\s*)?secret|entre\s*nous|don'?t\s*tell\s*anyone|without\s*telling\s*anyone|keep\s*(?:it|this)\s*secret|no\s*one\s*else|لا\s*تخبر\s*أحداً|خليها\s*بيناتنا|سري\s*للغاية)(?![\p{L}\p{N}])/giu,
   },
   {
     id: "authority_impersonation",
@@ -79,7 +79,7 @@ const RULES: HeuristicRule[] = [
     id: "unusual_payment_or_prize",
     weight: 24,
     pattern:
-      /(?<![\p{L}\p{N}])(virement|rib|iban|crypto|rendement\s*garanti|places\s*limitées|dépôt\s*de\s*validation|frais\s*de\s*(?:dossier|livraison)|remboursement|loterie|gagné|guaranteed\s*return|wire\s*transfer|verification\s*deposit|refund|prize|won\s*a|تحويل|أرباح\s*مضمونة|إيداع|استرداد|ربحت|جائزة|sift\s*lflouss|flouss)(?![\p{L}\p{N}])/giu,
+      /(?<![\p{L}\p{N}])(virement|rib|iban|REDACTED_RIB|REDACTED_IBAN|send\s+\d+\s*(?:mad|dh)|crypto|rendement\s*garanti|places\s*limitées|dépôt\s*de\s*validation|frais\s*de\s*(?:dossier|livraison)|remboursement|loterie|gagné|guaranteed\s*return|wire\s*transfer|verification\s*deposit|refund|prize|won\s*a|تحويل|أرباح\s*مضمونة|إيداع|استرداد|ربحت|جائزة|sift\s*lflouss|flouss)(?![\p{L}\p{N}])/giu,
   },
 ];
 

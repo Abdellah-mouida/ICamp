@@ -12,7 +12,9 @@
     "team": "Team 15",
     "tryDemo": "Try the demo",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "primaryNav": "Primary navigation",
+    "mobileNav": "Mobile navigation"
   },
   "hero": {
     "eyebrow": "iCamp · AI & Cybersecurity · Team 15",
@@ -702,6 +704,20 @@
     "light": "Light",
     "dark": "Dark",
     "localeLabel": "Language",
-    "rtlCheck": "Text direction: Left-to-right (LTR)"
+    "rtlCheck": "Text direction: Left-to-right (LTR)",
+    "skipToContent": "Skip to main content"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "description": "A temporary error occurred. Your demo banking data remains safe and unchanged.",
+    "retry": "Try again",
+    "backHome": "Back to home",
+    "backDashboard": "Back to dashboard"
+  },
+  "notFound": {
+    "badge": "404 Error",
+    "title": "Page not found",
+    "description": "This page does not exist or has been moved inside Wafa Shield.",
+    "backHome": "Back to home"
   }
 }

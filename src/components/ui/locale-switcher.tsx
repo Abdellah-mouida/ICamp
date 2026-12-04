@@ -39,7 +39,7 @@ export function LocaleSwitcher(): ReactElement {
             onClick={() => router.replace(pathname, { locale: item })}
             aria-pressed={active}
             className={cn(
-              "min-h-[36px] min-w-[40px] rounded-sm px-2.5 text-xs font-semibold transition-colors",
+              "min-h-[40px] min-w-[44px] rounded-sm px-2.5 text-xs font-semibold transition-colors",
               active
                 ? "brand-gradient text-white"
                 : "text-muted hover:text-text"

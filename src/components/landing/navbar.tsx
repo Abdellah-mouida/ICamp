@@ -93,7 +93,7 @@ export function Navbar(): ReactElement {
         </div>
 
         <nav
-          aria-label="Primary"
+          aria-label={tNav("primaryNav")}
           className="hidden items-center gap-1 lg:flex"
         >
           {links.map((item) => (
@@ -141,7 +141,7 @@ export function Navbar(): ReactElement {
                 </SheetTitle>
               </SheetHeader>
               <div className="mt-6 flex flex-col gap-4">
-                <nav aria-label="Mobile" className="flex flex-col gap-1">
+                <nav aria-label={tNav("mobileNav")} className="flex flex-col gap-1">
                   {links.map((item) => (
                     <a
                       key={item.href}
