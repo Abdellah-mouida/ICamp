@@ -515,6 +515,188 @@
       }
     }
   },
+  "shieldPage": {
+    "eyebrow": "Scam Shield AI",
+    "title": "Message & screenshot analyzer",
+    "subtitle": "Paste an SMS, email, URL, or attach a screenshot. Sensitive details are automatically masked before analysis.",
+    "inputTitle": "Channel and content to check",
+    "channels": {
+      "SMS": "SMS",
+      "EMAIL": "Email",
+      "WHATSAPP": "WhatsApp",
+      "CALL": "Call",
+      "URL": "URL"
+    },
+    "inputLabel": "Suspicious message or script",
+    "placeholders": {
+      "SMS": "Paste the SMS you received here...",
+      "EMAIL": "Paste the email body here...",
+      "WHATSAPP": "Paste the WhatsApp message here...",
+      "CALL": "Describe what the caller asked you to do...",
+      "URL": "Paste the suspicious website link (https://...)"
+    },
+    "piiNotice": "Automatic PII redaction before AI",
+    "presetsLabel": "Quick examples:",
+    "screenshotLabel": "Screenshot (optional)",
+    "uploadButton": "Choose image",
+    "screenshotAlt": "Uploaded screenshot preview",
+    "removeImage": "Remove image",
+    "screenshotHint": "JPEG, PNG, or WebP · max 3 MB · analyzed via Gemini Vision.",
+    "imageInvalidType": "Unsupported format. Use JPEG, PNG, or WebP.",
+    "imageTooLarge": "Image exceeds the 3 MB limit.",
+    "emptyInputError": "Enter a message or attach a screenshot.",
+    "analyzeError": "Could not analyze this message right now.",
+    "analyzing": "Analyzing...",
+    "analyzeButton": "Analyze with Scam Shield",
+    "emptyTitle": "Ready to verify before acting",
+    "emptyDescription": "Pick a channel, paste the message you received, and get a risk gauge, highlighted red flags, and STOP → VERIFY → REPORT steps.",
+    "resultTitle": "Scam Shield verdict",
+    "scamTypes": {
+      "phishing_sms": "Phishing / fake link",
+      "vishing_fake_advisor": "Fake bank advisor call",
+      "otp_theft": "OTP / PIN theft",
+      "whatsapp_family_emergency": "WhatsApp family emergency",
+      "fake_marketplace": "Fake marketplace buyer",
+      "investment_crypto": "Crypto / profit promise",
+      "fake_refund_admin": "Fake refund notice",
+      "legitimate": "Likely legitimate",
+      "other": "Suspicious situation"
+    },
+    "confidenceLabel": "Confidence: {value}%",
+    "fallbackNotice": "Instant rule-based analysis was used while AI is unavailable.",
+    "whatTheyWantLabel": "What the sender is after",
+    "redactedCount": "{count} sensitive item(s) masked before sending.",
+    "highlightedTextLabel": "Highlighted risk phrases",
+    "redFlagsTitle": "Detected red flags",
+    "noRedFlags": "No typical scam indicators detected.",
+    "doNotTitle": "Do NOT",
+    "reportButton": "Report",
+    "reportedButton": "Reported",
+    "reportSuccess": "Report filed and Security Score boosted!",
+    "reportError": "Could not save report.",
+    "saveButton": "Saved to history",
+    "savedButton": "Saved",
+    "savedSuccess": "Analysis kept in My reports & analyses.",
+    "askCoachButton": "Ask the Coach",
+    "officialChannelButton": "Official channel"
+  },
+  "coachPage": {
+    "eyebrow": "AI Anti-Scam Coach",
+    "title": "Calm guidance & refusal practice",
+    "subtitle": "Ask anything without judgment, or practice turning down a simulated scammer in real time.",
+    "modes": {
+      "coach": "Coach mode",
+      "roleplay": "Role-play a scammer"
+    },
+    "contextLabel": "Last analysis:",
+    "contextActive": "Context included",
+    "contextInactive": "Include context",
+    "fallbackNotice": "Local rule-based guidance shown while AI streaming is unavailable.",
+    "retryButton": "Retry",
+    "clearButton": "Clear chat",
+    "emptyCoachTitle": "Your calm second opinion",
+    "emptyCoachDesc": "Describe the SMS, call, or WhatsApp message you received. No blame, just clear steps.",
+    "emptyRoleplayTitle": "Safe scammer role-play training",
+    "emptyRoleplayDesc": "The AI plays a pushy scammer. Practice saying no and then ask for your feedback score.",
+    "typing": "Coach is typing...",
+    "streamError": "Response interrupted. You can retry.",
+    "prompts": {
+      "coach1": "Can a bank advisor ever ask for my SMS OTP code?",
+      "coach2": "I got a link about a parcel held at customs — what should I do?",
+      "coach3": "How do I verify an urgent transfer safely?",
+      "roleplayStart": "Start a fake bank advisor scam simulation.",
+      "roleplayRefuse": "I refuse to share any code and will verify inside my official app.",
+      "roleplayScore": "End simulation: give me my score and feedback."
+    },
+    "inputPlaceholderCoach": "Describe what someone is asking you to do...",
+    "inputPlaceholderRoleplay": "Reply to the scammer or type \"end\" for feedback...",
+    "stopButton": "Stop",
+    "sendButton": "Send"
+  },
+  "academyPage": {
+    "eyebrow": "Anti-Scam Academy",
+    "title": "Interactive 12-scenario training",
+    "subtitle": "Sharpen your instincts on real-world Moroccan banking scams and legitimate messages.",
+    "securityScoreLabel": "Security Score",
+    "stats": {
+      "xp": "Experience",
+      "level": "Level",
+      "streak": "Daily streak",
+      "days": "d",
+      "progress": "Progress"
+    },
+    "levels": {
+      "l1": "Vigilant Rookie",
+      "l2": "Sharp Spotter",
+      "l3": "Wafa Guardian",
+      "l4": "Shield Master"
+    },
+    "badges": {
+      "first_reflex": "First Reflex",
+      "eagle_eye": "Eagle Eye (5+)",
+      "zero_trust": "Zero Trap (9+)",
+      "graduate": "Academy Graduate (12/12)"
+    },
+    "scenarioCounter": "Scenario {current}/{total}",
+    "alreadyPracticed": "Practiced",
+    "restartButton": "Start from #1",
+    "swipeHint": "Mobile tip: swipe left for Scam or right for Legitimate.",
+    "choiceScam": "This is a scam",
+    "choiceLegit": "Looks legitimate",
+    "submitError": "Could not record your answer.",
+    "correctHeading": "Great catch! Right reflex.",
+    "incorrectHeading": "Close — here is what to look out for",
+    "storedTipNotice": "Stored training explanation shown (AI unavailable).",
+    "redFlagsLabel": "Key signals in this message",
+    "nextScenarioButton": "Next scenario"
+  },
+  "reportsPage": {
+    "eyebrow": "History & Reports",
+    "title": "My analyses and scam reports",
+    "subtitle": "Review past checks, export a single-analysis summary PDF, or file a new scam report.",
+    "tabs": {
+      "analyses": "My analyses ({count})",
+      "reports": "My reports ({count})"
+    },
+    "filters": {
+      "risk": "Risk level",
+      "channel": "Channel",
+      "date": "Date range",
+      "all": "All",
+      "dangerous": "Dangerous",
+      "suspicious": "Suspicious",
+      "safe": "Safe",
+      "allTime": "All time",
+      "last7Days": "Last 7 days",
+      "last30Days": "Last 30 days"
+    },
+    "emptyAnalyses": "No analyses match these filters.",
+    "emptyReports": "No scam reports filed yet.",
+    "inspectButton": "Inspect",
+    "prevPage": "Previous",
+    "nextPage": "Next",
+    "statuses": {
+      "OPEN": "Open",
+      "REVIEWED": "Reviewed",
+      "DISMISSED": "Dismissed"
+    },
+    "form": {
+      "title": "Report this scam",
+      "linkLabel": "Link to a recent analysis (optional)",
+      "noLinkedAnalysis": "No linked analysis",
+      "noteLabel": "What happened?",
+      "notePlaceholder": "Describe the call, SMS, or request (fictional demo details only)...",
+      "submitButton": "Submit report"
+    },
+    "noteTooShort": "Please write at least 5 characters.",
+    "submitError": "Could not submit scam report.",
+    "submitSuccess": "Report filed! Security Score updated.",
+    "exportPdfButton": "Export PDF / Print",
+    "drawer": {
+      "redactedText": "Analyzed text (PII masked)",
+      "whatTheyWant": "Detected objective"
+    }
+  },
   "controls": {
     "themeLabel": "Toggle theme",
     "light": "Light",

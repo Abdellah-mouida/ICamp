@@ -185,6 +185,9 @@ export async function POST(request: Request): Promise<NextResponse> {
       redactedInput: redactedText,
       maskedItems,
       matchedSignals: assessment.signals.map((s) => s.id),
+      matchedPhrases: Array.from(
+        new Set(assessment.signals.flatMap((s) => s.matches)),
+      ),
       analysisId,
     },
     { status: 200 },

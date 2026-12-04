@@ -515,6 +515,188 @@
       }
     }
   },
+  "shieldPage": {
+    "eyebrow": "Scam Shield IA",
+    "title": "Analyseur de messages et captures",
+    "subtitle": "Collez un SMS, un e-mail, un lien ou joignez une capture d'écran. Vos données sensibles sont masquées avant l'analyse.",
+    "inputTitle": "Canal et contenu à vérifier",
+    "channels": {
+      "SMS": "SMS",
+      "EMAIL": "E-mail",
+      "WHATSAPP": "WhatsApp",
+      "CALL": "Appel",
+      "URL": "Lien URL"
+    },
+    "inputLabel": "Message ou script suspect",
+    "placeholders": {
+      "SMS": "Collez ici le SMS reçu...",
+      "EMAIL": "Collez ici le texte de l'e-mail...",
+      "WHATSAPP": "Collez ici la conversation WhatsApp...",
+      "CALL": "Décrivez ce que la personne vous a dit au téléphone...",
+      "URL": "Collez ici l'adresse du site suspect (https://...)"
+    },
+    "piiNotice": "Masquage PII automatique avant l'IA",
+    "presetsLabel": "Exemples rapides :",
+    "screenshotLabel": "Capture d'écran (optionnel)",
+    "uploadButton": "Choisir une image",
+    "screenshotAlt": "Aperçu de la capture d'écran",
+    "removeImage": "Retirer l'image",
+    "screenshotHint": "JPEG, PNG ou WebP · max 3 Mo · analysée par Gemini Vision.",
+    "imageInvalidType": "Format non supporté. Utilisez JPEG, PNG ou WebP.",
+    "imageTooLarge": "L'image dépasse la limite de 3 Mo.",
+    "emptyInputError": "Saisissez un message ou ajoutez une capture d'écran.",
+    "analyzeError": "Impossible d'analyser ce message pour le moment.",
+    "analyzing": "Analyse en cours...",
+    "analyzeButton": "Analyser avec Scam Shield",
+    "emptyTitle": "Prêt à vérifier avant d'agir",
+    "emptyDescription": "Choisissez un canal, collez le message reçu et obtenez un score de risque, les signaux repérés et le réflexe STOP → VÉRIFIER → SIGNALER.",
+    "resultTitle": "Verdict Scam Shield",
+    "scamTypes": {
+      "phishing_sms": "Phishing / faux lien",
+      "vishing_fake_advisor": "Faux conseiller (appel)",
+      "otp_theft": "Vol de code OTP / PIN",
+      "whatsapp_family_emergency": "Urgence proche sur WhatsApp",
+      "fake_marketplace": "Faux acheteur / annonce",
+      "investment_crypto": "Promesse crypto / gain",
+      "fake_refund_admin": "Faux remboursement",
+      "legitimate": "A priori légitime",
+      "other": "Situation suspecte"
+    },
+    "confidenceLabel": "Confiance : {value}%",
+    "fallbackNotice": "Analyse instantanée par règles locales utilisée pendant que l'IA est indisponible.",
+    "whatTheyWantLabel": "Ce que l'expéditeur cherche",
+    "redactedCount": "{count} donnée(s) sensible(s) masquée(s) avant l'envoi.",
+    "highlightedTextLabel": "Passages à risque repérés",
+    "redFlagsTitle": "Signaux d'alerte détectés",
+    "noRedFlags": "Aucun signal typique d'arnaque détecté.",
+    "doNotTitle": "À ne surtout pas faire",
+    "reportButton": "Signaler",
+    "reportedButton": "Signalé",
+    "reportSuccess": "Signalement enregistré et score de sécurité renforcé !",
+    "reportError": "Impossible d'enregistrer le signalement.",
+    "saveButton": "Enregistré dans l'historique",
+    "savedButton": "Enregistré",
+    "savedSuccess": "Analyse conservée dans Mes signalements & analyses.",
+    "askCoachButton": "Demander au Coach",
+    "officialChannelButton": "Canal officiel"
+  },
+  "coachPage": {
+    "eyebrow": "Coach Anti-Arnaque IA",
+    "title": "Conseils calmes & entraînement au refus",
+    "subtitle": "Posez vos questions en toute confiance ou entraînez-vous à déjouer un faux escroc en direct.",
+    "modes": {
+      "coach": "Mode Coach",
+      "roleplay": "Jeu de rôle (Escroc)"
+    },
+    "contextLabel": "Dernière analyse :",
+    "contextActive": "Contexte inclus",
+    "contextInactive": "Inclure le contexte",
+    "fallbackNotice": "Réponse générée par le guide local pendant que le streaming IA est indisponible.",
+    "retryButton": "Réessayer",
+    "clearButton": "Effacer",
+    "emptyCoachTitle": "Votre allié avant toute décision",
+    "emptyCoachDesc": "Expliquez la situation reçue par SMS, appel ou WhatsApp. Le Coach répond sans jamais juger.",
+    "emptyRoleplayTitle": "Simulation d'arnaque sans risque",
+    "emptyRoleplayDesc": "L'IA joue un escroc qui tente de vous presser. Entraînez-vous à dire non puis demandez votre score.",
+    "typing": "Le Coach rédige...",
+    "streamError": "La réponse a été interrompue. Vous pouvez réessayer.",
+    "prompts": {
+      "coach1": "Est-ce qu'un conseiller peut demander mon code SMS ?",
+      "coach2": "J'ai reçu un lien pour un colis bloqué, que faire ?",
+      "coach3": "Comment vérifier un virement en toute sécurité ?",
+      "roleplayStart": "Commence une simulation de faux conseiller bancaire.",
+      "roleplayRefuse": "Je refuse de donner mon code et je vais vérifier sur l'application officielle.",
+      "roleplayScore": "Fin de la simulation : donne-moi mon score et un retour."
+    },
+    "inputPlaceholderCoach": "Décrivez ce qu'on vous demande (ex : appel urgent, lien reçu)...",
+    "inputPlaceholderRoleplay": "Répondez à l'escroc ou tapez « fin » pour recevoir votre bilan...",
+    "stopButton": "Arrêter",
+    "sendButton": "Envoyer"
+  },
+  "academyPage": {
+    "eyebrow": "Académie Anti-Arnaque",
+    "title": "Entraînement interactif sur 12 cas réels",
+    "subtitle": "Apprenez à distinguer en un coup d'œil les vraies notifications bancaires des pièges courants au Maroc.",
+    "securityScoreLabel": "Score de sécurité",
+    "stats": {
+      "xp": "Expérience",
+      "level": "Niveau",
+      "streak": "Série du jour",
+      "days": "j",
+      "progress": "Progression"
+    },
+    "levels": {
+      "l1": "Débutant vigilant",
+      "l2": "Observateur attentif",
+      "l3": "Gardien Wafa",
+      "l4": "Maître Bouclier"
+    },
+    "badges": {
+      "first_reflex": "Premier réflexe",
+      "eagle_eye": "Œil de lynx (5+)",
+      "zero_trust": "Zéro piège (9+)",
+      "graduate": "Diplômé Académie (12/12)"
+    },
+    "scenarioCounter": "Scénario {current}/{total}",
+    "alreadyPracticed": "Déjà pratiqué",
+    "restartButton": "Reprendre au 1er",
+    "swipeHint": "Astuce mobile : glissez à gauche (Arnaque) ou à droite (Légitime).",
+    "choiceScam": "C'est une arnaque",
+    "choiceLegit": "Message légitime",
+    "submitError": "Impossible d'enregistrer votre réponse.",
+    "correctHeading": "Bravo ! Bon réflexe.",
+    "incorrectHeading": "Pas tout à fait — voici ce qu'il fallait repérer",
+    "storedTipNotice": "Explication locale affichée (IA indisponible).",
+    "redFlagsLabel": "Indices clés dans ce message",
+    "nextScenarioButton": "Scénario suivant"
+  },
+  "reportsPage": {
+    "eyebrow": "Historique & Signalements",
+    "title": "Mes analyses et signalements",
+    "subtitle": "Retrouvez vos messages analysés, exportez une fiche récapitulative ou signalez un nouvel incident.",
+    "tabs": {
+      "analyses": "Mes analyses ({count})",
+      "reports": "Mes signalements ({count})"
+    },
+    "filters": {
+      "risk": "Niveau de risque",
+      "channel": "Canal",
+      "date": "Période",
+      "all": "Tous",
+      "dangerous": "Dangereux",
+      "suspicious": "Suspect",
+      "safe": "Sûr",
+      "allTime": "Tout",
+      "last7Days": "7 derniers jours",
+      "last30Days": "30 derniers jours"
+    },
+    "emptyAnalyses": "Aucune analyse ne correspond à ces filtres.",
+    "emptyReports": "Aucun signalement enregistré pour le moment.",
+    "inspectButton": "Détails",
+    "prevPage": "Précédent",
+    "nextPage": "Suivant",
+    "statuses": {
+      "OPEN": "Ouvert",
+      "REVIEWED": "Examiné",
+      "DISMISSED": "Classé"
+    },
+    "form": {
+      "title": "Signaler une arnaque",
+      "linkLabel": "Lier à une analyse récente (optionnel)",
+      "noLinkedAnalysis": "Aucune analyse liée",
+      "noteLabel": "Que s'est-il passé ?",
+      "notePlaceholder": "Décrivez l'appel, le SMS ou la demande reçue (sans données réelles)...",
+      "submitButton": "Envoyer le signalement"
+    },
+    "noteTooShort": "Ajoutez au moins 5 caractères pour décrire l'incident.",
+    "submitError": "Impossible d'enregistrer le signalement.",
+    "submitSuccess": "Signalement enregistré ! Score de sécurité mis à jour.",
+    "exportPdfButton": "Exporter PDF / Imprimer",
+    "drawer": {
+      "redactedText": "Texte analysé (données masquées)",
+      "whatTheyWant": "Objectif détecté"
+    }
+  },
   "controls": {
     "themeLabel": "Changer le thème",
     "light": "Clair",

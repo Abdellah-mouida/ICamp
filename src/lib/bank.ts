@@ -235,3 +235,167 @@ export async function getBankUserContext(
     return { data: null, dbError: true };
   }
 }
+
+export interface StoredAnalysisSummary {
+  id: string;
+  channel: string;
+  redactedInput: string;
+  riskScore: number;
+  riskLevel: "SAFE" | "SUSPICIOUS" | "DANGEROUS";
+  scamType: string;
+  resultJson: unknown;
+  createdAt: string;
+}
+
+export interface StoredReportSummary {
+  id: string;
+  analysisId: string | null;
+  note: string;
+  status: "OPEN" | "REVIEWED" | "DISMISSED";
+  createdAt: string;
+  analysis: {
+    id: string;
+    channel: string;
+    riskScore: number;
+    riskLevel: "SAFE" | "SUSPICIOUS" | "DANGEROUS";
+    scamType: string;
+  } | null;
+}
+
+export async function getLatestUserAnalysis(
+  userId: string,
+  analysisId?: string,
+): Promise<StoredAnalysisSummary | null> {
+  if (!isDatabaseConfigured()) {
+    return null;
+  }
+
+  try {
+    const row = analysisId
+      ? await prisma.scamAnalysis.findFirst({
+          where: {
+            id: analysisId,
+            OR: [{ userId }, { userId: null }],
+          },
+        })
+      : await prisma.scamAnalysis.findFirst({
+          where: { userId },
+          orderBy: { createdAt: "desc" },
+        });
+
+    if (!row) {
+      return null;
+    }
+
+    return {
+      id: row.id,
+      channel: row.channel,
+      redactedInput: row.redactedInput,
+      riskScore: row.riskScore,
+      riskLevel: row.riskLevel,
+      scamType: row.scamType,
+      resultJson: row.resultJson,
+      createdAt: row.createdAt.toISOString(),
+    };
+  } catch (err) {
+    console.error("[bank] Failed to fetch latest analysis:", err);
+    return null;
+  }
+}
+
+export async function getAcademyState(userId: string): Promise<{
+  results: Array<{
+    scenarioId: string;
+    correct: boolean;
+    createdAt: string;
+  }>;
+  dbError: boolean;
+}> {
+  if (!isDatabaseConfigured()) {
+    return { results: [], dbError: true };
+  }
+
+  try {
+    const rows = await prisma.quizResult.findMany({
+      where: { userId },
+      orderBy: { createdAt: "desc" },
+      select: {
+        scenarioId: true,
+        correct: true,
+        createdAt: true,
+      },
+    });
+    return {
+      dbError: false,
+      results: rows.map((r) => ({
+        scenarioId: r.scenarioId,
+        correct: r.correct,
+        createdAt: r.createdAt.toISOString(),
+      })),
+    };
+  } catch (err) {
+    console.error("[bank] Failed to load academy quiz results:", err);
+    return { results: [], dbError: true };
+  }
+}
+
+export async function getUserReportsData(userId: string): Promise<{
+  analyses: StoredAnalysisSummary[];
+  reports: StoredReportSummary[];
+  dbError: boolean;
+}> {
+  if (!isDatabaseConfigured()) {
+    return { analyses: [], reports: [], dbError: true };
+  }
+
+  try {
+    const [analyses, reports] = await Promise.all([
+      prisma.scamAnalysis.findMany({
+        where: { OR: [{ userId }, { userId: null }] },
+        orderBy: { createdAt: "desc" },
+        take: 100,
+      }),
+      prisma.scamReport.findMany({
+        where: { userId },
+        orderBy: { createdAt: "desc" },
+        take: 100,
+        include: {
+          analysis: {
+            select: {
+              id: true,
+              channel: true,
+              riskScore: true,
+              riskLevel: true,
+              scamType: true,
+            },
+          },
+        },
+      }),
+    ]);
+
+    return {
+      dbError: false,
+      analyses: analyses.map((a) => ({
+        id: a.id,
+        channel: a.channel,
+        redactedInput: a.redactedInput,
+        riskScore: a.riskScore,
+        riskLevel: a.riskLevel,
+        scamType: a.scamType,
+        resultJson: a.resultJson,
+        createdAt: a.createdAt.toISOString(),
+      })),
+      reports: reports.map((r) => ({
+        id: r.id,
+        analysisId: r.analysisId,
+        note: r.note,
+        status: r.status,
+        createdAt: r.createdAt.toISOString(),
+        analysis: r.analysis,
+      })),
+    };
+  } catch (err) {
+    console.error("[bank] Failed to load reports data:", err);
+    return { analyses: [], reports: [], dbError: true };
+  }
+}

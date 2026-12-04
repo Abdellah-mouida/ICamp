@@ -515,6 +515,188 @@
       }
     }
   },
+  "shieldPage": {
+    "eyebrow": "درع الاحتيال الذكي",
+    "title": "فاحص الرسائل ولقطات الشاشة",
+    "subtitle": "ألصق رسالة SMS أو بريداً إلكترونياً أو رابطاً أو أرفق لقطة شاشة. تُخفى المعطيات الحساسة تلقائياً قبل التحليل.",
+    "inputTitle": "القناة والمحتوى المراد فحصه",
+    "channels": {
+      "SMS": "SMS",
+      "EMAIL": "بريد",
+      "WHATSAPP": "واتساب",
+      "CALL": "مكالمة",
+      "URL": "رابط"
+    },
+    "inputLabel": "الرسالة أو المكالمة المشبوهة",
+    "placeholders": {
+      "SMS": "ألصق رسالة SMS هنا...",
+      "EMAIL": "ألصق نص البريد الإلكتروني هنا...",
+      "WHATSAPP": "ألصق رسالة واتساب هنا...",
+      "CALL": "صف ما طلبه المتصل منك...",
+      "URL": "ألصق الرابط المشبوه (https://...)"
+    },
+    "piiNotice": "إخفاء تلقائي للمعطيات الشخصية قبل الذكاء الاصطناعي",
+    "presetsLabel": "أمثلة سريعة:",
+    "screenshotLabel": "لقطة شاشة (اختياري)",
+    "uploadButton": "اختيار صورة",
+    "screenshotAlt": "معاينة لقطة الشاشة",
+    "removeImage": "إزالة الصورة",
+    "screenshotHint": "JPEG أو PNG أو WebP · بحد أقصى 3 ميجابايت · عبر Gemini Vision.",
+    "imageInvalidType": "صيغة غير مدعومة. استعمل JPEG أو PNG أو WebP.",
+    "imageTooLarge": "حجم الصورة يتجاوز 3 ميجابايت.",
+    "emptyInputError": "أدخل رسالة أو أرفق لقطة شاشة.",
+    "analyzeError": "تعذر تحليل الرسالة حالياً.",
+    "analyzing": "جارٍ التحليل...",
+    "analyzeButton": "تحليل عبر Scam Shield",
+    "emptyTitle": "جاهز للتحقق قبل التصرف",
+    "emptyDescription": "اختر القناة وألصق الرسالة لتحصل على مؤشر الخطورة وتظليل العبارات المشبوهة وخطوات توقف ← تحقق ← أبلغ.",
+    "resultTitle": "نتيجة Scam Shield",
+    "scamTypes": {
+      "phishing_sms": "تصيد / رابط مزيف",
+      "vishing_fake_advisor": "اتصال مستشار بنكي مزيف",
+      "otp_theft": "سرقة رمز OTP / PIN",
+      "whatsapp_family_emergency": "طلب عاجل عبر واتساب",
+      "fake_marketplace": "مشتري مزيف",
+      "investment_crypto": "وعد بأرباح / عملات رقمية",
+      "fake_refund_admin": "استرداد مالي مزيف",
+      "legitimate": "رسالة سليمة على الأرجح",
+      "other": "حالة مشبوهة"
+    },
+    "confidenceLabel": "نسبة الثقة: {value}%",
+    "fallbackNotice": "تم استخدام التحليل الفوري بالقواعد المحلية لعدم توفر الذكاء الاصطناعي.",
+    "whatTheyWantLabel": "ما يسعى إليه المرسل",
+    "redactedCount": "تم إخفاء {count} معطى حساس قبل الإرسال.",
+    "highlightedTextLabel": "العبارات عالية المخاطر المرصودة",
+    "redFlagsTitle": "مؤشرات الخطر المكتشفة",
+    "noRedFlags": "لم يتم رصد مؤشرات احتيال واضحة.",
+    "doNotTitle": "تجنب تماماً",
+    "reportButton": "إبلاغ",
+    "reportedButton": "تم الإبلاغ",
+    "reportSuccess": "تم حفظ البلاغ ورفع مؤشر الأمان!",
+    "reportError": "تعذر حفظ البلاغ.",
+    "saveButton": "محفوظ في السجل",
+    "savedButton": "تم الحفظ",
+    "savedSuccess": "تم حفظ التحليل في سجل البلاغات والتحليلات.",
+    "askCoachButton": "اسأل المدرب",
+    "officialChannelButton": "القناة الرسمية"
+  },
+  "coachPage": {
+    "eyebrow": "المدرب الذكي ضد الاحتيال",
+    "title": "توجيه هادئ وتدريب على الرفض",
+    "subtitle": "اطرح أسئلتك بثقة أو تدرب على مواجهة محتال افتراضي مباشرة.",
+    "modes": {
+      "coach": "وضع المدرب",
+      "roleplay": "محاكاة محتال"
+    },
+    "contextLabel": "آخر تحليل:",
+    "contextActive": "السياق مفعّل",
+    "contextInactive": "تضمين السياق",
+    "fallbackNotice": "تم استخدام التوجيه المحلي لعدم توفر البث الذكي حالياً.",
+    "retryButton": "إعادة المحاولة",
+    "clearButton": "مسح المحادثة",
+    "emptyCoachTitle": "رأيك الثاني الهادئ قبل أي قرار",
+    "emptyCoachDesc": "اشرح الرسالة أو المكالمة التي وصلتك وسنرشدك خطوة بخطوة دون أي لوم.",
+    "emptyRoleplayTitle": "تدريب آمن بمحاكاة محتال",
+    "emptyRoleplayDesc": "يلعب الذكاء الاصطناعي دور محتال يحاول استعجالك. تدرب على الرفض ثم اطلب تقييمك.",
+    "typing": "المدرب يكتب...",
+    "streamError": "انقطع الرد. يمكنك إعادة المحاولة.",
+    "prompts": {
+      "coach1": "هل يحق لمستشار بنكي طلب رمز SMS الخاص بي؟",
+      "coach2": "وصلني رابط حول طرد موقوف في الجمارك، ماذا أفعل؟",
+      "coach3": "كيف أتحقق من تحويل عاجل بأمان؟",
+      "roleplayStart": "ابدأ محاكاة اتصال من مستشار بنكي مزيف.",
+      "roleplayRefuse": "أرفض مشاركة أي رمز وسأتحقق عبر التطبيق الرسمي.",
+      "roleplayScore": "إنهاء المحاكاة: أعطني نتيجتي وملاحظاتك."
+    },
+    "inputPlaceholderCoach": "صف ما يُطلب منك فعله...",
+    "inputPlaceholderRoleplay": "أجب المحتال أو اكتب «إنهاء» للحصول على التقييم...",
+    "stopButton": "إيقاف",
+    "sendButton": "إرسال"
+  },
+  "academyPage": {
+    "eyebrow": "أكاديمية مكافحة الاحتيال",
+    "title": "تدريب تفاعلي عبر 12 سيناريو",
+    "subtitle": "درّب حدسك على التمييز بين الإشعارات البنكية الحقيقية وأساليب الاحتيال الشائعة.",
+    "securityScoreLabel": "مؤشر الأمان",
+    "stats": {
+      "xp": "الخبرة",
+      "level": "المستوى",
+      "streak": "سلسلة الأيام",
+      "days": "ي",
+      "progress": "التقدم"
+    },
+    "levels": {
+      "l1": "مبتدئ يقظ",
+      "l2": "ملاحظ دقيق",
+      "l3": "حارس وفاء",
+      "l4": "خبير الدرع"
+    },
+    "badges": {
+      "first_reflex": "أول رد فعل",
+      "eagle_eye": "عين الصقر (+5)",
+      "zero_trust": "بلا فخاخ (+9)",
+      "graduate": "خريج الأكاديمية (12/12)"
+    },
+    "scenarioCounter": "سيناريو {current}/{total}",
+    "alreadyPracticed": "تم التدرب عليه",
+    "restartButton": "العودة للأول",
+    "swipeHint": "للهاتف: اسحب يساراً (احتيال) أو يميناً (سليم).",
+    "choiceScam": "هذا احتيال",
+    "choiceLegit": "رسالة سليمة",
+    "submitError": "تعذر تسجيل إجابتك.",
+    "correctHeading": "أحسنت! تصرف سليم.",
+    "incorrectHeading": "قريب جداً — إليك ما يجب الانتباه إليه",
+    "storedTipNotice": "عرض الشرح المحلي (الذكاء الاصطناعي غير متاح).",
+    "redFlagsLabel": "المؤشرات الأساسية في هذه الرسالة",
+    "nextScenarioButton": "السيناريو التالي"
+  },
+  "reportsPage": {
+    "eyebrow": "السجل والبلاغات",
+    "title": "تحليلاتي وبلاغات الاحتيال",
+    "subtitle": "راجع الفحوصات السابقة أو صدّر ملخص PDF أو أرسل بلاغاً جديداً.",
+    "tabs": {
+      "analyses": "تحليلاتي ({count})",
+      "reports": "بلاغاتي ({count})"
+    },
+    "filters": {
+      "risk": "مستوى الخطورة",
+      "channel": "القناة",
+      "date": "الفترة",
+      "all": "الكل",
+      "dangerous": "خطير",
+      "suspicious": "مشبوه",
+      "safe": "آمن",
+      "allTime": "كل الأوقات",
+      "last7Days": "آخر 7 أيام",
+      "last30Days": "آخر 30 يوماً"
+    },
+    "emptyAnalyses": "لا توجد تحليلات مطابقة لهذه الفلاتر.",
+    "emptyReports": "لم يتم تسجيل أي بلاغات بعد.",
+    "inspectButton": "تفاصيل",
+    "prevPage": "السابق",
+    "nextPage": "التالي",
+    "statuses": {
+      "OPEN": "مفتوح",
+      "REVIEWED": "تمت المراجعة",
+      "DISMISSED": "مغلق"
+    },
+    "form": {
+      "title": "الإبلاغ عن احتيال",
+      "linkLabel": "ربط بتحليل حديث (اختياري)",
+      "noLinkedAnalysis": "بدون تحليل مرتبط",
+      "noteLabel": "ماذا حدث؟",
+      "notePlaceholder": "صف المكالمة أو الرسالة المشبوهة (بمعطيات تجريبية فقط)...",
+      "submitButton": "إرسال البلاغ"
+    },
+    "noteTooShort": "يرجى كتابة 5 أحرف على الأقل.",
+    "submitError": "تعذر إرسال البلاغ.",
+    "submitSuccess": "تم تسجيل البلاغ وتحديث مؤشر الأمان!",
+    "exportPdfButton": "تصدير PDF / طباعة",
+    "drawer": {
+      "redactedText": "النص المحلل (بعد الإخفاء)",
+      "whatTheyWant": "الهدف المرصود"
+    }
+  },
   "controls": {
     "themeLabel": "تبديل المظهر",
     "light": "فاتح",
