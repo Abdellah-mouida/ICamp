@@ -28,8 +28,8 @@ Do not introduce alternative libraries or replace any item below without explici
 | Language | TypeScript (`strict: true`) |
 | Styling & UI | Tailwind CSS, `shadcn/ui`, `lucide-react` |
 | Animation & Smooth Scroll | Framer Motion, GSAP + ScrollTrigger, Lenis |
-| Database & ORM | Prisma on Neon Postgres (pooled `DATABASE_URL` + `DIRECT_URL`) |
-| Storage & Optional Auth | Supabase (Storage for team photos, optional Auth) |
+| Database & ORM | Prisma on Neon Postgres (pooled `DATABASE_URL` + `DIRECT_URL`) — the only backend service |
+| Sessions | Signed `httpOnly` cookies using `process.env.SESSION_SECRET` (min 32 chars); no third-party auth |
 | AI | Google Gemini API via `@google/genai` (server-side only, model from `process.env.AI_MODEL`, default `"gemini-3.5-flash"`, behind a provider-agnostic interface in `src/lib/ai/client.ts`) |
 | Validation & Forms | `zod`, `react-hook-form` |
 | Charts | `recharts` |
@@ -64,7 +64,7 @@ Do not introduce alternative libraries or replace any item below without explici
     │   │   │   ├── academy/           # Interactive scam training scenarios
     │   │   │   └── reports/           # File and track fictional scam reports
     │   │   └── team/
-    │   │       └── manage/            # Team 15 admin CRUD + photo upload
+    │   │       └── manage/            # Team 15 admin CRUD
     │   └── api/
     │       ├── ai/
     │       │   ├── analyze/           # POST: Scam message/URL/situation analysis
@@ -82,7 +82,6 @@ Do not introduce alternative libraries or replace any item below without explici
     │   └── motion/                    # Motion wrappers, GSAP scroll triggers, Lenis provider
     ├── lib/
     │   ├── prisma.ts                  # Singleton Prisma client
-    │   ├── supabase.ts                # Supabase client & storage helpers
     │   ├── rate-limit.ts              # Route rate limiter
     │   ├── utils.ts                   # Shared helpers (cn, formatting)
     │   └── ai/
@@ -126,7 +125,8 @@ Client Request
 
 ## 5. Security Rules
 
-1. **Server-Side Secrets Only**: `GEMINI_API_KEY`, `DATABASE_URL`, `DIRECT_URL`, and Supabase service/admin keys must never be exposed to client components or `NEXT_PUBLIC_*` env vars.
+1. **Server-Side Secrets Only**: `GEMINI_API_KEYS` (or `GEMINI_API_KEY`), `DATABASE_URL`, `DIRECT_URL`, `SESSION_SECRET`, and `TEAM_ADMIN_CODE` must never be exposed to client components or `NEXT_PUBLIC_*` env vars.
+   - Required env vars: `DATABASE_URL`, `DIRECT_URL`, `GEMINI_API_KEYS` (or `GEMINI_API_KEY`), `AI_MODEL`, `SESSION_SECRET` (min 32 chars), `TEAM_ADMIN_CODE`, `OFFICIAL_BANK_CONTACT_URL`.
 2. **Strict Input Validation**: Validate every API request body, query param, and route param with **Zod** before processing. Reject malformed requests with HTTP `400`.
 3. **Rate Limiting**: Enforce rate limiting (`src/lib/rate-limit.ts`) on all AI routes (`/api/ai/*`) and write routes (`/api/reports`, `/api/team/*`). Return HTTP `429` with `Retry-After` when exceeded.
 4. **Input Length Caps**: Enforce strict max character limits in Zod schemas (e.g., analyze text ≤ 2,500 chars, coach message ≤ 1,000 chars, report description ≤ 2,000 chars) and matching UI limits.
@@ -142,7 +142,7 @@ Client Request
      - Email addresses
      - OTP-like verification codes (4–8 digit standalone codes near OTP/code keywords)
    - Never send raw PII to Gemini or persist raw PII in AI logs.
-7. **Upload Validation**: For team photo uploads to Supabase Storage, validate MIME type (`image/jpeg`, `image/png`, `image/webp` only) and file size (e.g., max 2 MB) both client- and server-side, and sanitize filenames.
+7. **Session Cookies**: Demo login and team admin sessions use signed `httpOnly` cookies verified with `SESSION_SECRET` (min 32 chars). There is no third-party auth. Do not include team photo upload options.
 8. **Security Headers & CSP**: Configure Next.js security headers (`Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`).
 9. **Official Bank Contact Rule**: **Never** invent, hardcode, or let the AI hallucinate bank phone numbers, hotlines, or support emails. Always reference `process.env.OFFICIAL_BANK_CONTACT_URL` (with a safe fictional/official placeholder link in `.env.example`).
 
@@ -189,7 +189,7 @@ The project is complete only when all of the following are verified end-to-end:
 - [ ] **Anti-Scam Coach**: User chats with the AI Coach about a live or hypothetical scam and gets empathetic, non-blaming guidance.
 - [ ] **Academy**: User completes an interactive scam scenario and receives immediate educational feedback tied to STOP → VERIFY → REPORT.
 - [ ] **Reports**: User files a fictional scam report and sees it listed in their reports history (persisted in Postgres).
-- [ ] **Team Management**: Team admin can add, edit, and delete Team 15 members (with photo upload to Supabase Storage), and changes appear on the landing page.
+- [ ] **Team Management**: Team admin can add, edit, and delete Team 15 members, and changes appear on the landing page.
 - [ ] **Localization & Themes**: All flows work seamlessly in **FR** (default), **EN**, and **AR (RTL)**, in **dark and light** modes, and across **mobile and desktop** viewports.
 - [ ] **AI Resilience**: Disabling or timing out the Gemini API degrades gracefully to heuristic analysis with a visible user notice—zero crashes.
 - [ ] **Quality Checks**: Build, lint, typecheck, and Vitest/Playwright suites pass.
