@@ -56,9 +56,9 @@ If you prefer **Supabase Postgres** over Neon:
 
 ## Supabase Storage (`team-photos` bucket)
 
-Team 15 member portraits are stored in a **public-read** Supabase Storage bucket named `team-photos`. Uploads and deletions are performed **only on the server** using `SUPABASE_SERVICE_ROLE_KEY` (`createSupabaseAdminClient()` in `src/lib/supabase.ts`), after validating MIME type (`image/jpeg`, `image/png`, `image/webp`) and file size (max `2 MB`).
+Team 15 member portraits are stored in a **public-read** Supabase Storage bucket named `team-photos`. Client apps use `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (with optional server-only `SUPABASE_SECRET_KEY` / `SUPABASE_SERVICE_ROLE_KEY` for bypassing Storage RLS on uploads/deletions). Uploads are always validated server-side for MIME type (`image/jpeg`, `image/png`, `image/webp`) and file size (max `2 MB`).
 
-Run the following SQL in the **Supabase SQL Editor** to create the bucket and enforce public read-only access (clients cannot upload, overwrite, or delete directly):
+Run the following SQL in the **Supabase SQL Editor** to create the bucket and enforce public read-only access:
 
 ```sql
 -- 1. Create the public-read bucket (2 MB file limit, JPEG/PNG/WebP only)
@@ -82,6 +82,7 @@ on storage.objects for select
 to public
 using (bucket_id = 'team-photos');
 
--- Note: No INSERT / UPDATE / DELETE policies are granted to `anon` or `authenticated`.
--- Server-side uploads via SUPABASE_SERVICE_ROLE_KEY bypass RLS safely after server validation.
+-- Note: Keep INSERT/UPDATE/DELETE restricted and add SUPABASE_SECRET_KEY (or SUPABASE_SERVICE_ROLE_KEY)
+-- to .env for server-only uploads. Only if you intentionally run without a secret key in .env,
+-- add explicit bucket policies or use URL/avatar fallback in /team/manage.
 ```

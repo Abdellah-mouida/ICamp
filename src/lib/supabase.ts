@@ -9,39 +9,53 @@ export const ALLOWED_TEAM_PHOTO_MIME_TYPES = [
   "image/webp",
 ] as const;
 
-export function isSupabaseConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+function getSupabaseUrl(): string | undefined {
+  return process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || undefined;
+}
+
+function getSupabasePublishableKey(): string | undefined {
+  return (
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim() ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
+    undefined
   );
+}
+
+function getSupabaseSecretKey(): string | undefined {
+  return (
+    process.env.SUPABASE_SECRET_KEY?.trim() ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
+    undefined
+  );
+}
+
+export function isSupabaseConfigured(): boolean {
+  return Boolean(getSupabaseUrl() && getSupabasePublishableKey());
 }
 
 export function isSupabaseAdminConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.SUPABASE_SERVICE_ROLE_KEY,
-  );
+  return Boolean(getSupabaseUrl() && getSupabaseSecretKey());
 }
 
-function getPublicConfig(): { url: string; anonKey: string } {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+function getPublicConfig(): { url: string; publishableKey: string } {
+  const url = getSupabaseUrl();
+  const publishableKey = getSupabasePublishableKey();
 
-  if (!url || !anonKey) {
+  if (!url || !publishableKey) {
     throw new Error(
-      "Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY.",
+      "Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.",
     );
   }
 
-  return { url, anonKey };
+  return { url, publishableKey };
 }
 
 /**
- * Browser-safe Supabase client (uses public anon key only).
+ * Browser-safe Supabase client (uses public publishable key only).
  */
 export function createSupabaseBrowserClient(): SupabaseClient {
-  const { url, anonKey } = getPublicConfig();
-  return createBrowserClient(url, anonKey);
+  const { url, publishableKey } = getPublicConfig();
+  return createBrowserClient(url, publishableKey);
 }
 
 /**
@@ -52,11 +66,11 @@ export async function createSupabaseServerClient(): Promise<SupabaseClient> {
     throw new Error("createSupabaseServerClient must only be called on the server.");
   }
 
-  const { url, anonKey } = getPublicConfig();
+  const { url, publishableKey } = getPublicConfig();
   const { cookies } = await import("next/headers");
   const cookieStore = await cookies();
 
-  return createServerClient(url, anonKey, {
+  return createServerClient(url, publishableKey, {
     cookies: {
       getAll() {
         return cookieStore.getAll();
@@ -75,24 +89,48 @@ export async function createSupabaseServerClient(): Promise<SupabaseClient> {
 }
 
 /**
- * Server-only admin client using SUPABASE_SERVICE_ROLE_KEY.
- * Required for uploading/deleting objects in the `team-photos` bucket from API routes.
+ * Server-only admin client using SUPABASE_SECRET_KEY (or legacy SUPABASE_SERVICE_ROLE_KEY).
+ * Required when bypassing Storage RLS on the server for `team-photos` uploads/deletions.
  */
 export function createSupabaseAdminClient(): SupabaseClient {
   if (typeof window !== "undefined") {
     throw new Error("createSupabaseAdminClient must never be called in the browser.");
   }
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = getSupabaseUrl();
+  const secretKey = getSupabaseSecretKey();
 
-  if (!url || !serviceRoleKey) {
+  if (!url || !secretKey) {
     throw new Error(
-      "Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY.",
+      "Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SECRET_KEY / SUPABASE_SERVICE_ROLE_KEY.",
     );
   }
 
-  return createClient(url, serviceRoleKey, {
+  return createClient(url, secretKey, {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+  });
+}
+
+/**
+ * Server-only storage client for team-photo uploads: prefers the admin secret key when
+ * configured, and falls back to the publishable key (if bucket policies permit it).
+ */
+export function createSupabaseStorageServerClient(): SupabaseClient {
+  if (typeof window !== "undefined") {
+    throw new Error(
+      "createSupabaseStorageServerClient must only be called on the server.",
+    );
+  }
+
+  if (isSupabaseAdminConfigured()) {
+    return createSupabaseAdminClient();
+  }
+
+  const { url, publishableKey } = getPublicConfig();
+  return createClient(url, publishableKey, {
     auth: {
       autoRefreshToken: false,
       persistSession: false,
