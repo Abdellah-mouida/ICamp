@@ -17,6 +17,8 @@ import {
 } from "@/lib/rate-limit";
 import { getDemoUserSessionId } from "@/lib/session";
 
+export const maxDuration = 30;
+
 export async function POST(request: Request): Promise<NextResponse> {
   const ip = getClientIp(request.headers);
   const limitResult = await rateLimiter.check(`ai:guard:${ip}`, 20, 60_000);

@@ -27,6 +27,8 @@ import {
 } from "@/lib/rate-limit";
 import { getDemoUserSessionId } from "@/lib/session";
 
+export const maxDuration = 30;
+
 const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 const ALLOWED_IMAGE_MIME = new Set(["image/jpeg", "image/png", "image/webp"]);
 

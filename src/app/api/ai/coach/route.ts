@@ -15,6 +15,8 @@ import {
   rateLimitHeaders,
 } from "@/lib/rate-limit";
 
+export const maxDuration = 30;
+
 function buildCoachHeuristicFallback(
   lastUserText: string,
   locale: AiLocale,

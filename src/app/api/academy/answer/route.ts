@@ -12,6 +12,8 @@ import {
 } from "@/lib/rate-limit";
 import { getDemoUserSessionId } from "@/lib/session";
 
+export const maxDuration = 15;
+
 const AcademyAnswerSchema = z.object({
   scenarioId: z.string().trim().min(1).max(80),
   guessedIsScam: z.boolean(),
