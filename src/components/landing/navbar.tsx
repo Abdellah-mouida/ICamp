@@ -2,9 +2,9 @@
 
 import { Menu, Shield } from "lucide-react";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 import { type ReactElement, useEffect, useState } from "react";
 import { Magnetic } from "@/components/motion/magnetic";
+import { SponsorLogos } from "@/components/shared/sponsor-logos";
 import { Button } from "@/components/ui/button";
 import { LocaleSwitcher } from "@/components/ui/locale-switcher";
 import {
@@ -67,28 +67,8 @@ export function Navbar(): ReactElement {
             </span>
           </a>
 
-          <div className="hidden items-center gap-2 border-s border-border ps-3 xl:flex">
-            <Image
-              src="/logos/attijariwafa-fondation.svg"
-              alt="Fondation Attijariwafa bank"
-              width={110}
-              height={28}
-              className="h-7 w-auto object-contain"
-            />
-            <Image
-              src="/logos/inzaj.svg"
-              alt="INZAJ"
-              width={78}
-              height={28}
-              className="h-7 w-auto object-contain"
-            />
-            <Image
-              src="/logos/icamp.svg"
-              alt="iCamp"
-              width={78}
-              height={28}
-              className="h-7 w-auto object-contain"
-            />
+          <div className="hidden items-center border-s border-border ps-3 xl:flex">
+            <SponsorLogos size="sm" priority />
           </div>
         </div>
 
@@ -163,28 +143,8 @@ export function Navbar(): ReactElement {
                 >
                   <Link href="/login">{tNav("tryDemo")}</Link>
                 </Button>
-                <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">
-                  <Image
-                    src="/logos/attijariwafa-fondation.svg"
-                    alt="Fondation Attijariwafa bank"
-                    width={110}
-                    height={28}
-                    className="h-7 w-auto object-contain"
-                  />
-                  <Image
-                    src="/logos/inzaj.svg"
-                    alt="INZAJ"
-                    width={78}
-                    height={28}
-                    className="h-7 w-auto object-contain"
-                  />
-                  <Image
-                    src="/logos/icamp.svg"
-                    alt="iCamp"
-                    width={78}
-                    height={28}
-                    className="h-7 w-auto object-contain"
-                  />
+                <div className="border-t border-border pt-4">
+                  <SponsorLogos size="sm" />
                 </div>
               </div>
             </SheetContent>

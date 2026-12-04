@@ -1,7 +1,7 @@
 import { Shield } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import Image from "next/image";
 import type { ReactElement } from "react";
+import { SponsorLogos } from "@/components/shared/sponsor-logos";
 import { Link } from "@/i18n/navigation";
 
 export async function Footer(): Promise<ReactElement> {
@@ -53,29 +53,7 @@ export async function Footer(): Promise<ReactElement> {
           <p className="max-w-2xl text-xs leading-relaxed text-muted">
             {tFooter("disclaimer")}
           </p>
-          <div className="flex flex-wrap items-center gap-4">
-            <Image
-              src="/logos/attijariwafa-fondation.svg"
-              alt="Fondation Attijariwafa bank"
-              width={130}
-              height={34}
-              className="h-8 w-auto object-contain"
-            />
-            <Image
-              src="/logos/inzaj.svg"
-              alt="INZAJ"
-              width={96}
-              height={34}
-              className="h-8 w-auto object-contain"
-            />
-            <Image
-              src="/logos/icamp.svg"
-              alt="iCamp"
-              width={96}
-              height={34}
-              className="h-8 w-auto object-contain"
-            />
-          </div>
+          <SponsorLogos size="md" />
         </div>
       </div>
     </footer>

@@ -14,10 +14,10 @@ import {
   Users,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import Image from "next/image";
 import type { ReactElement, ReactNode } from "react";
 import { logoutDemoUserAction } from "@/app/[locale]/(bank)/login/actions";
 import { QuickShieldDrawer } from "@/components/bank/quick-shield-drawer";
+import { SponsorLogos } from "@/components/shared/sponsor-logos";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -95,28 +95,8 @@ export function BankShell({
                 </span>
               </Link>
 
-              <div className="hidden items-center gap-2 border-s border-border ps-3 md:flex">
-                <Image
-                  src="/logos/attijariwafa-fondation.svg"
-                  alt="Fondation Attijariwafa bank"
-                  width={100}
-                  height={24}
-                  className="h-6 w-auto object-contain"
-                />
-                <Image
-                  src="/logos/inzaj.svg"
-                  alt="INZAJ"
-                  width={70}
-                  height={24}
-                  className="h-6 w-auto object-contain"
-                />
-                <Image
-                  src="/logos/icamp.svg"
-                  alt="iCamp"
-                  width={70}
-                  height={24}
-                  className="h-6 w-auto object-contain"
-                />
+              <div className="hidden items-center border-s border-border ps-3 md:flex">
+                <SponsorLogos size="sm" />
               </div>
             </div>
 
@@ -171,28 +151,8 @@ export function BankShell({
               </span>
             </Link>
 
-            <div className="hidden items-center gap-2 border-s border-border ps-3 xl:flex">
-              <Image
-                src="/logos/attijariwafa-fondation.svg"
-                alt="Fondation Attijariwafa bank"
-                width={96}
-                height={24}
-                className="h-6 w-auto object-contain"
-              />
-              <Image
-                src="/logos/inzaj.svg"
-                alt="INZAJ"
-                width={68}
-                height={24}
-                className="h-6 w-auto object-contain"
-              />
-              <Image
-                src="/logos/icamp.svg"
-                alt="iCamp"
-                width={68}
-                height={24}
-                className="h-6 w-auto object-contain"
-              />
+            <div className="hidden items-center border-s border-border ps-3 xl:flex">
+              <SponsorLogos size="sm" />
             </div>
 
             <Badge

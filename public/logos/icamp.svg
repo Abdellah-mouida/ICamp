@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="140" height="48" viewBox="0 0 140 48" fill="none">
-  <rect x="1" y="1" width="138" height="46" rx="10" stroke="#FBBF24" stroke-width="1.5" stroke-opacity="0.6"/>
-  <path d="M24 13L33 17V24C33 29.5 29.2 34.4 24 36C18.8 34.4 15 29.5 15 24V17L24 13Z" fill="#FBBF24"/>
-  <text x="42" y="29" fill="currentColor" font-family="system-ui, sans-serif" font-size="13" font-weight="700">iCamp</text>
-</svg>

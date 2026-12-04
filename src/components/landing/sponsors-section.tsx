@@ -5,31 +5,12 @@ import Image from "next/image";
 import type { ReactElement } from "react";
 import { Marquee } from "@/components/motion/marquee";
 import { Reveal } from "@/components/motion/reveal";
+import { ICampWordmark } from "@/components/shared/icamp-wordmark";
+import { SPONSOR_LOGOS } from "@/components/shared/sponsor-logos";
 import { Badge } from "@/components/ui/badge";
 
 export function SponsorsSection(): ReactElement {
   const t = useTranslations("sponsors");
-
-  const logos = [
-    {
-      src: "/logos/attijariwafa-fondation.svg",
-      alt: "Fondation Attijariwafa bank",
-      width: 220,
-      height: 56,
-    },
-    {
-      src: "/logos/inzaj.svg",
-      alt: "INZAJ",
-      width: 170,
-      height: 56,
-    },
-    {
-      src: "/logos/icamp.svg",
-      alt: "iCamp",
-      width: 170,
-      height: 56,
-    },
-  ];
 
   return (
     <section className="border-t border-border py-16 sm:py-20">
@@ -47,22 +28,33 @@ export function SponsorsSection(): ReactElement {
           <p className="text-sm text-muted sm:text-base">{t("thanks")}</p>
         </Reveal>
 
-        <div className="mt-8 rounded-xl border border-border bg-card/70 px-4 py-4">
+        <div className="mt-8 rounded-2xl border border-border bg-card/80 px-4 py-5">
           <Marquee duration={24}>
-            {logos.map((logo) => (
-              <div
-                key={logo.src}
-                className="flex items-center justify-center px-6"
-              >
+            <div className="flex items-center justify-center px-6">
+              <span className="inline-flex items-center dark:rounded-2xl dark:bg-white dark:px-3.5 dark:py-1.5">
                 <Image
-                  src={logo.src}
-                  alt={logo.alt}
-                  width={logo.width}
-                  height={logo.height}
+                  src={SPONSOR_LOGOS.attijariwafa.src}
+                  alt={SPONSOR_LOGOS.attijariwafa.alt}
+                  width={SPONSOR_LOGOS.attijariwafa.width}
+                  height={SPONSOR_LOGOS.attijariwafa.height}
                   className="h-11 w-auto object-contain sm:h-12"
                 />
-              </div>
-            ))}
+              </span>
+            </div>
+            <div className="flex items-center justify-center px-6">
+              <span className="inline-flex items-center dark:rounded-2xl dark:bg-white dark:px-3.5 dark:py-1.5">
+                <Image
+                  src={SPONSOR_LOGOS.injaz.src}
+                  alt={SPONSOR_LOGOS.injaz.alt}
+                  width={SPONSOR_LOGOS.injaz.width}
+                  height={SPONSOR_LOGOS.injaz.height}
+                  className="h-11 w-auto object-contain sm:h-12"
+                />
+              </span>
+            </div>
+            <div className="flex items-center justify-center px-6">
+              <ICampWordmark size="lg" />
+            </div>
           </Marquee>
         </div>
       </div>

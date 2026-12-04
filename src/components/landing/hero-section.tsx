@@ -14,6 +14,7 @@ import { AnimatedShield } from "@/components/motion/animated-shield";
 import { GradientMesh } from "@/components/motion/gradient-mesh";
 import { Magnetic } from "@/components/motion/magnetic";
 import { TypingText } from "@/components/motion/typing-text";
+import { SponsorLogos } from "@/components/shared/sponsor-logos";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -128,6 +129,9 @@ export function HeroSection(): ReactElement {
                 </p>
               </div>
             </div>
+          </div>
+          <div className="pt-2">
+            <SponsorLogos size="sm" priority />
           </div>
         </div>
 

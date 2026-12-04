@@ -13,6 +13,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { type ReactElement, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { loginDemoPersonaAction } from "@/app/[locale]/(bank)/login/actions";
+import { SponsorLogos } from "@/components/shared/sponsor-logos";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -200,6 +201,10 @@ export function PersonaLogin({
           })}
         </div>
       )}
+
+      <div className="mt-12 flex justify-center border-t border-border pt-8">
+        <SponsorLogos size="md" />
+      </div>
     </div>
   );
 }
