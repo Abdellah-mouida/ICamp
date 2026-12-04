@@ -1,0 +1,22 @@
+{
+  "brand": {
+    "name": "Wafa Shield",
+    "demoBadge": "Démo / données fictives",
+    "tagline": "Banque virtuelle protégée par IA — adoptez le bon réflexe avant d'agir."
+  },
+  "reflex": {
+    "stop": "Arrêter",
+    "verify": "Vérifier",
+    "report": "Signaler",
+    "stopDesc": "Arrêtez tout. Ne cliquez pas sur ce lien et ne partagez jamais votre code.",
+    "verifyDesc": "Vérifiez à la source via le canal officiel de votre banque.",
+    "reportDesc": "Signalez la tentative dans Wafa Shield pour protéger d'autres clients."
+  },
+  "controls": {
+    "themeLabel": "Changer le thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "localeLabel": "Langue",
+    "rtlCheck": "Direction du texte : de gauche à droite (LTR)"
+  }
+}

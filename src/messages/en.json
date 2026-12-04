@@ -1,0 +1,22 @@
+{
+  "brand": {
+    "name": "Wafa Shield",
+    "demoBadge": "Demo / fictional data",
+    "tagline": "AI-protected virtual bank — adopt the right reflex before you act."
+  },
+  "reflex": {
+    "stop": "Stop",
+    "verify": "Verify",
+    "report": "Report",
+    "stopDesc": "Stop right here. Do not click this link or share any code.",
+    "verifyDesc": "Verify directly through your bank's official channel.",
+    "reportDesc": "Report the attempt in Wafa Shield to help protect other customers."
+  },
+  "controls": {
+    "themeLabel": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark",
+    "localeLabel": "Language",
+    "rtlCheck": "Text direction: Left-to-right (LTR)"
+  }
+}
