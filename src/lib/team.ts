@@ -104,10 +104,20 @@ export async function getTeamMembers(): Promise<TeamMemberItem[]> {
     return [];
   }
 
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    return await fetchCachedTeamMembers();
+    return await Promise.race([
+      fetchCachedTeamMembers(),
+      new Promise<TeamMemberItem[]>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("team_db_timeout")), 2000);
+      }),
+    ]);
   } catch (error) {
     console.error("[team] Failed to load TeamMember records from Prisma:", error);
     return [];
+  } finally {
+    if (timer) {
+      clearTimeout(timer);
+    }
   }
 }

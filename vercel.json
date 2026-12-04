@@ -1,12 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["fra1"],
-  "functions": {
-    "src/app/api/ai/**/*.ts": {
-      "maxDuration": 30
-    },
-    "src/app/api/academy/**/*.ts": {
-      "maxDuration": 15
-    }
-  }
+  "regions": ["fra1"]
 }
