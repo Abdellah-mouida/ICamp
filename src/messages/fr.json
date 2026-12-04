@@ -311,7 +311,209 @@
     "report": "Signaler",
     "stopDesc": "Arrêtez tout. Ne cliquez pas sur ce lien et ne partagez jamais votre code. Un vrai conseiller ne vous pressera jamais ainsi.",
     "verifyDesc": "Vérifiez à la source. Fermez ce message et contactez votre banque uniquement via son site ou canal officiel.",
-    "reportDesc": "Signalez l'alerte. Enregistrez cette tentative dans Wafa Shield pour garder une trace et protéger d'autres clients."
+    "reportDesc": "Signalez l'alerte. Enregistrez cette tentative dans Wafa Shield pour garder une trace et protéger d'autres clients.",
+    "officialLink": "Canal officiel de la banque"
+  },
+  "bank": {
+    "nav": {
+      "dashboard": "Tableau de bord",
+      "transfer": "Virement",
+      "shield": "Scam Shield",
+      "coach": "Coach IA",
+      "academy": "Académie",
+      "reports": "Signalements",
+      "securityScore": "Score sécurité",
+      "switchPersona": "Changer de profil démo",
+      "backHome": "Retour à l'accueil",
+      "logout": "Quitter la démo"
+    },
+    "login": {
+      "noPasswordBadge": "Connexion instantanée sans mot de passe",
+      "title": "Choisissez un profil bancaire fictif",
+      "subtitle": "Explorez Wafa Shield dans la peau d'un étudiant, d'un retraité ou d'un dirigeant de PME. Toutes les données sont 100 % fictives.",
+      "securityLabel": "Sécurité {score}/100",
+      "demoBalance": "Solde démo cumulé",
+      "accountsCount": "{count} comptes fictifs",
+      "enterCta": "Ouvrir cet espace démo",
+      "signingIn": "Ouverture...",
+      "dbError": "Base de données indisponible pour le moment. Vérifiez la connexion Neon.",
+      "empty": "Aucun profil de démonstration trouvé. Exécutez le script de seed.",
+      "loginError": "Impossible d'ouvrir ce profil démo.",
+      "roles": {
+        "student": {
+          "badge": "Étudiant",
+          "desc": "Budget campus, petits achats et un vendeur récent sur site d'annonces à surveiller."
+        },
+        "retiree": {
+          "badge": "Retraité",
+          "desc": "Gestion de pension et santé, exposé aux faux appels de support et colis bloqués."
+        },
+        "smb": {
+          "badge": "Dirigeant PME",
+          "desc": "Trésorerie professionnelle avec virements fournisseurs et alerte changement de RIB."
+        }
+      }
+    },
+    "quickShield": {
+      "triggerLabel": "Scam Shield",
+      "triggerAria": "Ouvrir l'analyse rapide Scam Shield",
+      "title": "Analyse rapide Scam Shield",
+      "subtitle": "Collez un SMS, e-mail ou message douteux avant de répondre ou de transférer.",
+      "inputLabel": "Message suspect à vérifier",
+      "placeholder": "Collez ici le message reçu (ex: demande de code OTP, lien de colis ou changement de RIB)...",
+      "analyzeButton": "Analyser maintenant",
+      "analyzing": "Analyse en cours...",
+      "tooShort": "Saisissez au moins 3 caractères pour lancer l'analyse.",
+      "error": "Impossible d'analyser ce message pour le moment.",
+      "fallbackNotice": "Analyse instantanée par règles locales (mode hors-ligne / IA indisponible)."
+    },
+    "dashboard": {
+      "welcome": "Espace banque virtuelle",
+      "newTransferCta": "Nouveau virement",
+      "totalBalance": "Solde total fictif",
+      "virtualCard": "Carte virtuelle (Démo)",
+      "flipCard": "Retourner",
+      "cardHolder": "Titulaire",
+      "cardBackWarning": "Ne partagez jamais votre code PIN, CVV ni aucun code SMS, même avec un soi-disant conseiller.",
+      "cardFooterNote": "Carte 100 % fictive pour la démonstration Wafa Shield.",
+      "securityScoreTitle": "Score de vigilance",
+      "scoreLevels": {
+        "strong": "Vigilance élevée",
+        "growing": "En progression",
+        "needsAttention": "À renforcer"
+      },
+      "scoreBreakdown": "{quizzes} scénarios réussis · {reports} signalements",
+      "boostScoreCta": "Renforcer mon score à l'Académie",
+      "spendingChartTitle": "Dépenses par catégorie",
+      "spendingChartSubtitle": "Répartition sur les dernières opérations fictives (MAD)",
+      "noChartData": "Aucune dépense récente à afficher.",
+      "recentTransactionsTitle": "Dernières opérations",
+      "recentTransactionsSubtitle": "Activité simulée de vos comptes de démonstration",
+      "reportsCta": "Mes signalements",
+      "noTransactions": "Aucune opération enregistrée pour le moment.",
+      "flaggedBadge": "Signalé",
+      "loadError": "Impossible de charger votre espace de démonstration.",
+      "quickActions": {
+        "transfer": "Effectuer un virement",
+        "transferDesc": "Protégé par Transaction Guard",
+        "shield": "Analyser un message",
+        "shieldDesc": "SMS, appel, lien ou capture",
+        "coach": "Parler au Coach IA",
+        "coachDesc": "Conseils calmes ou simulation",
+        "academy": "Entraînement Académie",
+        "academyDesc": "12 scénarios anti-arnaque"
+      },
+      "categories": {
+        "food": "Repas",
+        "transport": "Transport",
+        "education": "Études",
+        "telecom": "Télécoms",
+        "groceries": "Courses",
+        "housing": "Logement",
+        "health": "Santé",
+        "transfer": "Virements",
+        "utilities": "Factures",
+        "suppliers": "Fournisseurs",
+        "services": "Services",
+        "logistics": "Logistique",
+        "taxes": "Impôts",
+        "maintenance": "Entretien",
+        "insurance": "Assurance",
+        "other": "Autre"
+      }
+    },
+    "transfer": {
+      "title": "Virement sécurisé · Transaction Guard",
+      "subtitle": "Chaque virement passe par un contrôle intelligent avant validation définitive.",
+      "loadError": "Impossible de charger les comptes de démonstration.",
+      "steps": {
+        "beneficiary": "1. Bénéficiaire",
+        "amount": "2. Montant",
+        "reason": "3. Contexte",
+        "review": "4. Contrôle IA"
+      },
+      "step1Title": "Choisir le bénéficiaire",
+      "existingTab": "Enregistrés",
+      "newTab": "Nouveau",
+      "newBadge": "Nouveau",
+      "newNameLabel": "Nom du bénéficiaire (fictif)",
+      "newNamePlaceholder": "Ex : Vendeur Annonce / Fournisseur",
+      "newIbanLabel": "RIB / IBAN fictif",
+      "fakeIbanHint": "Utilisez uniquement des identifiants fictifs de démonstration.",
+      "step2Title": "Compte source et montant",
+      "sourceAccountLabel": "Compte à débiter",
+      "amountLabel": "Montant en MAD",
+      "step3Title": "Motif et contexte du virement",
+      "step3Subtitle": "Aidez Transaction Guard à détecter une éventuelle pression extérieure.",
+      "reasonLabel": "Motif du virement (facultatif)",
+      "reasonPlaceholder": "Ex : Loyer mensuel, facture fournisseur, achat en ligne...",
+      "contextTitle": "Ces situations s'appliquent-elles à ce virement ?",
+      "contextSubtitle": "Cochez honnêtement : cela active la protection adaptée avant l'envoi.",
+      "contextChips": {
+        "someoneCalledMe": "Quelqu'un m'a appelé",
+        "toldToHurry": "On m'a demandé de me dépêcher",
+        "askedToKeepSecret": "On m'a demandé de garder le secret",
+        "newBeneficiary": "Nouveau bénéficiaire",
+        "askedForCode": "On m'a demandé un code"
+      },
+      "nextButton": "Continuer",
+      "backButton": "Retour",
+      "runGuardCta": "Vérifier avec Transaction Guard",
+      "checkingGuard": "Analyse de sécurité...",
+      "step4Title": "Verdict Transaction Guard",
+      "editTransfer": "Modifier",
+      "fallbackNotice": "Analyse instantanée par règles locales utilisée pendant que l'IA est indisponible.",
+      "guardScoreLabel": "Indice de risque du virement",
+      "reasonsTitle": "Signaux identifiés",
+      "coolingOffNotice": "Temps de pause obligatoire : vous pourrez débloquer l'action dans {seconds} s. Prenez ce moment pour vérifier.",
+      "verdicts": {
+        "green": {
+          "badge": "Feu vert · Sûr",
+          "headline": "Aucun signal suspect détecté sur ce virement."
+        },
+        "amber": {
+          "badge": "Feu orange · Prudence",
+          "headline": "Des signaux méritent une vérification rapide avant d'envoyer."
+        },
+        "red": {
+          "badge": "Feu rouge · Risque élevé",
+          "headline": "Forte probabilité de manipulation ou d'arnaque. Arrêtez-vous et vérifiez."
+        }
+      },
+      "actions": {
+        "cancel": "Annuler",
+        "cancelSafe": "Annuler ce virement (Recommandé)",
+        "confirmGreen": "Confirmer le virement démo",
+        "verifyOfficial": "Vérifier via le canal officiel",
+        "proceedAnyway": "Poursuivre malgré l'alerte",
+        "proceedLocked": "Poursuivre ({seconds}s)",
+        "reportAttempt": "Signaler cette tentative"
+      },
+      "outcome": {
+        "executedTitle": "Virement démo enregistré",
+        "executedDesc": "Votre virement fictif de {amount} a été enregistré sur le journal des opérations.",
+        "protectedTitle": "Virement mis en pause en toute sécurité",
+        "protectedDesc": "Aucun dirham fictif n'a été débité. Votre vigilance a renforcé votre score de sécurité.",
+        "reportedTitle": "Tentative bloquée et signalée",
+        "reportedDesc": "Le virement a été annulé et un signalement a été ajouté à votre historique Wafa Shield.",
+        "backDashboard": "Retour au tableau de bord",
+        "newTransfer": "Faire un autre virement"
+      },
+      "toasts": {
+        "executed": "Virement démo effectué.",
+        "paused": "Virement annulé avant envoi.",
+        "reported": "Tentative bloquée et signalée."
+      },
+      "errors": {
+        "selectBeneficiary": "Sélectionnez un bénéficiaire.",
+        "invalidNewBeneficiary": "Renseignez un nom et un RIB fictif valides.",
+        "noAccount": "Aucun compte de démonstration disponible.",
+        "invalidAmount": "Saisissez un montant positif valide.",
+        "insufficientFunds": "Solde fictif insuffisant sur ce compte.",
+        "guardFailed": "Erreur lors du contrôle Transaction Guard.",
+        "transferFailed": "Impossible de finaliser le virement démo."
+      }
+    }
   },
   "controls": {
     "themeLabel": "Changer le thème",

@@ -311,7 +311,209 @@
     "report": "Report",
     "stopDesc": "Stop right here. Do not click this link or share any code. A real bank advisor will never rush you like this.",
     "verifyDesc": "Verify directly. Close this message and contact your bank only through its official website or channel.",
-    "reportDesc": "Report the attempt. Log this alert in Wafa Shield to keep a record and help protect other customers."
+    "reportDesc": "Report the attempt. Log this alert in Wafa Shield to keep a record and help protect other customers.",
+    "officialLink": "Official bank contact"
+  },
+  "bank": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "transfer": "Transfer",
+      "shield": "Scam Shield",
+      "coach": "AI Coach",
+      "academy": "Academy",
+      "reports": "Reports",
+      "securityScore": "Security Score",
+      "switchPersona": "Switch demo persona",
+      "backHome": "Back to landing",
+      "logout": "Leave demo bank"
+    },
+    "login": {
+      "noPasswordBadge": "Instant passwordless demo sign-in",
+      "title": "Choose a fictional bank persona",
+      "subtitle": "Explore Wafa Shield as a university student, a retiree, or an SMB owner. All accounts and balances are 100% fictional.",
+      "securityLabel": "Security {score}/100",
+      "demoBalance": "Total demo balance",
+      "accountsCount": "{count} fictional accounts",
+      "enterCta": "Enter demo bank",
+      "signingIn": "Signing in...",
+      "dbError": "Database is currently unreachable. Check your Neon connection.",
+      "empty": "No demo personas found. Run the database seed script.",
+      "loginError": "Could not open this demo persona.",
+      "roles": {
+        "student": {
+          "badge": "Student",
+          "desc": "Campus budget, everyday payments, and a new classifieds seller to watch closely."
+        },
+        "retiree": {
+          "badge": "Retiree",
+          "desc": "Pension and healthcare spending, targeted by fake support calls and delivery SMS."
+        },
+        "smb": {
+          "badge": "SMB Owner",
+          "desc": "Business cashflow with supplier transfers and a sudden IBAN-change alert."
+        }
+      }
+    },
+    "quickShield": {
+      "triggerLabel": "Scam Shield",
+      "triggerAria": "Open quick Scam Shield analyzer",
+      "title": "Quick Scam Shield check",
+      "subtitle": "Paste a suspicious SMS, email, or message before replying or sending money.",
+      "inputLabel": "Suspicious message to check",
+      "placeholder": "Paste the message here (e.g., OTP request, parcel fee link, or urgent IBAN change)...",
+      "analyzeButton": "Analyze now",
+      "analyzing": "Analyzing...",
+      "tooShort": "Enter at least 3 characters to run an analysis.",
+      "error": "Could not analyze this message right now.",
+      "fallbackNotice": "Instant rule-based analysis was used while AI is unavailable."
+    },
+    "dashboard": {
+      "welcome": "Virtual demo bank",
+      "newTransferCta": "New transfer",
+      "totalBalance": "Total fictional balance",
+      "virtualCard": "Virtual card (Demo)",
+      "flipCard": "Flip",
+      "cardHolder": "Cardholder",
+      "cardBackWarning": "Never share your PIN, CVV, or SMS verification codes with anyone, including someone claiming to be bank staff.",
+      "cardFooterNote": "100% fictional card for the Wafa Shield demonstration.",
+      "securityScoreTitle": "Security Score",
+      "scoreLevels": {
+        "strong": "Strong vigilance",
+        "growing": "Building reflexes",
+        "needsAttention": "Needs practice"
+      },
+      "scoreBreakdown": "{quizzes} scenarios passed · {reports} reports filed",
+      "boostScoreCta": "Boost my score in Academy",
+      "spendingChartTitle": "Spending by category",
+      "spendingChartSubtitle": "Breakdown across recent fictional transactions (MAD)",
+      "noChartData": "No recent spending data to chart yet.",
+      "recentTransactionsTitle": "Recent transactions",
+      "recentTransactionsSubtitle": "Simulated activity across your demo accounts",
+      "reportsCta": "My reports",
+      "noTransactions": "No transactions recorded yet.",
+      "flaggedBadge": "Flagged",
+      "loadError": "Could not load your demo bank workspace.",
+      "quickActions": {
+        "transfer": "Make a transfer",
+        "transferDesc": "Protected by Transaction Guard",
+        "shield": "Analyze a message",
+        "shieldDesc": "SMS, call, link, or screenshot",
+        "coach": "Talk to AI Coach",
+        "coachDesc": "Calm advice or scam role-play",
+        "academy": "Academy training",
+        "academyDesc": "12 anti-scam scenarios"
+      },
+      "categories": {
+        "food": "Food",
+        "transport": "Transport",
+        "education": "Education",
+        "telecom": "Telecom",
+        "groceries": "Groceries",
+        "housing": "Housing",
+        "health": "Health",
+        "transfer": "Transfers",
+        "utilities": "Utilities",
+        "suppliers": "Suppliers",
+        "services": "Services",
+        "logistics": "Logistics",
+        "taxes": "Taxes",
+        "maintenance": "Maintenance",
+        "insurance": "Insurance",
+        "other": "Other"
+      }
+    },
+    "transfer": {
+      "title": "Protected transfer · Transaction Guard",
+      "subtitle": "Every transfer passes through a scam-reflex check before it is confirmed.",
+      "loadError": "Could not load your demo accounts.",
+      "steps": {
+        "beneficiary": "1. Beneficiary",
+        "amount": "2. Amount",
+        "reason": "3. Context",
+        "review": "4. AI Guard"
+      },
+      "step1Title": "Select beneficiary",
+      "existingTab": "Saved",
+      "newTab": "New",
+      "newBadge": "New",
+      "newNameLabel": "Beneficiary name (fictional)",
+      "newNamePlaceholder": "e.g., Marketplace Seller / Supplier",
+      "newIbanLabel": "Fictional IBAN / RIB",
+      "fakeIbanHint": "Use fictional demo identifiers only.",
+      "step2Title": "Source account and amount",
+      "sourceAccountLabel": "Account to debit",
+      "amountLabel": "Amount in MAD",
+      "step3Title": "Transfer reason and context",
+      "step3Subtitle": "Help Transaction Guard spot outside pressure before funds leave.",
+      "reasonLabel": "Reason / note (optional)",
+      "reasonPlaceholder": "e.g., Monthly rent, supplier invoice, online purchase...",
+      "contextTitle": "Do any of these apply right now?",
+      "contextSubtitle": "Select honestly — this activates the right safeguard before sending.",
+      "contextChips": {
+        "someoneCalledMe": "Someone called me",
+        "toldToHurry": "I was told to hurry",
+        "askedToKeepSecret": "I was asked to keep it secret",
+        "newBeneficiary": "New beneficiary",
+        "askedForCode": "I was asked for a code"
+      },
+      "nextButton": "Continue",
+      "backButton": "Back",
+      "runGuardCta": "Run Transaction Guard",
+      "checkingGuard": "Evaluating risk...",
+      "step4Title": "Transaction Guard verdict",
+      "editTransfer": "Edit",
+      "fallbackNotice": "Instant rule-based evaluation was used while AI is unavailable.",
+      "guardScoreLabel": "Transfer risk score",
+      "reasonsTitle": "Detected risk signals",
+      "coolingOffNotice": "Cooling-off pause active: override unlocks in {seconds}s. Use this pause to verify safely.",
+      "verdicts": {
+        "green": {
+          "badge": "Green · Clear",
+          "headline": "No suspicious signals detected on this transfer."
+        },
+        "amber": {
+          "badge": "Amber · Caution",
+          "headline": "Some signals deserve a quick verification before sending."
+        },
+        "red": {
+          "badge": "Red · High risk",
+          "headline": "Strong signs of social engineering or scam pressure. Stop and verify."
+        }
+      },
+      "actions": {
+        "cancel": "Cancel",
+        "cancelSafe": "Cancel transfer (Recommended)",
+        "confirmGreen": "Confirm demo transfer",
+        "verifyOfficial": "Verify via official channel",
+        "proceedAnyway": "Proceed anyway",
+        "proceedLocked": "Proceed anyway ({seconds}s)",
+        "reportAttempt": "Report scam attempt"
+      },
+      "outcome": {
+        "executedTitle": "Demo transfer completed",
+        "executedDesc": "Your fictional transfer of {amount} has been recorded in your activity ledger.",
+        "protectedTitle": "Transfer safely paused",
+        "protectedDesc": "No fictional funds left your account. Pausing to verify boosted your Security Score.",
+        "reportedTitle": "Attempt blocked and reported",
+        "reportedDesc": "The transfer was cancelled and a scam report was saved to your Wafa Shield log.",
+        "backDashboard": "Back to dashboard",
+        "newTransfer": "Start another transfer"
+      },
+      "toasts": {
+        "executed": "Demo transfer completed.",
+        "paused": "Transfer cancelled before sending.",
+        "reported": "Suspicious transfer cancelled and reported."
+      },
+      "errors": {
+        "selectBeneficiary": "Please select a beneficiary.",
+        "invalidNewBeneficiary": "Please enter a valid fictional name and IBAN.",
+        "noAccount": "No demo account available.",
+        "invalidAmount": "Please enter a valid positive amount.",
+        "insufficientFunds": "Insufficient fictional balance in this account.",
+        "guardFailed": "Could not run Transaction Guard.",
+        "transferFailed": "Could not complete demo transfer."
+      }
+    }
   },
   "controls": {
     "themeLabel": "Toggle theme",

@@ -15,6 +15,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 export function Navbar(): ReactElement {
@@ -114,7 +115,7 @@ export function Navbar(): ReactElement {
               asChild
               className="brand-gradient min-h-[44px] rounded-md px-4 font-semibold text-white shadow-sm transition-transform hover:brightness-105"
             >
-              <a href="#demo">{tNav("tryDemo")}</a>
+              <Link href="/login">{tNav("tryDemo")}</Link>
             </Button>
           </Magnetic>
         </div>
@@ -160,7 +161,7 @@ export function Navbar(): ReactElement {
                   className="brand-gradient min-h-[44px] w-full rounded-md font-semibold text-white"
                   onClick={() => setOpen(false)}
                 >
-                  <a href="#demo">{tNav("tryDemo")}</a>
+                  <Link href="/login">{tNav("tryDemo")}</Link>
                 </Button>
                 <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">
                   <Image

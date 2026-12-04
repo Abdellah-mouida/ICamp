@@ -1,0 +1,68 @@
+"use client";
+
+import { AlertTriangle, ShieldAlert, ShieldCheck } from "lucide-react";
+import type { ReactElement } from "react";
+import { cn } from "@/lib/utils";
+
+export type UnifiedRiskLevel =
+  | "safe"
+  | "suspicious"
+  | "dangerous"
+  | "green"
+  | "amber"
+  | "red";
+
+interface RiskBadgeProps {
+  level: UnifiedRiskLevel;
+  label: string;
+  className?: string;
+}
+
+const LEVEL_STYLES = {
+  safe: {
+    icon: ShieldCheck,
+    className: "border-safe/30 bg-safe-soft text-safe",
+  },
+  green: {
+    icon: ShieldCheck,
+    className: "border-safe/30 bg-safe-soft text-safe",
+  },
+  suspicious: {
+    icon: AlertTriangle,
+    className: "border-suspicious/40 bg-suspicious-soft text-text",
+  },
+  amber: {
+    icon: AlertTriangle,
+    className: "border-suspicious/40 bg-suspicious-soft text-text",
+  },
+  dangerous: {
+    icon: ShieldAlert,
+    className: "border-dangerous/30 bg-dangerous-soft text-dangerous",
+  },
+  red: {
+    icon: ShieldAlert,
+    className: "border-dangerous/30 bg-dangerous-soft text-dangerous",
+  },
+} as const;
+
+export function RiskBadge({
+  level,
+  label,
+  className,
+}: RiskBadgeProps): ReactElement {
+  const config = LEVEL_STYLES[level];
+  const Icon = config.icon;
+
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold",
+        config.className,
+        className,
+      )}
+    >
+      <Icon className="size-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+      <span>{label}</span>
+    </span>
+  );
+}
