@@ -85,7 +85,8 @@ Do not introduce alternative libraries or replace any item below without explici
     │   ├── rate-limit.ts              # Route rate limiter
     │   ├── utils.ts                   # Shared helpers (cn, formatting)
     │   └── ai/
-    │       ├── client.ts              # Provider-agnostic AI wrapper (@google/genai) + timeout/fallback handling
+    │       ├── client.ts              # Provider-agnostic AI wrapper (@google/genai) + timeout/failover
+    │       ├── key-pool.ts            # Round-robin Gemini API key pool + cooldown/failover state
     │       ├── prompts.ts             # System prompts with injection hardening
     │       ├── schemas.ts             # Zod schemas for AI inputs & structured JSON outputs
     │       ├── heuristics.ts          # Deterministic rules & pre-scoring engine
