@@ -13,6 +13,24 @@ enum RiskLevel {
   DANGEROUS
 }
 
+enum UserProfile {
+  SENIOR
+  STUDENT
+  ENTREPRENEUR
+}
+
+enum IdentityMethod {
+  FACE
+  FINGERPRINT
+  BOTH
+}
+
+enum IdentityOutcome {
+  VERIFIED
+  CHALLENGE
+  BLOCKED
+}
+
 enum Channel {
   SMS
   EMAIL
@@ -20,6 +38,8 @@ enum Channel {
   CALL
   WHATSAPP
   TRANSFER
+  LINK
+  QR
 }
 
 enum ReportStatus {
@@ -41,20 +61,26 @@ enum Decision {
 }
 
 model User {
-  id            String   @id @default(cuid())
-  name          String
-  email         String   @unique
-  persona       String
-  locale        String   @default("fr")
-  securityScore Int      @default(75)
-  createdAt     DateTime @default(now())
+  id                 String      @id @default(cuid())
+  name               String
+  email              String      @unique
+  persona            String
+  profile            UserProfile @default(STUDENT)
+  textScale          Float       @default(1.0)
+  enrolledDeviceHash String?
+  locale             String      @default("fr")
+  securityScore      Int         @default(75)
+  createdAt          DateTime    @default(now())
 
-  accounts      Account[]
-  beneficiaries Beneficiary[]
-  analyses      ScamAnalysis[]
-  guardChecks   GuardCheck[]
-  reports       ScamReport[]
-  quizResults   QuizResult[]
+  accounts       Account[]
+  beneficiaries  Beneficiary[]
+  analyses       ScamAnalysis[]
+  guardChecks    GuardCheck[]
+  reports        ScamReport[]
+  quizResults    QuizResult[]
+  linkChecks     LinkCheck[]
+  callChecks     CallCheck[]
+  identityChecks IdentityCheck[]
 
   @@index([createdAt])
 }
@@ -180,5 +206,53 @@ model TeamMember {
   createdAt DateTime @default(now())
 
   @@index([order])
+  @@index([createdAt])
+}
+
+model LinkCheck {
+  id               String    @id @default(cuid())
+  userId           String?
+  inputType        String
+  rawInputRedacted String
+  normalizedDomain String
+  score            Int
+  level            RiskLevel
+  signals          Json
+  createdAt        DateTime  @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model CallCheck {
+  id                 String    @id @default(cuid())
+  userId             String?
+  scenarioId         String?
+  redactedTranscript String
+  score              Int
+  level              RiskLevel
+  userAction         String
+  createdAt          DateTime  @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model IdentityCheck {
+  id         String          @id @default(cuid())
+  userId     String?
+  method     IdentityMethod
+  outcome    IdentityOutcome
+  deviceHash String
+  trusted    Boolean
+  createdAt  DateTime        @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
   @@index([createdAt])
 }

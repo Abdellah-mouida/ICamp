@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { createHash } from "node:crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 
@@ -12,10 +13,17 @@ if (!connectionString) {
 const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
+function hashDemoDevice(seedLabel: string): string {
+  return createHash("sha256").update(seedLabel).digest("hex");
+}
+
 interface SeedPersona {
   name: string;
   email: string;
   persona: "student" | "retiree" | "smb";
+  profile: "STUDENT" | "SENIOR" | "ENTREPRENEUR";
+  textScale: number;
+  enrolledDeviceHash: string;
   locale: "fr" | "en" | "ar";
   securityScore: number;
   accounts: {
@@ -39,9 +47,12 @@ interface SeedPersona {
 
 const PERSONAS: SeedPersona[] = [
   {
-    name: "Nadia El Fassi (Demo)",
-    email: "nadia.demo@wafashield.ma",
+    name: "Nadia El Fassi (Démo)",
+    email: "nadia.demo@banque-demo.example",
     persona: "student",
+    profile: "STUDENT",
+    textScale: 1.0,
+    enrolledDeviceHash: hashDemoDevice("vigilance-ia:device:student:nadia"),
     locale: "fr",
     securityScore: 78,
     accounts: [
@@ -101,10 +112,13 @@ const PERSONAS: SeedPersona[] = [
     ],
   },
   {
-    name: "Hassan Berrada (Demo)",
-    email: "hassan.demo@wafashield.ma",
+    name: "Hassan Berrada (Démo)",
+    email: "hassan.demo@banque-demo.example",
     persona: "retiree",
-    locale: "ar",
+    profile: "SENIOR",
+    textScale: 1.2,
+    enrolledDeviceHash: hashDemoDevice("vigilance-ia:device:senior:hassan"),
+    locale: "fr",
     securityScore: 64,
     accounts: [
       {
@@ -163,10 +177,13 @@ const PERSONAS: SeedPersona[] = [
     ],
   },
   {
-    name: "Karim Mansouri (Demo)",
-    email: "karim.demo@wafashield.ma",
+    name: "Karim Mansouri (Démo)",
+    email: "karim.demo@banque-demo.example",
     persona: "smb",
-    locale: "en",
+    profile: "ENTREPRENEUR",
+    textScale: 1.0,
+    enrolledDeviceHash: hashDemoDevice("vigilance-ia:device:entrepreneur:karim"),
+    locale: "fr",
     securityScore: 85,
     accounts: [
       {
@@ -232,7 +249,16 @@ const PERSONAS: SeedPersona[] = [
 ];
 
 async function main() {
-  console.log("Seeding Wafa Shield fictional demo personas...");
+  console.log("Seeding Vigilance IA · Banque Démo fictional personas...");
+
+  // Clean up any legacy @wafashield.ma demo records from pre-pivot seeds
+  await prisma.user.deleteMany({
+    where: {
+      email: {
+        endsWith: "@wafashield.ma",
+      },
+    },
+  });
 
   for (const p of PERSONAS) {
     const user = await prisma.user.upsert({
@@ -240,6 +266,9 @@ async function main() {
       update: {
         name: p.name,
         persona: p.persona,
+        profile: p.profile,
+        textScale: p.textScale,
+        enrolledDeviceHash: p.enrolledDeviceHash,
         locale: p.locale,
         securityScore: p.securityScore,
       },
@@ -247,14 +276,19 @@ async function main() {
         name: p.name,
         email: p.email,
         persona: p.persona,
+        profile: p.profile,
+        textScale: p.textScale,
+        enrolledDeviceHash: p.enrolledDeviceHash,
         locale: p.locale,
         securityScore: p.securityScore,
       },
     });
 
-    // Clear and re-create accounts/beneficiaries for deterministic idempotent seeds
     await prisma.beneficiary.deleteMany({ where: { userId: user.id } });
     await prisma.account.deleteMany({ where: { userId: user.id } });
+    await prisma.linkCheck.deleteMany({ where: { userId: user.id } });
+    await prisma.callCheck.deleteMany({ where: { userId: user.id } });
+    await prisma.identityCheck.deleteMany({ where: { userId: user.id } });
 
     const createdAccounts = [];
     for (const acc of p.accounts) {
@@ -294,8 +328,42 @@ async function main() {
       })),
     });
 
+    await prisma.linkCheck.create({
+      data: {
+        userId: user.id,
+        inputType: "link",
+        rawInputRedacted: "https://banque-dem0-securite.xyz/debloquer",
+        normalizedDomain: "banque-dem0-securite.xyz",
+        score: 88,
+        level: "DANGEROUS",
+        signals: ["lookalike_brand", "suspicious_tld", "urgency_keywords"],
+      },
+    });
+
+    await prisma.callCheck.create({
+      data: {
+        userId: user.id,
+        scenarioId: "call-otp-fraud-dept",
+        redactedTranscript:
+          "Faux conseiller demandant un code OTP [REDACTED_OTP] sous prétexte d'annuler un virement.",
+        score: 92,
+        level: "DANGEROUS",
+        userAction: "HUNG_UP",
+      },
+    });
+
+    await prisma.identityCheck.create({
+      data: {
+        userId: user.id,
+        method: "BOTH",
+        outcome: "VERIFIED",
+        deviceHash: p.enrolledDeviceHash,
+        trusted: true,
+      },
+    });
+
     console.log(
-      `  ✓ ${p.name} (${p.persona}): ${createdAccounts.length} accounts, ${p.transactions.length} transactions, ${p.beneficiaries.length} beneficiaries`,
+      `  ✓ ${p.name} (${p.profile}): ${createdAccounts.length} accounts, ${p.transactions.length} transactions, ${p.beneficiaries.length} beneficiaries`,
     );
   }
 
