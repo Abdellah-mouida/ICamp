@@ -816,7 +816,8 @@
     "description": "A temporary error occurred. Your demo banking data remains safe and unchanged.",
     "retry": "Try again",
     "backHome": "Back to home",
-    "backDashboard": "Back to dashboard"
+    "backDashboard": "Back to dashboard",
+    "offlineNotice": "Offline mode: Keno remains active locally using static heuristics and offline demo scenarios."
   },
   "notFound": {
     "badge": "404 Error",

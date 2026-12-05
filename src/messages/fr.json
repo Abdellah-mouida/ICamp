@@ -816,7 +816,8 @@
     "description": "Le service a rencontré une erreur temporaire. Vos données de démonstration restent intactes.",
     "retry": "Réessayer",
     "backHome": "Retour à l'accueil",
-    "backDashboard": "Retour au tableau de bord"
+    "backDashboard": "Retour au tableau de bord",
+    "offlineNotice": "Connexion absente : Keno continue en mode hors ligne (analyse locale et scénarios de démonstration actifs)."
   },
   "notFound": {
     "badge": "Erreur 404",

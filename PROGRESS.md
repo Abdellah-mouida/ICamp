@@ -12,6 +12,6 @@ Checklist for refactoring to **Keno** (*"La pause qui vous protège."*) on Next.
 - [x] **Step H**: Bank & module pages (`/login`, `/bank` dashboard + Scenario Director, `/keno-call`, `/keno-link`, `/keno-pause`, `/transfer`, `/ask`, `/academy`, `/reports`, 301 redirects)
 - [x] **Step I**: `/demo` hub and `/demo/jury` (keyboard shortcuts, 3-minute timer, speaker notes, offline golden fixtures)
 - [x] **Step J**: Complete & proofread FR, EN, AR translations (retire all old names, RTL pass, locale formatting)
-- [ ] **Step K**: Polish (axe & `jsx-a11y`, blur/backdrop mobile budget, security headers/CSP, error/404/500, `README.md`, `DEMO_SCRIPT.md`)
-- [ ] **Phase 9**: Deployment verification (`postinstall`, `prisma migrate deploy`, Node 22, `DEPLOY.md`, `/api/health`, live `scripts/check-routes.mjs`)
+- [x] **Step K**: Polish (axe & `jsx-a11y`, blur/backdrop mobile budget, security headers/CSP, `OfflineNotice`, `error.tsx`/`404`/`500`, `README.md`, `DEMO_SCRIPT.md`)
+- [x] **Phase 9**: Deployment setup (`postinstall`, `prisma migrate deploy`, Node 22, `DEPLOY.md`, `vercel.json`, `/api/health`, local `scripts/check-routes.mjs` — re-run `BASE_URL=https://<vercel-url> node scripts/check-routes.mjs` after pushing to Vercel)
 - [ ] **Phase 10**: Complete testing suite (Vitest ≥80%, fixture accuracy, API/Next 16 tests, component tests, Playwright E2E + Scenario Director + 20x jury run, visual regression, axe, Lighthouse mobile + Slow 4G + 4x CPU, security audit, CI, `TEST_REPORT.md`)

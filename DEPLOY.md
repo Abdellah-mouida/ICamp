@@ -1,14 +1,14 @@
-# Vigilance IA — Vercel Deployment Checklist
+# Keno — Vercel Deployment Checklist
 
-Production deployment guide for **Vigilance IA** (Next.js 16 App Router + Neon Postgres + Prisma 7 + Google Gemini via `@google/genai`).
+Production deployment guide for **Keno** (Next.js 16 App Router + React 19 + Neon Postgres + Prisma 7 + Google Gemini via `@google/genai`).
 
-> **Architecture note:** Neon Postgres (via Prisma) is the only database/backend service. Sessions use signed `httpOnly` cookies (`SESSION_SECRET`). All money, accounts, SMS, URLs, and customers are fictional demo data (`Démo – données fictives`).
+> **Architecture note:** Neon Postgres (via Prisma) is the only database/backend service. Sessions use signed `httpOnly` cookies (`SESSION_SECRET`). All money, accounts, SMS, URLs, and customers are fictional demo data (`Démo, données fictives`).
 
 ---
 
 ## 1. Create & Configure Neon Postgres (Production)
 
-1. Sign in to [Neon Console](https://console.neon.tech) and create a project (e.g., `vigilance-ia-prod`).
+1. Sign in to [Neon Console](https://console.neon.tech) and create a project (e.g., `keno-prod`).
 2. Select **Frankfurt (`eu-central-1`)** to co-locate with Vercel's `fra1` region (`vercel.json`) for minimal latency from Morocco & Europe.
 3. Copy **both** connection strings from **Connection Details**:
    - **Pooled connection string** (`-pooler` host, `sslmode=verify-full` or `sslmode=require`) → `DATABASE_URL`
@@ -56,8 +56,8 @@ In **Vercel Project → Settings → Environment Variables**, add the following 
 | `AI_MODEL` | Yes | `gemini-3.5-flash` |
 | `SESSION_SECRET` | Yes | Random string, **minimum 32 characters** |
 | `TEAM_ADMIN_CODE` | Yes | Passcode for `/[locale]/team/manage` |
-| `OFFICIAL_BANK_CONTACT_URL` | Yes | `https://www.attijariwafabank.com/fr/contact` |
-| `OFFICIAL_DOMAINS` | Yes | `banque-demo.example,vigilance-ia.example` |
+| `OFFICIAL_BANK_CONTACT_URL` | Yes | `https://banque-demo.example/fr/contact-officiel` |
+| `OFFICIAL_DOMAINS` | Yes | `banque-demo.example,keno-demo.example` |
 | `NEXT_PUBLIC_SITE_URL` | Optional | Canonical HTTPS origin for `robots.txt` & `sitemap.xml` |
 
 ---
@@ -71,7 +71,7 @@ In **Vercel Project → Settings → Environment Variables**, add the following 
    - **Build Command**: `pnpm run build` (runs `scripts/safe-migrate.mjs` → `prisma migrate deploy` when `VERCEL=1`, then `next build`)
 2. **Region & Timeouts (`vercel.json` + Route Exports)**:
    - Serverless functions run in `fra1` (Frankfurt).
-   - AI routes (`/api/ai/*`) export `maxDuration = 30` (supports streaming Coach & Gemini Vision).
+   - AI routes (`/api/ai/*`) export `maxDuration = 30` (supports streaming Keno chat & Gemini Vision).
    - Academy answer route (`/api/academy/answer`) exports `maxDuration = 15`.
 3. **Post-Deploy Smoke Check**:
    - Hit `GET https://<your-domain>/api/health` and confirm:
@@ -79,15 +79,11 @@ In **Vercel Project → Settings → Environment Variables**, add the following 
      - `db.reachable: true`
      - `ai.configuredKeys >= 1`
      - `config.sessionSecretConfigured: true`
-   - Run the full route audit against your deployed URL:
+   - Run the full route audit against your deployed URL (covers `/fr`, `/en`, `/ar`, `/projet`, `/demo`, `/demo/jury`, `/bank`, `/keno-call`, `/keno-link`, `/keno-pause`, `/transfer`, `/ask`, `/academy`, `/reports`, `/team/manage`, and 301 redirects from legacy routes):
 
 ```bash
 BASE_URL="https://<your-domain>" node scripts/check-routes.mjs
 ```
-
-   - Verify `/fr`, `/en`, `/ar` (RTL), `/fr/projet`, `/fr/demo`, `/fr/demo/jury`, `/fr/link-checker`, `/fr/call-guardian`, `/fr/coach`, `/fr/transfer`, `/fr/academy`, `/fr/reports`, and `/fr/team/manage`.
-4. **Custom Domain (Optional)**:
-   - Add your domain in **Vercel → Settings → Domains**, configure the `A` / `CNAME` DNS records, and verify automatic TLS provisioning.
 
 ---
 
@@ -95,10 +91,6 @@ BASE_URL="https://<your-domain>" node scripts/check-routes.mjs
 
 - **Vercel Logs**: Inspect **Deployments → Logs / Runtime Logs** for API errors (`[api/ai/*]`, `[safe-migrate]`, `[team]`). API keys and PII are automatically redacted before logging.
 - **Health Monitoring**: Poll `/api/health` every 1–5 minutes (alerts on HTTP `503` when DB becomes unreachable or `ok: false`).
-- **Optional Sentry Integration**:
-  1. Run `npx @sentry/wizard@latest -i nextjs` and add `SENTRY_DSN` in Vercel env vars.
-  2. Update `connect-src` in `next.config.ts` CSP to permit your Sentry ingest domain (e.g., `https://*.ingest.sentry.io`).
-  3. Ensure `beforeSend` strips `request.data` / headers so user messages or cookies are never sent to Sentry.
 
 ---
 

@@ -7,6 +7,7 @@ import type { ReactElement, ReactNode } from "react";
 import { LenisProvider } from "@/components/motion/lenis-provider";
 import { PageTransition } from "@/components/motion/page-transition";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { OfflineNotice } from "@/components/shared/offline-notice";
 import { WarmupPing } from "@/components/shared/warmup-ping";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -96,6 +97,7 @@ export default async function LocaleLayout({
           >
             <TooltipProvider>
               <WarmupPing />
+              <OfflineNotice />
               <LenisProvider>
                 <PageTransition>{children}</PageTransition>
               </LenisProvider>
