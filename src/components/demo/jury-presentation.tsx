@@ -3,7 +3,6 @@
 import {
   ArrowLeft,
   ArrowRight,
-  Bot,
   CheckCircle2,
   Clock,
   Fingerprint,
@@ -12,6 +11,7 @@ import {
   Minimize2,
   NotebookText,
   Pause,
+  PauseCircle,
   PhoneCall,
   PhoneOff,
   Play,
@@ -19,14 +19,15 @@ import {
   RotateCcw,
   ScanFace,
   ShieldAlert,
-  ShieldCheck,
   Users,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import QRCode from "qrcode";
 import { type ReactElement, useCallback, useEffect, useMemo, useState } from "react";
 import { ClueChip } from "@/components/shared/clue-chip";
+import { KenoMark } from "@/components/shared/keno-mark";
 import { MandatoryNotices } from "@/components/shared/mandatory-notices";
+import { PauseCard } from "@/components/shared/pause-card";
 import { PhoneFrame } from "@/components/shared/phone-frame";
 import { SponsorLogos } from "@/components/shared/sponsor-logos";
 import { TrafficLight } from "@/components/shared/traffic-light";
@@ -46,6 +47,7 @@ import { Link } from "@/i18n/navigation";
 import {
   findGoldenCallResult,
   findGoldenLinkResult,
+  findGoldenPauseResult,
   findGoldenSmsResult,
 } from "@/lib/ai/golden";
 import type { UnifiedRiskLevel } from "@/lib/ai/schemas";
@@ -60,14 +62,14 @@ const TOTAL_STEPS = 8;
 const TIMER_TOTAL_SECONDS = 180;
 
 const FRENCH_SPEAKER_NOTES: string[] = [
-  "Slide 1 (0:00–0:20) — Bonjour au jury ! Voici Vigilance IA : un assistant intégré à la banque mobile pour aider le client à reconnaître une arnaque et adopter le bon réflexe avant d'agir.",
-  "Slide 2 (0:20–0:45) — Situation réelle : un SMS alarmiste arrive. Vigilance IA surligne les indices un par un : urgence artificielle, menace de blocage, lien non officiel.",
-  "Slide 3 (0:45–1:10) — Avant d'ouvrir le lien, Mou3ayin Lien & QR l'analyse localement sans jamais l'ouvrir (zéro SSRF). Le feu passe au Rouge sur le domaine sosie banqve-demo.",
-  "Slide 4 (1:10–1:30) — Pour un QR code inconnu, Mou3ayin décode la charge utile (ici un SMS pré-rempli) et passe au feu Orange pour inciter à la prudence.",
-  "Slide 5 (1:30–1:55) — Si un faux conseiller appelle, Gardien de l'appel (simulation) repère la demande de code OTP en temps réel et affiche l'alerte plein écran.",
-  "Slide 6 (1:55–2:20) — AI Coach Bancaire s'adapte au profil (Senior, Étudiant, Entrepreneur) et déclenche une double vérification simulée : Face ID + Empreinte numérique de l'appareil.",
-  "Slide 7 (2:20–2:45) — Partout, le même réflexe clair : STOP → VÉRIFIER → SIGNALER, accompagné des deux phrases d'usage responsable obligatoires.",
-  "Slide 8 (2:45–3:00) — Merci à INJAZ Maroc, à la Fondation Attijariwafa bank et à iCamp. Voici l'équipe 15 — nous sommes prêts pour vos questions !",
+  "Slide 1 (0:00–0:20) — Bonjour au jury ! Voici Keno (« La pause qui vous protège. ») : le cercle bleu incarne la protection et l’IA, le point jaune vif signale l’instant de pause juste avant l’erreur sous pression.",
+  "Slide 2 (0:20–0:45) — Un SMS alarmiste arrive avec un lien sosie banqve-demo.example. Les indices s’illuminent un par un et Keno Link & QR passe au Rouge statiquement sans jamais ouvrir le lien.",
+  "Slide 3 (0:45–1:05) — Un QR code inconnu est scanné : Keno décode localement la charge utile et passe au feu Orange pour inviter l’utilisateur à vérifier avant d’agir.",
+  "Slide 4 (1:05–1:30) — Si un faux conseiller appelle, Keno Call (simulation) détecte la demande de code OTP en direct et affiche l’alerte plein écran.",
+  "Slide 5 (1:30–2:00) — Au moment d’un virement sous pression, Keno Pause gèle l’écran et explique clairement pourquoi : nouveau bénéficiaire + appel en cours. L’humain garde le dernier mot.",
+  "Slide 6 (2:00–2:20) — Demander à Keno adapte son ton au profil (Senior, Étudiant, Entrepreneur) et propose la double vérification simulée Face ID + Empreinte numérique.",
+  "Slide 7 (2:20–2:45) — Approche human-in-the-loop : Keno alerte, vous décidez avec STOP → VÉRIFIER → SIGNALER et nos deux mentions obligatoires.",
+  "Slide 8 (2:45–3:00) — Merci à INJAZ Maroc, à la Fondation Attijariwafa bank et à Innovation Camp · iCamp. Voici l’équipe 15 — nous sommes prêts pour vos questions !",
 ];
 
 function formatTimer(seconds: number): string {
@@ -99,6 +101,7 @@ export function JuryPresentation({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const [smsCluePhase, setSmsCluePhase] = useState(3);
+  const [pauseChoice, setPauseChoice] = useState<string | null>(null);
 
   const trafficLabels = useMemo(
     () => ({
@@ -109,7 +112,7 @@ export function JuryPresentation({
     [tDemo],
   );
 
-  // Golden fixtures (100% offline, instant)
+  // 100% offline golden fixtures
   const smsFixture = useMemo(
     () =>
       SMS_FIXTURES.find((s) => s.expectedLevel === "DANGEROUS" && s.locale === "fr") ??
@@ -155,12 +158,17 @@ export function JuryPresentation({
     [callFixture, locale],
   );
 
+  const pauseGolden = useMemo(
+    () => findGoldenPauseResult(locale),
+    [locale],
+  );
+
   useEffect(() => {
     let active = true;
     void QRCode.toDataURL(qrFixture.payload, {
       width: 220,
       margin: 1,
-      color: { dark: "#2B2F36", light: "#FFFFFF" },
+      color: { dark: "#0A1024", light: "#FFFFFF" },
     }).then((url) => {
       if (active) setQrDataUrl(url);
     });
@@ -169,12 +177,11 @@ export function JuryPresentation({
     };
   }, [qrFixture.payload]);
 
-  // Step 2 SMS progressive clue highlight
   useEffect(() => {
     if (step !== 1) return;
     const t0 = setTimeout(() => setSmsCluePhase(1), 0);
-    const t1 = setTimeout(() => setSmsCluePhase(2), 550);
-    const t2 = setTimeout(() => setSmsCluePhase(3), 1100);
+    const t1 = setTimeout(() => setSmsCluePhase(2), 500);
+    const t2 = setTimeout(() => setSmsCluePhase(3), 1000);
     return () => {
       clearTimeout(t0);
       clearTimeout(t1);
@@ -182,7 +189,6 @@ export function JuryPresentation({
     };
   }, [step]);
 
-  // 3-minute timer
   useEffect(() => {
     const id = setInterval(() => {
       setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
@@ -190,7 +196,6 @@ export function JuryPresentation({
     return () => clearInterval(id);
   }, []);
 
-  // Optional autoplay (22s per slide ≈ 3 min)
   useEffect(() => {
     if (!autoplay) return;
     const id = setInterval(() => {
@@ -211,6 +216,7 @@ export function JuryPresentation({
     setStep(0);
     setSecondsLeft(TIMER_TOTAL_SECONDS);
     setAutoplay(false);
+    setPauseChoice(null);
   }, []);
 
   const toggleFullscreen = useCallback(() => {
@@ -265,8 +271,7 @@ export function JuryPresentation({
 
   return (
     <div className="flex min-h-screen flex-col bg-bg text-text">
-      {/* Top Control Bar */}
-      <header className="sticky top-0 z-30 border-b border-border bg-bg/95 backdrop-blur-md">
+      <header className="glass-surface sticky top-0 z-30 border-b border-border">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
             <Button asChild variant="ghost" size="sm" className="min-h-[40px] rounded-xl text-xs">
@@ -275,7 +280,7 @@ export function JuryPresentation({
                 {t("exitButton")}
               </Link>
             </Button>
-            <Badge className="rounded-full bg-info-soft px-3 py-1 text-[11px] font-semibold text-info">
+            <Badge className="rounded-full bg-brand-soft px-3 py-1 text-[11px] font-semibold text-brand">
               {tBrand("demoBadge")}
             </Badge>
             <Badge variant="outline" className="border-border bg-card text-xs font-bold tabular-nums">
@@ -356,22 +361,21 @@ export function JuryPresentation({
 
         <div className="h-1 w-full bg-surface">
           <div
-            className="brand-gradient h-full transition-all duration-300"
+            className="h-full bg-gradient-to-r from-[var(--keno-blue)] to-[var(--keno-yellow)] transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
       </header>
 
-      {/* Main Slide Canvas */}
       <main id="main-content" className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-6 px-4 py-8 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+          <p className="text-xs font-semibold uppercase tracking-wide text-brand">
             {t(`steps.s${step + 1}.kicker`)}
           </p>
           <span className="text-xs text-muted">{t("offlineReadyBadge")}</span>
         </div>
 
-        <h1 className="font-heading text-2xl font-bold tracking-tight text-text sm:text-4xl">
+        <h1 className="font-heading text-2xl font-extrabold tracking-tight text-text sm:text-4xl">
           {t(`steps.s${step + 1}.title`)}
         </h1>
 
@@ -382,17 +386,17 @@ export function JuryPresentation({
                 {t("steps.s1.desc")}
               </p>
               <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl border border-border bg-card p-4">
-                  <Link2 className="mb-2 size-5 text-primary" strokeWidth={1.75} aria-hidden="true" />
-                  <p className="font-heading text-sm font-bold text-text">Mou3ayin Lien & QR</p>
+                <div className="keno-glass rounded-2xl border border-border p-4">
+                  <PhoneCall className="mb-2 size-5 text-dangerous" strokeWidth={1.75} aria-hidden="true" />
+                  <p className="font-heading text-sm font-bold text-text">Keno Call</p>
                 </div>
-                <div className="rounded-2xl border border-border bg-card p-4">
-                  <PhoneCall className="mb-2 size-5 text-accent-foreground" strokeWidth={1.75} aria-hidden="true" />
-                  <p className="font-heading text-sm font-bold text-text">Gardien de l&apos;appel</p>
+                <div className="keno-glass rounded-2xl border border-border p-4">
+                  <Link2 className="mb-2 size-5 text-brand" strokeWidth={1.75} aria-hidden="true" />
+                  <p className="font-heading text-sm font-bold text-text">Keno Link &amp; QR</p>
                 </div>
-                <div className="rounded-2xl border border-border bg-card p-4">
-                  <Bot className="mb-2 size-5 text-info" strokeWidth={1.75} aria-hidden="true" />
-                  <p className="font-heading text-sm font-bold text-text">AI Coach Bancaire</p>
+                <div className="keno-glass rounded-2xl border border-[var(--keno-yellow)]/45 p-4">
+                  <PauseCircle className="mb-2 size-5 text-[var(--keno-yellow-ink)]" strokeWidth={1.75} aria-hidden="true" />
+                  <p className="font-heading text-sm font-bold text-text">Keno Pause</p>
                 </div>
               </div>
               <SponsorLogos size="md" />
@@ -400,10 +404,8 @@ export function JuryPresentation({
             <div className="flex justify-center lg:col-span-5">
               <PhoneFrame badgeText={tBrand("demoBadge")}>
                 <div className="flex flex-col items-center justify-center gap-4 py-8 text-center">
-                  <div className="brand-gradient flex size-16 items-center justify-center rounded-3xl text-white shadow-md">
-                    <ShieldCheck className="size-8" strokeWidth={1.75} aria-hidden="true" />
-                  </div>
-                  <p className="font-heading text-xl font-bold text-text">Vigilance IA</p>
+                  <KenoMark size="lg" pulse />
+                  <p className="font-heading text-2xl font-extrabold text-text">Keno</p>
                   <p className="text-xs text-muted">{t("steps.s1.slogan")}</p>
                   <TrafficLight state="SAFE" labels={trafficLabels} />
                 </div>
@@ -437,73 +439,49 @@ export function JuryPresentation({
                       active={smsCluePhase >= 3}
                     />
                   </div>
+                  {linkGolden ? (
+                    <div className="break-all rounded-xl border border-dangerous/35 bg-dangerous-soft p-3 font-mono text-xs">
+                      {linkGolden.segments.map((seg, i) => (
+                        <span
+                          key={i}
+                          className={cn(
+                            seg.risk === "DANGEROUS" && "font-bold text-dangerous",
+                            seg.risk === "SUSPICIOUS" && "font-bold text-suspicious",
+                          )}
+                        >
+                          {seg.text}
+                        </span>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               </PhoneFrame>
             </div>
             <div className="space-y-4 lg:col-span-7">
-              <TrafficLight state="DANGEROUS" labels={trafficLabels} />
+              <Badge className="bg-brand-soft text-xs font-semibold text-brand">
+                {t("steps.s2.staticBadge")}
+              </Badge>
+              <TrafficLight
+                state={linkGolden?.riskLevel ?? "DANGEROUS"}
+                labels={trafficLabels}
+              />
               {smsGolden?.whatTheyWant ? (
                 <p className="text-sm text-muted">{smsGolden.whatTheyWant}</p>
               ) : null}
               <ReflexPanel
-                steps={smsGolden?.recommendedReflex ?? []}
+                steps={linkGolden?.recommendedReflex ?? smsGolden?.recommendedReflex ?? []}
                 showMandatoryNotices
               />
             </div>
           </div>
         ) : null}
 
-        {step === 2 && linkGolden ? (
-          <div className="grid items-center gap-8 lg:grid-cols-12">
-            <Card className="rounded-3xl border-border bg-card shadow-sm lg:col-span-6">
-              <CardContent className="space-y-4 p-6">
-                <Badge className="bg-info-soft text-xs font-semibold text-info">
-                  {t("steps.s3.staticBadge")}
-                </Badge>
-                <div className="break-all rounded-2xl border border-border bg-surface p-4 font-mono text-sm leading-relaxed">
-                  {linkGolden.segments.map((seg, i) => (
-                    <span
-                      key={i}
-                      className={cn(
-                        seg.risk === "DANGEROUS" &&
-                          "mx-0.5 rounded bg-dangerous-soft px-1.5 py-0.5 font-bold text-dangerous",
-                        seg.risk === "SUSPICIOUS" &&
-                          "mx-0.5 rounded bg-suspicious-soft px-1.5 py-0.5 font-bold text-suspicious",
-                      )}
-                    >
-                      {seg.text}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {linkGolden.clues.map((clue) => (
-                    <ClueChip
-                      key={clue.id}
-                      label={clue.label}
-                      severity={toClueSeverity(clue.severity)}
-                      active
-                    />
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-            <div className="space-y-4 lg:col-span-6">
-              <TrafficLight state={linkGolden.riskLevel} labels={trafficLabels} />
-              <p className="text-sm text-muted">{linkGolden.summary}</p>
-              <ReflexPanel
-                steps={linkGolden.recommendedReflex}
-                showMandatoryNotices
-              />
-            </div>
-          </div>
-        ) : null}
-
-        {step === 3 && qrGolden ? (
+        {step === 2 && qrGolden ? (
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <Card className="rounded-3xl border-border bg-card shadow-sm lg:col-span-5">
               <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
                 <Badge variant="outline" className="border-border bg-surface text-xs">
-                  <QrCode className="me-1.5 size-3.5 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                  <QrCode className="me-1.5 size-3.5 text-brand" strokeWidth={1.75} aria-hidden="true" />
                   {qrFixture.label[locale]}
                 </Badge>
                 {qrDataUrl ? (
@@ -539,14 +517,14 @@ export function JuryPresentation({
           </div>
         ) : null}
 
-        {step === 4 && callGolden ? (
+        {step === 3 && callGolden ? (
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="flex justify-center lg:col-span-5">
-              <PhoneFrame badgeText={t("steps.s5.simBadge")}>
+              <PhoneFrame badgeText={t("steps.s4.simBadge")}>
                 <div className="space-y-3">
                   <div className="flex items-center justify-between rounded-2xl border border-dangerous/30 bg-dangerous-soft p-3">
                     <span className="text-xs font-bold text-dangerous">
-                      {t("steps.s5.unverifiedCaller")}
+                      {t("steps.s4.unverifiedCaller")}
                     </span>
                     <PhoneCall className="size-4 text-dangerous" strokeWidth={1.75} aria-hidden="true" />
                   </div>
@@ -557,7 +535,7 @@ export function JuryPresentation({
                         className="rounded-xl border border-border bg-surface px-3 py-2 text-xs text-text"
                       >
                         <span className="font-bold">
-                          {line.speaker === "caller" ? t("steps.s5.callerLabel") : t("steps.s5.clientLabel")}:{" "}
+                          {line.speaker === "caller" ? t("steps.s4.callerLabel") : t("steps.s4.clientLabel")}:{" "}
                         </span>
                         {line.text[locale]}
                       </div>
@@ -565,7 +543,7 @@ export function JuryPresentation({
                   </div>
                   <div className="rounded-2xl border-2 border-dangerous bg-dangerous p-3.5 text-center text-white">
                     <p className="font-heading text-sm font-bold">
-                      {t("steps.s5.alertOverlay")}
+                      {t("steps.s4.alertOverlay")}
                     </p>
                   </div>
                 </div>
@@ -577,14 +555,69 @@ export function JuryPresentation({
               <div className="flex flex-wrap gap-2">
                 <Badge className="bg-dangerous text-white">
                   <PhoneOff className="me-1.5 size-3.5" strokeWidth={1.75} aria-hidden="true" />
-                  {t("steps.s5.hangUp")}
+                  {t("steps.s4.hangUp")}
                 </Badge>
                 <Badge variant="outline" className="border-border bg-card text-text">
-                  <ShieldAlert className="me-1.5 size-3.5 text-primary" strokeWidth={1.75} aria-hidden="true" />
-                  {t("steps.s5.report")}
+                  <ShieldAlert className="me-1.5 size-3.5 text-brand" strokeWidth={1.75} aria-hidden="true" />
+                  {t("steps.s4.report")}
                 </Badge>
               </div>
               <ReflexPanel steps={callGolden.recommendedReflex} showMandatoryNotices />
+            </div>
+          </div>
+        ) : null}
+
+        {step === 4 ? (
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-7">
+              <PauseCard
+                riskLevel={pauseGolden.verdict}
+                riskLabel={trafficLabels.dangerous}
+                title={t("steps.s5.beneficiary")}
+                summary={t("steps.s5.summary")}
+                countdownSeconds={pauseGolden.pauseSeconds}
+                clues={pauseGolden.reasons}
+              />
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  onClick={() => setPauseChoice(t("steps.s5.cancelBtn"))}
+                  className="brand-gradient min-h-[44px] rounded-xl font-semibold text-white"
+                >
+                  {t("steps.s5.cancelBtn")}
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setPauseChoice(t("steps.s5.verifyBtn"))}
+                  className="min-h-[44px] rounded-xl border-border bg-card text-text"
+                >
+                  {t("steps.s5.verifyBtn")}
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() => setPauseChoice(t("steps.s5.proceedBtn"))}
+                  className="min-h-[44px] rounded-xl text-xs text-muted"
+                >
+                  {t("steps.s5.proceedBtn")}
+                </Button>
+              </div>
+              {pauseChoice ? (
+                <p className="rounded-xl border border-safe/35 bg-safe-soft px-4 py-2.5 text-xs font-bold text-safe">
+                  {t("steps.s5.humanChoiceSaved", { choice: pauseChoice })}
+                </p>
+              ) : null}
+            </div>
+            <div className="space-y-4 lg:col-span-5">
+              <ReflexPanel
+                steps={[
+                  { phase: "STOP", action: t("steps.s7.stop") },
+                  { phase: "VERIFY", action: t("steps.s7.verify") },
+                  { phase: "REPORT", action: t("steps.s7.report") },
+                ]}
+                showMandatoryNotices
+              />
             </div>
           </div>
         ) : null}
@@ -593,11 +626,11 @@ export function JuryPresentation({
           <div className="grid gap-6 lg:grid-cols-2">
             <Card className="rounded-3xl border-border bg-card shadow-sm">
               <CardContent className="space-y-4 p-6">
-                <Badge className="bg-info-soft text-xs font-semibold text-info">
+                <Badge className="bg-brand-soft text-xs font-semibold text-brand">
                   {tMandatory("simulationLabel")}
                 </Badge>
                 <div className="flex items-center gap-3">
-                  <div className="flex size-12 items-center justify-center rounded-2xl bg-info/10 text-info">
+                  <div className="flex size-12 items-center justify-center rounded-2xl bg-brand-soft text-brand">
                     <ScanFace className="size-6" strokeWidth={1.75} aria-hidden="true" />
                   </div>
                   <div>
@@ -608,7 +641,7 @@ export function JuryPresentation({
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                  <div className="flex size-12 items-center justify-center rounded-2xl bg-[var(--keno-yellow-soft)] text-[var(--keno-yellow-ink)]">
                     <Fingerprint className="size-6" strokeWidth={1.75} aria-hidden="true" />
                   </div>
                   <div>
@@ -669,7 +702,7 @@ export function JuryPresentation({
                           <p className="font-heading text-sm font-bold text-text">
                             {member.fullName}
                           </p>
-                          <p className="text-xs font-medium text-primary">{member.role}</p>
+                          <p className="text-xs font-medium text-brand">{member.role}</p>
                         </div>
                       </div>
                       <p className="text-xs leading-relaxed text-muted">{member.bio}</p>
@@ -679,7 +712,7 @@ export function JuryPresentation({
               ) : (
                 <Card className="rounded-3xl border-border bg-card shadow-sm sm:col-span-2 lg:col-span-3">
                   <CardContent className="flex items-center gap-3 p-6">
-                    <Users className="size-6 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                    <Users className="size-6 text-brand" strokeWidth={1.75} aria-hidden="true" />
                     <div>
                       <p className="font-heading text-base font-bold text-text">
                         Innovation Camp · Team 15
@@ -697,7 +730,7 @@ export function JuryPresentation({
                 <Button asChild variant="outline" className="min-h-[44px] rounded-xl">
                   <Link href="/projet">{t("steps.s8.projetBtn")}</Link>
                 </Button>
-                <Button asChild className="brand-gradient min-h-[44px] rounded-xl text-white">
+                <Button asChild className="brand-gradient min-h-[44px] rounded-xl font-semibold text-white">
                   <Link href="/demo">{t("steps.s8.demoBtn")}</Link>
                 </Button>
               </div>
@@ -706,62 +739,63 @@ export function JuryPresentation({
         ) : null}
 
         {showNotes ? (
-          <div className="rounded-2xl border border-info/30 bg-info-soft p-4 text-sm text-text">
-            <p className="mb-1 text-xs font-bold uppercase tracking-wide text-info">
-              {t("speakerNotesHeader")}
-            </p>
-            <p className="leading-relaxed">{FRENCH_SPEAKER_NOTES[step]}</p>
-          </div>
+          <Card className="rounded-2xl border-brand/30 bg-surface shadow-sm">
+            <CardContent className="space-y-1 p-4">
+              <p className="text-[11px] font-bold uppercase tracking-wide text-brand">
+                {t("speakerNotesHeader")}
+              </p>
+              <p className="text-sm leading-relaxed text-text">
+                {FRENCH_SPEAKER_NOTES[step]}
+              </p>
+            </CardContent>
+          </Card>
         ) : null}
       </main>
 
-      {/* Bottom Step Controls */}
-      <footer className="border-t border-border bg-card/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Button
-            type="button"
-            variant="outline"
-            disabled={step === 0}
-            onClick={goPrev}
-            className="min-h-[44px] rounded-xl px-4 font-semibold"
-          >
-            <ArrowLeft className="me-1.5 size-4 rtl:rotate-180" strokeWidth={1.75} aria-hidden="true" />
-            {t("prevButton")}
-          </Button>
+      <footer className="border-t border-border bg-surface/80 py-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={step === 0}
+              onClick={goPrev}
+              className="min-h-[44px] rounded-xl"
+            >
+              <ArrowLeft className="me-1.5 size-4 rtl:rotate-180" strokeWidth={1.75} aria-hidden="true" />
+              {t("prevButton")}
+            </Button>
+            <Button
+              type="button"
+              disabled={step === TOTAL_STEPS - 1}
+              onClick={goNext}
+              className="brand-gradient min-h-[44px] rounded-xl font-semibold text-white"
+            >
+              {t("nextButton")}
+              <ArrowRight className="ms-1.5 size-4 rtl:rotate-180" strokeWidth={1.75} aria-hidden="true" />
+            </Button>
+          </div>
 
-          <div className="flex items-center gap-2" role="tablist" aria-label={t("stepsNavLabel")}>
+          <div className="flex items-center gap-1.5" role="tablist" aria-label={t("stepsNavLabel")}>
             {Array.from({ length: TOTAL_STEPS }, (_, idx) => (
               <button
                 key={idx}
                 type="button"
                 role="tab"
-                aria-selected={step === idx}
+                aria-selected={idx === step}
                 aria-label={`${t("stepWord")} ${idx + 1}`}
                 onClick={() => setStep(idx)}
                 className={cn(
                   "h-2.5 rounded-full transition-all",
-                  step === idx
-                    ? "w-8 bg-primary"
+                  idx === step
+                    ? "w-7 bg-[var(--keno-yellow)]"
                     : "w-2.5 bg-border hover:bg-muted",
                 )}
               />
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="hidden text-xs text-muted md:inline">
-              {t("shortcutsHint")}
-            </span>
-            <Button
-              type="button"
-              disabled={step === TOTAL_STEPS - 1}
-              onClick={goNext}
-              className="brand-gradient min-h-[44px] rounded-xl px-5 font-semibold text-white"
-            >
-              {t("nextButton")}
-              <ArrowRight className="ms-1.5 size-4 rtl:rotate-180" strokeWidth={1.75} aria-hidden="true" />
-            </Button>
-          </div>
+          <p className="hidden text-xs text-muted md:block">{t("shortcutsHint")}</p>
         </div>
       </footer>
     </div>

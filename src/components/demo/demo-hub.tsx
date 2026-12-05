@@ -2,25 +2,27 @@
 
 import {
   ArrowRight,
-  Bot,
+  BotMessageSquare,
   CheckCircle2,
   CreditCard,
   Link2,
   Loader2,
+  PauseCircle,
   PhoneCall,
   Presentation,
   RotateCcw,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type ReactElement, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { AuroraBackground } from "@/components/shared/aurora-background";
+import { GlassCard, SpotlightCard } from "@/components/shared/glass-card";
+import { KenoMark } from "@/components/shared/keno-mark";
 import { MandatoryNotices } from "@/components/shared/mandatory-notices";
 import { SponsorLogos } from "@/components/shared/sponsor-logos";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LocaleSwitcher } from "@/components/ui/locale-switcher";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -101,49 +103,51 @@ export function DemoHub(): ReactElement {
 
   const modules = [
     {
-      id: "link",
-      href: "/link-checker",
-      icon: Link2,
-      colorClass: "bg-primary/10 text-primary",
-      title: t("modules.link.title"),
-      desc: t("modules.link.desc"),
-      cta: t("modules.link.cta"),
-    },
-    {
       id: "call",
-      href: "/call-guardian",
+      href: "/keno-call",
       icon: PhoneCall,
-      colorClass: "bg-accent/15 text-accent-foreground",
+      colorClass: "bg-dangerous-soft text-dangerous border-dangerous/30",
+      spotlight: "blue" as const,
       title: t("modules.call.title"),
       desc: t("modules.call.desc"),
       cta: t("modules.call.cta"),
     },
     {
-      id: "coach",
-      href: "/coach",
-      icon: Bot,
-      colorClass: "bg-info/10 text-info",
-      title: t("modules.coach.title"),
-      desc: t("modules.coach.desc"),
-      cta: t("modules.coach.cta"),
+      id: "link",
+      href: "/keno-link",
+      icon: Link2,
+      colorClass: "bg-brand-soft text-brand border-brand/35",
+      spotlight: "blue" as const,
+      title: t("modules.link.title"),
+      desc: t("modules.link.desc"),
+      cta: t("modules.link.cta"),
+    },
+    {
+      id: "pause",
+      href: "/keno-pause",
+      icon: PauseCircle,
+      colorClass:
+        "bg-[var(--keno-yellow-soft)] text-[var(--keno-yellow-ink)] border-[var(--keno-yellow)]/45",
+      spotlight: "yellow" as const,
+      title: t("modules.pause.title"),
+      desc: t("modules.pause.desc"),
+      cta: t("modules.pause.cta"),
     },
   ];
 
   return (
-    <div className="min-h-screen bg-bg text-text">
-      <header className="sticky top-0 z-30 border-b border-border bg-bg/90 backdrop-blur-md">
+    <AuroraBackground className="min-h-screen bg-bg text-text">
+      <header className="glass-surface sticky top-0 z-30 border-b border-border">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="flex items-center gap-2 font-heading text-base font-bold text-text"
+              className="flex min-h-[44px] items-center gap-2.5 font-heading text-base font-extrabold text-text"
             >
-              <span className="brand-gradient flex size-9 items-center justify-center rounded-xl text-white">
-                <ShieldCheck className="size-5" strokeWidth={1.75} aria-hidden="true" />
-              </span>
-              <span>Vigilance IA</span>
+              <KenoMark size="sm" pulse />
+              <span>{tBrand("name")}</span>
             </Link>
-            <Badge className="rounded-full bg-info-soft px-3 py-1 text-[11px] font-semibold text-info">
+            <Badge className="rounded-full bg-brand-soft px-3 py-1 text-[11px] font-semibold text-brand">
               {tBrand("demoBadge")}
             </Badge>
           </div>
@@ -157,7 +161,7 @@ export function DemoHub(): ReactElement {
               size="sm"
               disabled={resetting}
               onClick={() => void handleReset()}
-              className="min-h-[40px] rounded-xl text-xs font-semibold"
+              className="min-h-[40px] rounded-xl border-border bg-surface text-xs font-semibold text-text"
             >
               {resetting ? (
                 <Loader2 className="me-1.5 size-4 animate-spin" aria-hidden="true" />
@@ -171,113 +175,130 @@ export function DemoHub(): ReactElement {
       </header>
 
       <main id="main-content" className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6">
-        {/* Header & Jury CTA */}
-        <div className="flex flex-col justify-between gap-6 rounded-3xl border border-border bg-card p-6 shadow-sm lg:flex-row lg:items-center lg:p-8">
-          <div className="max-w-2xl space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="outline" className="border-border bg-surface text-xs font-semibold">
-                <Sparkles className="me-1.5 size-3.5 text-primary" strokeWidth={1.75} aria-hidden="true" />
-                {t("eyebrow")}
-              </Badge>
-              {sessionReady ? (
-                <Badge className="bg-safe-soft text-xs font-semibold text-safe">
-                  <CheckCircle2 className="me-1.5 size-3.5" strokeWidth={1.75} aria-hidden="true" />
-                  {t("guestReady")}
+        <GlassCard className="p-6 sm:p-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div className="max-w-2xl space-y-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="outline" className="border-border bg-surface text-xs font-semibold text-text">
+                  <Sparkles className="me-1.5 size-3.5 text-[var(--keno-yellow-ink)]" strokeWidth={1.75} aria-hidden="true" />
+                  {t("eyebrow")}
                 </Badge>
-              ) : null}
+                {sessionReady ? (
+                  <Badge className="bg-safe-soft text-xs font-semibold text-safe">
+                    <CheckCircle2 className="me-1.5 size-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    {t("guestReady")}
+                  </Badge>
+                ) : null}
+              </div>
+              <h1 className="font-heading text-3xl font-extrabold tracking-tight text-text sm:text-4xl">
+                {t("title")}
+              </h1>
+              <p className="text-base text-muted">{t("subtitle")}</p>
             </div>
-            <h1 className="font-heading text-3xl font-bold tracking-tight text-text sm:text-4xl">
-              {t("title")}
-            </h1>
-            <p className="text-base text-muted">{t("subtitle")}</p>
-          </div>
 
-          <div className="flex flex-wrap gap-3">
-            <Button
-              asChild
-              size="lg"
-              className="brand-gradient min-h-[48px] rounded-2xl px-6 font-semibold text-white shadow-sm"
-            >
-              <Link href="/demo/jury">
-                <Presentation className="me-2 size-5" strokeWidth={1.75} aria-hidden="true" />
-                {t("juryCta")}
-              </Link>
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="lg"
-              onClick={() => void launchModule("/dashboard")}
-              className="min-h-[48px] rounded-2xl px-5 font-semibold"
-            >
-              <CreditCard className="me-2 size-4" strokeWidth={1.75} aria-hidden="true" />
-              {t("bankCta")}
-            </Button>
+            <div className="flex flex-wrap gap-3">
+              <div className="keno-border-beam rounded-2xl p-[1.5px]">
+                <Button
+                  asChild
+                  size="lg"
+                  className="brand-gradient min-h-[48px] rounded-[14px] px-6 font-semibold text-white shadow-brand"
+                >
+                  <Link href="/demo/jury">
+                    <Presentation className="me-2 size-5" strokeWidth={1.75} aria-hidden="true" />
+                    {t("juryCta")}
+                  </Link>
+                </Button>
+              </div>
+              <Button
+                type="button"
+                variant="outline"
+                size="lg"
+                onClick={() => void launchModule("/bank")}
+                className="min-h-[48px] rounded-2xl border-border bg-surface px-5 font-semibold text-text"
+              >
+                <CreditCard className="me-2 size-4" strokeWidth={1.75} aria-hidden="true" />
+                {t("bankCta")}
+              </Button>
+            </div>
           </div>
-        </div>
+        </GlassCard>
 
-        {/* 3 Big Module Launch Cards */}
         <div className="grid gap-6 md:grid-cols-3">
           {modules.map((mod) => {
             const Icon = mod.icon;
             const isLaunching = launchingPath === mod.href;
             return (
-              <Card
+              <SpotlightCard
                 key={mod.id}
-                className="flex flex-col justify-between rounded-3xl border-border bg-card shadow-sm transition-transform hover:-translate-y-0.5"
+                spotlightColor={mod.spotlight}
+                className="flex flex-col justify-between p-6"
               >
-                <CardHeader className="space-y-4">
+                <div className="space-y-4">
                   <div
-                    className={`flex size-12 items-center justify-center rounded-2xl ${mod.colorClass}`}
+                    className={`flex size-12 items-center justify-center rounded-2xl border ${mod.colorClass}`}
                   >
                     <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
                   </div>
                   <div className="space-y-1.5">
-                    <CardTitle className="font-heading text-xl font-bold text-text">
+                    <h2 className="font-heading text-xl font-bold text-text">
                       {mod.title}
-                    </CardTitle>
+                    </h2>
                     <p className="text-sm leading-relaxed text-muted">{mod.desc}</p>
                   </div>
-                </CardHeader>
-                <CardContent className="pt-0">
-                  <Button
-                    type="button"
-                    disabled={isLaunching}
-                    onClick={() => void launchModule(mod.href)}
-                    className="min-h-[44px] w-full rounded-xl bg-text font-semibold text-bg hover:bg-text/90"
-                  >
-                    {isLaunching ? (
-                      <Loader2 className="me-2 size-4 animate-spin" aria-hidden="true" />
-                    ) : null}
-                    {mod.cta}
-                    <ArrowRight
-                      className="ms-2 size-4 rtl:rotate-180"
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                  </Button>
-                </CardContent>
-              </Card>
+                </div>
+
+                <Button
+                  type="button"
+                  disabled={isLaunching}
+                  onClick={() => void launchModule(mod.href)}
+                  className="brand-gradient mt-6 min-h-[44px] w-full rounded-xl font-semibold text-white"
+                >
+                  {isLaunching ? (
+                    <Loader2 className="me-2 size-4 animate-spin" aria-hidden="true" />
+                  ) : null}
+                  {mod.cta}
+                  <ArrowRight
+                    className="ms-2 size-4 rtl:rotate-180"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                </Button>
+              </SpotlightCard>
             );
           })}
         </div>
 
-        {/* Footer Strip */}
         <div className="space-y-6">
           <MandatoryNotices />
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
             <SponsorLogos size="sm" />
-            <div className="flex flex-wrap items-center gap-4 text-xs text-muted">
-              <Link href="/projet" className="underline hover:text-text">
+            <div className="flex flex-wrap gap-3 text-sm font-medium">
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => void launchModule("/ask")}
+                className="min-h-[40px] gap-1.5 text-brand"
+              >
+                <BotMessageSquare className="size-4" strokeWidth={1.75} aria-hidden="true" />
+                {t("askLink")}
+              </Button>
+              <Link
+                href="/projet"
+                className="inline-flex min-h-[40px] items-center px-3 text-brand hover:underline"
+              >
                 {t("projetLink")}
               </Link>
-              <Link href="/login" className="underline hover:text-text">
+              <Link
+                href="/login"
+                className="inline-flex min-h-[40px] items-center px-3 text-muted hover:text-text hover:underline"
+              >
                 {t("personaPickerLink")}
               </Link>
             </div>
           </div>
         </div>
       </main>
-    </div>
+    </AuroraBackground>
   );
 }

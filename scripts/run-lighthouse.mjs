@@ -10,9 +10,10 @@ const ROUTES = [
   "/fr",
   "/fr/projet",
   "/fr/demo",
-  "/fr/link-checker",
-  "/fr/call-guardian",
-  "/fr/coach",
+  "/fr/keno-link",
+  "/fr/keno-call",
+  "/fr/keno-pause",
+  "/fr/bank",
 ];
 
 async function waitForServer(url, timeoutMs = 30000) {

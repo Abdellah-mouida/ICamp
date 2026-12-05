@@ -9,8 +9,8 @@ Checklist for refactoring to **Keno** (*"La pause qui vous protège."*) on Next.
 - [x] **Step E**: Prisma schema migration (`PauseCheck` replacing `GuardCheck` with trigger signals, `pauseSeconds`, `userDecision`, `decisionAfterMs`; `LinkCheck`, `CallCheck`, `IdentityCheck`, `User.profile`/`textScale`, `Channel` enum `CALL`/`LINK`/`QR`, `RiskLevel` `SAFE`/`SUSPICIOUS`/`DANGEROUS`), fixtures & seed update
 - [x] **Step F**: Heuristics, Zod schemas, Keno prompts (*"pause then choose"*), API routes (`/api/ai/link`, `/api/ai/call`, `/api/ai/pause`, `/api/ai/coach`, `/api/ai/analyze`), and golden fixture results
 - [x] **Step G**: Home `/` (flagship dark-first landing) and `/projet` (personas, situations, Avant/Après, limits, 9-block BMC, architecture, jury Q&A)
-- [ ] **Step H**: Bank & module pages (`/login`, `/bank` dashboard + Scenario Director, `/keno-call`, `/keno-link`, `/keno-pause`, `/transfer`, `/ask`, `/academy`, `/reports`, 301 redirects)
-- [ ] **Step I**: `/demo` hub and `/demo/jury` (keyboard shortcuts, 3-minute timer, speaker notes, offline golden fixtures)
+- [x] **Step H**: Bank & module pages (`/login`, `/bank` dashboard + Scenario Director, `/keno-call`, `/keno-link`, `/keno-pause`, `/transfer`, `/ask`, `/academy`, `/reports`, 301 redirects)
+- [x] **Step I**: `/demo` hub and `/demo/jury` (keyboard shortcuts, 3-minute timer, speaker notes, offline golden fixtures)
 - [ ] **Step J**: Complete & proofread FR, EN, AR translations (retire all old names, RTL pass, locale formatting)
 - [ ] **Step K**: Polish (axe & `jsx-a11y`, blur/backdrop mobile budget, security headers/CSP, error/404/500, `README.md`, `DEMO_SCRIPT.md`)
 - [ ] **Phase 9**: Deployment verification (`postinstall`, `prisma migrate deploy`, Node 22, `DEPLOY.md`, `/api/health`, live `scripts/check-routes.mjs`)

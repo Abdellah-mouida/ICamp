@@ -1295,9 +1295,9 @@
     "copiedSuccess": "Summary copied to clipboard."
   },
   "demoHub": {
-    "eyebrow": "No-login interactive demo",
-    "title": "Explore Vigilance IA in one click",
-    "subtitle": "Guest demo session starts automatically. Launch any of the 3 modules or enter the 3-minute guided jury presentation.",
+    "eyebrow": "Zero-login interactive demo",
+    "title": "Explore Keno in one click",
+    "subtitle": "Guest session is ready automatically. Launch Keno Call, Keno Link & QR, Keno Pause, Banque Démo, or the 3-minute Jury Mode.",
     "guestReady": "Guest session ready",
     "juryCta": "Launch Jury Mode (3 min)",
     "bankCta": "Open Banque Démo",
@@ -1305,32 +1305,33 @@
     "resetSuccess": "Demo session reset.",
     "projetLink": "Read /projet story",
     "personaPickerLink": "Switch persona (/login)",
+    "askLink": "Ask Keno (/ask)",
     "modules": {
-      "link": {
-        "title": "Mou3ayin Lien & QR",
-        "desc": "Inspect any link or QR code before tapping. Zero outbound network requests.",
-        "cta": "Open Mou3ayin"
-      },
       "call": {
-        "title": "Gardien de l’appel",
-        "desc": "Play a simulated suspicious call and watch the alert block an OTP request.",
-        "cta": "Open Call Guardian"
+        "title": "Keno Call",
+        "desc": "Simulate a suspicious call and watch the full-screen alert stop an OTP request.",
+        "cta": "Launch Keno Call"
       },
-      "coach": {
-        "title": "AI Coach Bancaire",
-        "desc": "Switch client personas and run the Face ID + Digital Fingerprint step-up.",
-        "cta": "Open AI Coach"
+      "link": {
+        "title": "Keno Link & QR",
+        "desc": "Inspect a link or QR payload statically before clicking. Zero network fetch.",
+        "cta": "Launch Keno Link & QR"
+      },
+      "pause": {
+        "title": "Keno Pause",
+        "desc": "Trigger a smart reflective pause before a pressured transfer and let the human decide.",
+        "cta": "Launch Keno Pause"
       }
     }
   },
   "juryMode": {
-    "exitButton": "Back to /demo",
+    "exitButton": "Exit to /demo",
     "startAuto": "Autoplay",
     "pauseAuto": "Pause",
     "notesToggle": "Notes (N)",
     "resetButton": "Reset (R)",
     "fullscreenButton": "Fullscreen (F)",
-    "offlineReadyBadge": "Precomputed golden results · offline ready",
+    "offlineReadyBadge": "Precomputed fixtures · works offline",
     "speakerNotesHeader": "Speaker notes (FR)",
     "prevButton": "Previous",
     "nextButton": "Next",
@@ -1340,62 +1341,68 @@
     "steps": {
       "s1": {
         "kicker": "01 · Pitch & Promise",
-        "title": "Vigilance IA — In doubt? Check before you act.",
-        "desc": "One assistant built into the mobile bank with three shields to spot scams, understand risk, and act safely before losing money.",
-        "slogan": "In doubt? Check before you act."
+        "title": "Keno — La pause qui vous protège.",
+        "desc": "An AI anti-scam companion inside the mobile banking app that creates a pause at the critical instant right before someone acts under pressure.",
+        "slogan": "The pause that protects you. · Doubt it? Check before acting."
       },
       "s2": {
-        "kicker": "02 · Situation 1: Urgent SMS",
-        "title": "An alarming SMS arrives and clues highlight step by step",
+        "kicker": "02 · SMS + Keno Link",
+        "title": "Urgent SMS: clues light up and Keno Link turns Red",
         "clue1": "Artificial urgency (24h)",
-        "clue2": "Account-block threat",
-        "clue3": "Unofficial link"
+        "clue2": "Account lock threat",
+        "clue3": "Look-alike domain banqve-demo.example",
+        "staticBadge": "Static inspection — We never open or fetch the link"
       },
       "s3": {
-        "kicker": "03 · Module 1: Mou3ayin Link",
-        "title": "Static inspection turns Red before any click",
-        "staticBadge": "Static only — We never open the link"
-      },
-      "s4": {
-        "kicker": "04 · Module 1: Mou3ayin QR",
-        "title": "An unknown QR code triggers an Orange alert",
+        "kicker": "03 · Keno Link & QR",
+        "title": "An unknown QR code turns Orange before opening",
         "desc": "Local payload decoding before execution."
       },
-      "s5": {
-        "kicker": "05 · Module 2: Call Guardian",
-        "title": "Real-time alert catches the OTP request",
+      "s4": {
+        "kicker": "04 · Keno Call (Simulation)",
+        "title": "The alert intercepts an OTP code request mid-call",
         "simBadge": "Mobile prototype simulation",
-        "unverifiedCaller": "Unverified number",
+        "unverifiedCaller": "Unverified caller",
         "callerLabel": "Caller",
         "clientLabel": "Client",
         "alertOverlay": "Never share your secret code",
         "hangUp": "Hang up",
         "report": "Report"
       },
+      "s5": {
+        "kicker": "05 · Keno Pause on Transfer",
+        "title": "The smart pause hands control back to the human",
+        "beneficiary": "Safe Account (Demo) · 4,800 MAD",
+        "summary": "New beneficiary + active call + urgency pressure detected.",
+        "cancelBtn": "Cancel (Right reflex)",
+        "verifyBtn": "Verify official channel",
+        "proceedBtn": "Continue (after pause)",
+        "humanChoiceSaved": "Human decision logged: {choice}"
+      },
       "s6": {
-        "kicker": "06 · Module 3: AI Coach & Step-Up",
-        "title": "Persona adaptation + Face ID & Digital Fingerprint",
-        "faceTitle": "Step 1: Face ID (Simulation)",
-        "faceDesc": "Local biometric simulation, zero images stored or sent.",
-        "fpTitle": "Step 2: Digital Fingerprint",
-        "fpDesc": "SHA-256 device hash matched against the enrolled device.",
-        "personaTitle": "Senior / Student / Entrepreneur adaptation",
+        "kicker": "06 · Ask Keno & Step-Up Simulation",
+        "title": "Persona-adaptive guidance + Face ID & Device Fingerprint",
+        "faceTitle": "Face ID (Simulation)",
+        "faceDesc": "Locally simulated biometric scan, zero images stored.",
+        "fpTitle": "Device Digital Fingerprint",
+        "fpDesc": "SHA-256 hash compared against enrolled trusted device.",
+        "personaTitle": "Senior / Student / Entrepreneur Profiles",
         "verifiedBadge": "Trusted device",
-        "personaDesc": "For Senior profiles, font size increases (+20%) and alerts become larger, simpler, and clearer."
+        "personaDesc": "For a Senior customer, text size scales up and guidance becomes calmer and simpler."
       },
       "s7": {
-        "kicker": "07 · The 3 Golden Reflexes",
-        "title": "STOP → VERIFY → REPORT",
-        "stop": "Pause immediately when pressured or rushed.",
-        "verify": "Verify only through your official banking app or official channel.",
-        "report": "Report the attempt in Vigilance IA to protect other customers."
+        "kicker": "07 · Human-in-the-loop & Golden Reflex",
+        "title": "Keno alerts, you decide: STOP → VERIFY → REPORT",
+        "stop": "Pause whenever someone creates urgency or fear.",
+        "verify": "Verify only through the official app or official bank channel.",
+        "report": "Report the attempt in Keno to help protect other customers."
       },
       "s8": {
-        "kicker": "08 · Team 15 & Sponsors",
+        "kicker": "08 · Team 15 & Partners",
         "title": "Built for Innovation Camp · Team 15",
         "teamFallback": "Team 15 — Innovation Camp INJAZ Maroc & Fondation Attijariwafa bank.",
-        "projetBtn": "Read /projet",
-        "demoBtn": "Try the modules"
+        "projetBtn": "View /projet",
+        "demoBtn": "Try all modules"
       }
     }
   },
