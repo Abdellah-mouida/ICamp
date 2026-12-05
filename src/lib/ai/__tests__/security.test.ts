@@ -107,4 +107,29 @@ describe("Security & Prompt Injection Hardening", () => {
     expect(clean).not.toContain("AIzaSyB");
     expect(clean).toContain("[REDACTED_API_KEY]");
   });
+
+  it("ensures link-checker heuristic & API route never fetch user-submitted URLs (SSRF-safe)", () => {
+    const linkHeuristics = fs.readFileSync(
+      path.resolve(process.cwd(), "src/lib/ai/link-heuristics.ts"),
+      "utf8",
+    );
+    const linkRoute = fs.readFileSync(
+      path.resolve(process.cwd(), "src/app/api/ai/link/route.ts"),
+      "utf8",
+    );
+    const linkUi = fs.readFileSync(
+      path.resolve(process.cwd(), "src/components/shield/link-checker.tsx"),
+      "utf8",
+    );
+
+    expect(linkHeuristics).not.toMatch(/\bfetch\s*\(/);
+    expect(linkRoute).not.toMatch(/\bfetch\s*\(/);
+    // link-checker.tsx only fetches our local /api/ai/link and /api/reports endpoints
+    const fetchCalls = [...linkUi.matchAll(/\bfetch\s*\(\s*["'`]([^"'`]+)/g)].map(
+      (m) => m[1],
+    );
+    for (const target of fetchCalls) {
+      expect(target.startsWith("/api/")).toBe(true);
+    }
+  });
 });

@@ -12,6 +12,6 @@ Checklist for the pivot to **Vigilance IA** ("Un doute ? Vérifiez avant d'agir.
 - [x] **Step H**: Build & restyle App pages (`/login`, `/dashboard`, `/call-guardian`, `/coach` with Face ID + Digital Fingerprint step-up, `/link-checker` with QR scan/upload, `/transfer`, `/academy`, `/reports`, 301 redirects)
 - [x] **Step I**: Build `/demo` hub and `/demo/jury` (keyboard shortcuts, speaker notes, 3-minute timer, offline golden fixtures)
 - [x] **Step J**: Complete & proofread FR, EN, and AR translations (RTL pass, number & date formatting)
-- [ ] **Step K**: Quality polish (axe & `jsx-a11y`, Lighthouse performance, security headers & CSP, error boundaries/404/500, `README.md`, `DEMO_SCRIPT.md`)
-- [ ] **Phase 9**: Deployment verification (`postinstall`, safe `prisma migrate deploy`, Node `engines`, `DEPLOY.md`, `/api/health`, live `scripts/check-routes.mjs`)
+- [x] **Step K**: Quality polish (axe & `jsx-a11y`, Lighthouse performance, security headers & CSP, error boundaries/404/500, `README.md`, `DEMO_SCRIPT.md`)
+- [x] **Phase 9**: Deployment verification (`postinstall`, safe `prisma migrate deploy`, Node `engines`, `DEPLOY.md`, `/api/health`, live `scripts/check-routes.mjs`)
 - [ ] **Phase 10**: Complete testing suite (Vitest ≥ 80% coverage, fixture accuracy, API failure mocks, component tests, Playwright E2E + 20x jury run + visual + axe, Lighthouse, security audit, GitHub Actions CI, `TEST_REPORT.md`)

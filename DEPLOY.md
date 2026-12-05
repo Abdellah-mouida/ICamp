@@ -1,19 +1,19 @@
-# Wafa Shield — Vercel Deployment Checklist
+# Vigilance IA — Vercel Deployment Checklist
 
-Production deployment guide for **Wafa Shield** (Next.js 15 App Router + Neon Postgres + Prisma 7 + Google Gemini via `@google/genai`).
+Production deployment guide for **Vigilance IA** (Next.js 15 App Router + Neon Postgres + Prisma 7 + Google Gemini via `@google/genai`).
 
-> **Architecture note:** Neon Postgres (via Prisma) is the only database/backend service. Sessions use signed `httpOnly` cookies (`SESSION_SECRET`). All money, accounts, and customers are fictional demo data.
+> **Architecture note:** Neon Postgres (via Prisma) is the only database/backend service. Sessions use signed `httpOnly` cookies (`SESSION_SECRET`). All money, accounts, SMS, URLs, and customers are fictional demo data (`Démo – données fictives`).
 
 ---
 
 ## 1. Create & Configure Neon Postgres (Production)
 
-1. Sign in to [Neon Console](https://console.neon.tech) and create a project (e.g., `wafa-shield-prod`).
+1. Sign in to [Neon Console](https://console.neon.tech) and create a project (e.g., `vigilance-ia-prod`).
 2. Select **Frankfurt (`eu-central-1`)** to co-locate with Vercel's `fra1` region (`vercel.json`) for minimal latency from Morocco & Europe.
 3. Copy **both** connection strings from **Connection Details**:
    - **Pooled connection string** (`-pooler` host, `sslmode=verify-full` or `sslmode=require`) → `DATABASE_URL`
    - **Direct (unpooled) connection string** (no `-pooler` host) → `DIRECT_URL`
-4. Run production migrations and seed the 3 fictional personas + 66 transactions + 10 beneficiaries from your local machine (pointing `.env` or inline env vars at the production URLs):
+4. Run production migrations and seed the 3 fictional personas (Senior / Student / Entrepreneur) + sample checks from your local machine:
 
 ```bash
 DIRECT_URL="postgresql://..." DATABASE_URL="postgresql://..." pnpm db:deploy
@@ -57,6 +57,8 @@ In **Vercel Project → Settings → Environment Variables**, add the following 
 | `SESSION_SECRET` | Yes | Random string, **minimum 32 characters** |
 | `TEAM_ADMIN_CODE` | Yes | Passcode for `/[locale]/team/manage` |
 | `OFFICIAL_BANK_CONTACT_URL` | Yes | `https://www.attijariwafabank.com/fr/contact` |
+| `OFFICIAL_DOMAINS` | Yes | `banque-demo.example,vigilance-ia.example` |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Canonical HTTPS origin for `robots.txt` & `sitemap.xml` |
 
 ---
 
@@ -66,19 +68,24 @@ In **Vercel Project → Settings → Environment Variables**, add the following 
    - **Framework Preset**: Next.js
    - **Node.js Version**: `20.x` or `22.x` (`package.json` `engines.node` is `>=20.9.0 <23.0.0`)
    - **Install Command**: `pnpm install` (triggers `postinstall` → `prisma generate`)
-   - **Build Command**: `pnpm run build` (runs `scripts/safe-migrate.mjs` → `prisma migrate deploy` when `VERCEL=1`, then `next build --turbopack`)
-2. **Region & Timeouts (`vercel.json`)**:
+   - **Build Command**: `pnpm run build` (runs `scripts/safe-migrate.mjs` → `prisma migrate deploy` when `VERCEL=1`, then `next build`)
+2. **Region & Timeouts (`vercel.json` + Route Exports)**:
    - Serverless functions run in `fra1` (Frankfurt).
-   - AI routes (`/api/ai/**`) have `maxDuration: 30` (supports streaming Coach & Gemini Vision).
-   - Academy answer route (`/api/academy/**`) has `maxDuration: 15`.
+   - AI routes (`/api/ai/*`) export `maxDuration = 30` (supports streaming Coach & Gemini Vision).
+   - Academy answer route (`/api/academy/answer`) exports `maxDuration = 15`.
 3. **Post-Deploy Smoke Check**:
    - Hit `GET https://<your-domain>/api/health` and confirm:
      - `ok: true`
      - `db.reachable: true`
      - `ai.configuredKeys >= 1`
      - `config.sessionSecretConfigured: true`
-   - Visit `/fr`, `/en`, `/ar` (check RTL layout & dark/light toggle).
-   - Run a live analysis on `/fr`, log in on `/fr/login`, trigger a Red transfer on `/fr/transfer`, test `/fr/shield`, `/fr/coach`, `/fr/academy`, `/fr/reports`, and add Team 15 members on `/fr/team/manage`.
+   - Run the full route audit against your deployed URL:
+
+```bash
+BASE_URL="https://<your-domain>" node scripts/check-routes.mjs
+```
+
+   - Verify `/fr`, `/en`, `/ar` (RTL), `/fr/projet`, `/fr/demo`, `/fr/demo/jury`, `/fr/link-checker`, `/fr/call-guardian`, `/fr/coach`, `/fr/transfer`, `/fr/academy`, `/fr/reports`, and `/fr/team/manage`.
 4. **Custom Domain (Optional)**:
    - Add your domain in **Vercel → Settings → Domains**, configure the `A` / `CNAME` DNS records, and verify automatic TLS provisioning.
 
@@ -87,7 +94,7 @@ In **Vercel Project → Settings → Environment Variables**, add the following 
 ## 5. Error Monitoring & Observability
 
 - **Vercel Logs**: Inspect **Deployments → Logs / Runtime Logs** for API errors (`[api/ai/*]`, `[safe-migrate]`, `[team]`). API keys and PII are automatically redacted before logging.
-- **Health Monitoring**: Poll `/api/health` every 1–5 minutes with Vercel Monitoring / UptimeRobot / Checkly (alerts on HTTP `503` when DB becomes unreachable or `ok: false`).
+- **Health Monitoring**: Poll `/api/health` every 1–5 minutes (alerts on HTTP `503` when DB becomes unreachable or `ok: false`).
 - **Optional Sentry Integration**:
   1. Run `npx @sentry/wizard@latest -i nextjs` and add `SENTRY_DSN` in Vercel env vars.
   2. Update `connect-src` in `next.config.ts` CSP to permit your Sentry ingest domain (e.g., `https://*.ingest.sentry.io`).
