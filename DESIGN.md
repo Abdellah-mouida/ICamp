@@ -1,143 +1,146 @@
-# DESIGN.md — Vigilance IA Design System
+# DESIGN.md — Keno Design System
 
 ## 1. Brand Feel & Positioning
 
-- **Product**: **Vigilance IA** — *"Un doute ? Vérifiez avant d'agir."*
-- **Style**: Modern, clean, minimalist, premium fintech (like a flagship mobile banking app).
+- **Product**: **Keno** — *"La pause qui vous protège."* · *"Un doute ? Vérifiez avant d'agir."*
+- **Visual Identity**: A **blue circle** (protection and AI) and a **bright yellow dot** (the alert signal and the pause that makes you think). Paired with the trimmed `AI Keno` mark in `/public/logos/keno.png`.
+- **Style**: Dark-first premium fintech (deep navy `#070B1A`, layered glass surfaces, soft radial aurora and controlled blur), with a fully tuned light mode.
 - **Principles**:
-  - Generous whitespace, **ONE big idea per section**, strong visual grid, zero decorative clutter.
-  - Light mode is the **default** (`#FAF7F2` warm off-white + `#FFFFFF` crisp cards); a carefully derived dark mode is supported via the theme toggle.
-  - Designed to be readable from the back of a jury room: high contrast, bold focal keywords, concise copy (~25 words max per section outside the Business Model Canvas, Q&A, and limits/legal notices).
+  - One big idea per section, generous breathing room, high contrast readable from the back of a jury room.
+  - **Pause over panic**: the bright yellow dot acts as a scroll-progress cue and the visual metaphor for pausing before acting.
+  - Zero clip-art, zero stock photos, zero hooded hackers, zero invented stats.
 
 ---
 
 ## 2. Color Tokens (CSS Variables)
 
-All components consume semantic CSS variables. **Never hardcode hex/rgb values in components.**
+All components consume semantic CSS variables. **Never hardcode raw hex/rgb values in components.**
 
 ```css
 :root {
-  /* Surfaces & Text — Light (Default) */
-  --bg: #FAF7F2;
+  /* Light Mode (Tuned) */
+  --bg: #F5F7FF;
   --surface: #FFFFFF;
   --card: #FFFFFF;
-  --border: rgba(43, 47, 54, 0.10);
-  --text: #2B2F36;
-  --muted: #5A6270;
+  --ink: #0A1024;
+  --border: rgba(10, 16, 36, 0.10);
+  --text: #0A1024;
+  --muted: #4C567A;
 
   /* Glass Surface — Light */
-  --glass-bg: rgba(250, 247, 242, 0.84);
-  --glass-border: rgba(43, 47, 54, 0.10);
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(10, 16, 36, 0.10);
+  --glass-highlight: rgba(255, 255, 255, 0.90);
 
-  /* Brand & AI Accents (Never use --brand on risk states) */
-  --brand: #E8442E;
-  --brand-hover: #D23824;
-  --brand-soft: rgba(232, 68, 46, 0.10);
-  --brand-gold: #F6B21B;
-  --brand-gold-soft: rgba(246, 178, 27, 0.14);
-  --brand-teal: #0F8B8D;
-  --brand-teal-soft: rgba(15, 139, 141, 0.12);
+  /* Brand Tokens (Keno Blue from logo + Keno Yellow pause dot) */
+  --keno-blue: #2563EB;
+  --keno-blue-deep: #3113A4;
+  --keno-blue-hover: #1D4ED8;
+  --keno-blue-soft: rgba(37, 99, 235, 0.12);
+  --keno-yellow: #FFD21F;
+  --keno-yellow-soft: rgba(255, 210, 31, 0.18);
 
-  /* Semantic Risk Palette ONLY (Vert / Orange / Rouge) */
-  --safe: #2E9E5B;
-  --safe-soft: rgba(46, 158, 91, 0.12);
-  --suspicious: #F28C28;
-  --suspicious-soft: rgba(242, 140, 40, 0.14);
-  --dangerous: #D62828;
-  --dangerous-soft: rgba(214, 40, 40, 0.12);
-  --info: #0F8B8D;
-  --info-soft: rgba(15, 139, 141, 0.12);
+  /* Semantic Risk Palette ONLY (SAFE / SUSPICIOUS / DANGEROUS) */
+  --safe: #16A34A;
+  --safe-soft: rgba(22, 163, 74, 0.12);
+  --suspicious: #F97316;
+  --suspicious-soft: rgba(249, 115, 22, 0.14);
+  --dangerous: #EF4444;
+  --dangerous-soft: rgba(239, 68, 68, 0.13);
 
-  --focus-ring: #0F8B8D;
+  --focus-ring: #2563EB;
 }
 
 .dark {
-  /* Surfaces & Text — Dark (Derived) */
-  --bg: #12151B;
-  --surface: #181C24;
-  --card: #1F2530;
-  --border: rgba(250, 247, 242, 0.10);
-  --text: #FAF7F2;
-  --muted: #A1AAB8;
+  /* Dark-First Marketing & Navy Fintech Surfaces */
+  --bg: #070B1A;
+  --surface: #0D1430;
+  --card: #111A3A;
+  --ink: #0A1024;
+  --border: rgba(245, 247, 255, 0.11);
+  --text: #F5F7FF;
+  --muted: #9AA4C7;
 
   /* Glass Surface — Dark */
-  --glass-bg: rgba(24, 28, 36, 0.84);
-  --glass-border: rgba(250, 247, 242, 0.12);
+  --glass-bg: rgba(13, 20, 48, 0.72);
+  --glass-border: rgba(245, 247, 255, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
 
-  --brand-soft: rgba(232, 68, 46, 0.18);
-  --brand-gold-soft: rgba(246, 178, 27, 0.18);
-  --brand-teal-soft: rgba(15, 139, 141, 0.20);
-  --safe-soft: rgba(46, 158, 91, 0.18);
-  --suspicious-soft: rgba(242, 140, 40, 0.20);
-  --dangerous-soft: rgba(214, 40, 40, 0.20);
-  --info-soft: rgba(15, 139, 141, 0.20);
+  --keno-blue: #3B82F6;
+  --keno-blue-deep: #4324F5;
+  --keno-blue-hover: #60A5FA;
+  --keno-blue-soft: rgba(59, 130, 246, 0.18);
+  --keno-yellow: #FFD21F;
+  --keno-yellow-soft: rgba(255, 210, 31, 0.18);
+
+  --safe: #22C55E;
+  --safe-soft: rgba(34, 197, 94, 0.18);
+  --suspicious: #F97316;
+  --suspicious-soft: rgba(249, 115, 22, 0.20);
+  --dangerous: #EF4444;
+  --dangerous-soft: rgba(239, 68, 68, 0.20);
+
+  --focus-ring: #FFD21F;
 }
 ```
 
 ### Strict Semantic Color Rule
-- **GREEN (`--safe`, `#2E9E5B`)** = *Sécurisé* / Safe.
-- **ORANGE (`--suspicious`, `#F28C28`)** = *Suspect* / Suspicious.
-- **RED (`--dangerous`, `#D62828`)** = *Dangereux* / Dangerous.
-- Never use these three colors for decorative badges or unrelated stats.
-- Never use `--brand` (`#E8442E`) to indicate a risk state.
-- **Non-color encoding**: Always pair color with a `lucide-react` icon (`ShieldCheck`, `AlertTriangle`, `ShieldAlert`) and an explicit localized text label (`Sécurisé / Suspect / Dangereux`).
+- **Brand Yellow (`--keno-yellow`, `#FFD21F`)** is reserved exclusively for the **pause signal** (the Keno dot, Pause card beacon, scroll-progress dot, and brand headline accent). **Never use `--keno-yellow` as a risk level color.**
+- **Risk colors are used ONLY for risk**:
+  - **GREEN (`--safe`)** = *Sécurisé* / Safe.
+  - **ORANGE (`--suspicious`, `#F97316`)** = *Suspect* / Suspicious.
+  - **RED (`--dangerous`, `#EF4444`)** = *Dangereux* / Dangerous.
+- **Non-color encoding**: Always pair risk color with a `lucide-react` icon (`ShieldCheck`, `AlertTriangle`, `ShieldAlert`) and explicit localized label (`Sécurisé` / `Suspect` / `Dangereux`).
 
 ---
 
 ## 3. Typography
 
-- **Headings (FR / EN)**: `"Montserrat"` (`700` / `800`, `--font-heading`). Highlight **one key word per display/section title** in `--brand` (`#E8442E`).
-- **Body & UI (FR / EN)**: `"Open Sans"` (`400` / `600`, `--font-sans`). Minimum **`16px` (`1rem`)** body size on mobile for effortless legibility.
+- **Headings (FR / EN)**: `"Plus Jakarta Sans"` (`700` / `800`, `--font-heading`, tight tracking `-0.03em`). Highlight **one key word per display/section title** in a `--keno-blue` → `--keno-yellow` gradient (`<GradientText>`).
+- **Body & UI (FR / EN)**: `"Inter"` (`400` / `500` / `600`, `--font-sans`). Minimum **`16px` (`1rem`)** body size on mobile.
 - **Arabic (AR)**: `"Cairo"` (`400` / `600` / `700`, `--font-arabic`), zero negative letter-spacing, `+0.08` line-height boost.
 - **Numbers / Codes / Balances**: `font-variant-numeric: tabular-nums`.
 - **Senior Profile Scaling**: When `user.profile === "SENIOR"` or `textScale > 1`, apply `1.20×` font scaling (`--text-scale: 1.2`) and enlarged alert targets.
 
 ---
 
-## 4. Spacing, Radii, Shadows & Surface Recipe
+## 4. Blur, Aurora & Radial Effects (Signature Look + Guardrails)
 
-- **4px Base Grid**: `4, 8, 12, 16, 20, 24, 32, 48, 64, 96, 120` px.
-- **Border Radius**:
-  - Inputs / pills / clue chips: `10px–12px`
-  - Standard cards & panels: `16px–20px` (`rounded-2xl`)
-  - Hero / PhoneFrame / Modal / ReflexPanel: `24px` (`rounded-3xl`)
-  - Status badges / traffic light dots: `9999px` (`rounded-full`)
-- **Soft Fintech Shadows**:
-  - `shadow-sm`: `0 1px 3px rgba(43, 47, 54, 0.06)`
-  - `shadow-md`: `0 10px 30px -8px rgba(43, 47, 54, 0.10)`
-  - `shadow-lg`: `0 24px 48px -16px rgba(43, 47, 54, 0.14)`
-- **Decoration**: Soft rounded blobs or a subtle geometric wave in `--brand-teal` / `--brand-gold` / `--brand` at `<= 8%` opacity. No clip-art, no stock photos, no hooded hackers, no heavy 3D, no readability-hurting gradients.
+### Signature Visual Recipe
+1. **AuroraBackground**: 3 stacked CSS `radial-gradient` layers (Keno blue top-left, deep indigo center, faint yellow bottom-right) + 2–3 static blurred orbs (`blur(90px)`) drifting slowly via `transform` only + subtle SVG noise grain (`opacity: 0.04`) + fading grid masked by a radial mask.
+2. **GlassCard & SpotlightCard**: `backdrop-filter: blur(16px)`, `5–8%` white fill in dark mode (or `--glass-bg` in light mode), `1px` translucent border, `1px` inset top highlight, soft colored shadow; bento `SpotlightCard` tracks `--mx`/`--my` via `requestAnimationFrame` for a subtle radial spotlight.
+3. **Border Beam & Pause Glow**: Subtle animated conic border beam on primary hero CTA; soft radial glow behind `PhoneFrame` and on the yellow pause dot.
+4. **Pause Dim/Blur**: When **Keno Pause** or a high-risk **Keno Call** alert triggers, the underlying interface dims and blurs behind the focused `PauseCard`.
+
+### Strict Performance Guardrails
+- **At most 4 blurred layers visible at once** in any viewport.
+- **Blur only on static layers** promoted to their own compositor layer (`will-change: transform` only on slow-drifting orbs; **never animate `blur()` or `backdrop-filter`** — animate only `transform` and `opacity`).
+- **`@supports not (backdrop-filter: blur(1px))` fallback** with solid translucent `--glass-bg`.
+- **Small screens (`< 640px`)**: reduce orb count/size and disable cursor spotlight.
+- **`prefers-reduced-motion: reduce` & `prefers-reduced-transparency: reduce`**: disable orb drift, border beam, and heavy translucency.
+- **Targets**: `CLS = 0`, `LCP < 2.5s` on mobile, Lighthouse Performance ≥ 90 even on Slow 4G + 4× CPU throttling.
 
 ---
 
 ## 5. Core Shared Components
 
-1. **`PhoneFrame`**: Realistic smartphone mockup (`rounded-[36px]`, notch/Dynamic Island, status bar, `300–360px` width) reused across Hero, `/projet`, `/link-checker`, `/call-guardian`, `/coach`, and `/demo/jury`.
-2. **`TrafficLight`**: Vertical or horizontal 3-lamp indicator (`Vert`, `Orange`, `Rouge`) with flat circles, crisp state ring, and smooth `300ms` glow transition.
-3. **`RiskBadge`**: Semantic pill pairing icon + `Sécurisé` / `Suspect` / `Dangereux` label (`4.5:1` AA contrast).
-4. **`ClueChip`**: Highlighted signal pill explaining a single fraud clue in plain language (e.g., *Urgence*, *Domaine sosie*, *Demande d'OTP*).
-5. **`ReflexPanel`**: 3-step horizontal/stacked card for **STOP → VÉRIFIER → SIGNALER**, optional official contact CTA (`OFFICIAL_BANK_CONTACT_URL`), and mandatory footer notice.
-6. **`StepTimeline`**: 3-step animated horizontal/vertical flow (*Recevoir → Analyser → Conseiller* or *Alerte → Compréhension → Canal officiel*).
-7. **`BeforeAfterSplit`**: Two-column comparison (*Client seul* in muted red/grey vs *Client avec Vigilance IA* in green/teal), revealing the second column sequentially.
-8. **`PersonaCard`**: Fictional customer profile card (avatar initials/badge, age, job, digital level, 3-line story).
-9. **`CanvasGrid`**: Clean 9-block Business Model Canvas CSS grid with concise 3–6 word entries per block.
-10. **`SponsorLogos`**: Unified component rendering trimmed `attijariwafa-fondation.png`, `injaz-maroc.png` (inside a white rounded chip in dark mode), and the clean typographic `"Innovation Camp · iCamp"` wordmark.
-11. **`Marquee`, `Reveal`, `Tilt`, `CountUp`, `PageTransition`**: Motion primitives (transform & opacity only, `prefers-reduced-motion` safe).
+1. **`KenoMark`**: Animated SVG (blue protection circle + bright yellow pulsing/orbiting pause dot) + wordmark variant pairing `/logos/keno.png`.
+2. **`PhoneFrame`**: Realistic smartphone mockup (`rounded-[36px]`, Dynamic Island/notch, status bar, `300–360px` width) with radial glow behind it.
+3. **`GlassCard` / `SpotlightCard`**: Glassmorphic container with inset highlight and optional rAF cursor-follow radial spotlight.
+4. **`PauseCard`**: Focused human-in-the-loop pause overlay card showing plain-language reason, adaptive countdown, `ReflexPanel`, and explicit user decision actions.
+5. **`TrafficLight`**: Vertical/horizontal 3-lamp indicator (`Vert`, `Orange`, `Rouge`) with crisp state ring and `300ms` glow transition.
+6. **`RiskBadge`**: Semantic pill pairing icon + `Sécurisé` / `Suspect` / `Dangereux` label (`>= 4.5:1` AA contrast).
+7. **`ReflexPanel`**: 3-step card for **STOP → VÉRIFIER → SIGNALER**, official contact CTA (`OFFICIAL_BANK_CONTACT_URL`), and mandatory footer notice.
+8. **`ClueChip`**: Highlighted signal pill explaining a single fraud clue in plain language (*Urgence*, *Domaine sosie*, *Demande d'OTP*).
+9. **`StepTimeline`**: 3-step animated flow (*Recevoir → Analyser → Conseiller* / *Pause → Vérifier → Choisir*).
+10. **`BeforeAfterSplit`**: Two-column comparison (*Sous pression* vs *Avec Keno*).
+11. **`PersonaCard`**, **`CanvasGrid`**, **`SponsorLogos`**, **`Marquee`**, **`Reveal`**, **`Tilt`**, **`CountUp`**, **`GradientText`**, **`AuroraBackground`**.
 
 ---
 
-## 6. Motion & Performance Budget
+## 6. Motion, Accessibility & RTL
 
-- **Durations**: `300ms` (micro-transitions, traffic light glow, step highlights) to `600ms` (scroll reveals, gauge sweep, Avant/Après sequence). Soft easing `[0.22, 1, 0.36, 1]`.
-- **No gimmicks**: No bounce, spin, or exaggerated fly-ins. Animate **only `transform` and `opacity`**.
-- **Shared Page Transitions**: Consistent `PageTransition` wrapper (`opacity: 0 → 1`, `y: 6 → 0`, `240ms`) across routes.
-- **Scroll & Smoothness**: Lenis smooth scroll (`duration: 1.0`, disabled for reduced motion), lazy-loaded GSAP/ScrollTrigger sections, `CLS = 0`, `LCP < 2.5s`, `INP < 200ms` on mobile, skeletons on all async boundaries, prefetch on primary links, and `/api/health` warm-up ping on entry.
-
----
-
-## 7. Logos, Accessibility & RTL
-
-- **Logos**: Trimmed PNGs at `/logos/attijariwafa-fondation.png` and `/logos/injaz-maroc.png` with exact `sharp` pixel dimensions + typographic iCamp wordmark. White rounded chip container in dark mode.
-- **Icons**: `lucide-react` exclusively, `strokeWidth={1.75}`.
-- **Accessibility**: WCAG AA contrast, visible `--focus-ring` (`2px`, offset `2px`), `44px × 44px` minimum touch targets, `aria-live="polite"` on verdicts, `role="alertdialog"` on high-risk call/transfer overlays, full keyboard navigation.
+- **Durations**: `300ms` to `600ms`, easing `[0.22, 1, 0.36, 1]`. No bounce or spin gimmicks.
+- **Scroll & Smoothness**: Lenis smooth scroll (disabled for reduced motion), GSAP ScrollTrigger lazy-loaded, yellow dot scroll-progress indicator.
+- **Accessibility**: WCAG AA contrast, visible `--focus-ring`, `>= 44px × 44px` touch targets, `aria-live="polite"` on verdicts, `role="alertdialog"` on Keno Pause / Keno Call alerts.
 - **RTL (`ar`)**: Logical Tailwind classes (`ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`, `text-start`), `dir="ltr"` + `unicode-bidi: isolate` on URLs/IBANs/amounts, `rtl:rotate-180` on directional arrows only.
