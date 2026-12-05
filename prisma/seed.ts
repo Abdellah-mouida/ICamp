@@ -52,7 +52,7 @@ const PERSONAS: SeedPersona[] = [
     persona: "student",
     profile: "STUDENT",
     textScale: 1.0,
-    enrolledDeviceHash: hashDemoDevice("vigilance-ia:device:student:nadia"),
+    enrolledDeviceHash: hashDemoDevice("keno:device:student:nadia"),
     locale: "fr",
     securityScore: 78,
     accounts: [
@@ -117,7 +117,7 @@ const PERSONAS: SeedPersona[] = [
     persona: "retiree",
     profile: "SENIOR",
     textScale: 1.2,
-    enrolledDeviceHash: hashDemoDevice("vigilance-ia:device:senior:hassan"),
+    enrolledDeviceHash: hashDemoDevice("keno:device:senior:hassan"),
     locale: "fr",
     securityScore: 64,
     accounts: [
@@ -182,7 +182,7 @@ const PERSONAS: SeedPersona[] = [
     persona: "smb",
     profile: "ENTREPRENEUR",
     textScale: 1.0,
-    enrolledDeviceHash: hashDemoDevice("vigilance-ia:device:entrepreneur:karim"),
+    enrolledDeviceHash: hashDemoDevice("keno:device:entrepreneur:karim"),
     locale: "fr",
     securityScore: 85,
     accounts: [
@@ -249,7 +249,7 @@ const PERSONAS: SeedPersona[] = [
 ];
 
 async function main() {
-  console.log("Seeding Vigilance IA · Banque Démo fictional personas...");
+  console.log("Seeding Keno · Banque Démo fictional personas...");
 
   // Clean up any legacy @wafashield.ma demo records from pre-pivot seeds
   await prisma.user.deleteMany({
@@ -288,6 +288,7 @@ async function main() {
     await prisma.account.deleteMany({ where: { userId: user.id } });
     await prisma.linkCheck.deleteMany({ where: { userId: user.id } });
     await prisma.callCheck.deleteMany({ where: { userId: user.id } });
+    await prisma.pauseCheck.deleteMany({ where: { userId: user.id } });
     await prisma.identityCheck.deleteMany({ where: { userId: user.id } });
 
     const createdAccounts = [];
@@ -359,6 +360,26 @@ async function main() {
         outcome: "VERIFIED",
         deviceHash: p.enrolledDeviceHash,
         trusted: true,
+      },
+    });
+
+    await prisma.pauseCheck.create({
+      data: {
+        userId: user.id,
+        amount: "4500.00",
+        context: {
+          someoneCalledMe: true,
+          toldToHurry: true,
+          askedToKeepSecret: false,
+          askedForCode: false,
+          newBeneficiary: true,
+        },
+        level: "DANGEROUS",
+        score: 85,
+        signals: ["new_beneficiary", "call_in_progress", "urgency_pressure"],
+        pauseSeconds: 60,
+        userDecision: "CANCELLED",
+        decisionAfterMs: 14200,
       },
     });
 

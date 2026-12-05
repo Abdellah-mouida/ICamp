@@ -504,9 +504,9 @@ export const CALL_SCRIPT_FIXTURES: CallScriptFixture[] = [
       ar: ["ضغط التوصيل الفوري", "رابط دفع خارجي عبر SMS"],
     },
     recommendedAction: {
-      fr: "Vérifiez le lien dans Mou3ayin Lien & QR avant de cliquer.",
-      en: "Check the link in Mou3ayin Link & QR before tapping.",
-      ar: "افحص الرابط في Mou3ayin قبل النقر عليه.",
+      fr: "Vérifiez le lien dans Keno Link & QR avant de cliquer.",
+      en: "Check the link in Keno Link & QR before tapping.",
+      ar: "افحص الرابط في Keno Link & QR قبل النقر عليه.",
     },
   },
   {

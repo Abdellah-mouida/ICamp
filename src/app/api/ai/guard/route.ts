@@ -83,13 +83,13 @@ export async function POST(request: Request): Promise<NextResponse> {
     try {
       const userId = await getDemoUserSessionId();
       if (userId) {
-        const verdictEnum =
+        const pauseSeconds =
           finalResult.verdict === "DANGEROUS"
-            ? "BLOCK"
+            ? 60
             : finalResult.verdict === "SUSPICIOUS"
-              ? "WARN"
-              : "ALLOW";
-        const created = await prisma.guardCheck.create({
+              ? 12
+              : 0;
+        const created = await prisma.pauseCheck.create({
           data: {
             userId,
             amount: input.amount,
@@ -100,7 +100,10 @@ export async function POST(request: Request): Promise<NextResponse> {
               verdict: finalResult.verdict,
               riskScore: finalResult.riskScore,
             },
-            verdict: verdictEnum,
+            level: finalResult.verdict,
+            score: finalResult.riskScore,
+            signals: finalResult.reasons ?? [],
+            pauseSeconds,
             userDecision: input.userDecision ?? "VERIFIED_FIRST",
           },
           select: { id: true },
@@ -108,7 +111,7 @@ export async function POST(request: Request): Promise<NextResponse> {
         checkId = created.id;
       }
     } catch (err) {
-      console.warn("[api/ai/guard] Failed to persist GuardCheck:", err);
+      console.warn("[api/ai/guard] Failed to persist PauseCheck:", err);
     }
   }
 

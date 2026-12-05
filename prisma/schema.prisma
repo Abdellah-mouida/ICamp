@@ -48,16 +48,11 @@ enum ReportStatus {
   DISMISSED
 }
 
-enum GuardVerdict {
-  ALLOW
-  WARN
-  BLOCK
-}
-
 enum Decision {
   PROCEEDED
   CANCELLED
   VERIFIED_FIRST
+  REPORTED
 }
 
 model User {
@@ -75,7 +70,7 @@ model User {
   accounts       Account[]
   beneficiaries  Beneficiary[]
   analyses       ScamAnalysis[]
-  guardChecks    GuardCheck[]
+  pauseChecks    PauseCheck[]
   reports        ScamReport[]
   quizResults    QuizResult[]
   linkChecks     LinkCheck[]
@@ -123,7 +118,7 @@ model Beneficiary {
   createdAt DateTime @default(now())
 
   user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  guardChecks GuardCheck[]
+  pauseChecks PauseCheck[]
 
   @@index([userId])
   @@index([createdAt])
@@ -147,15 +142,19 @@ model ScamAnalysis {
   @@index([createdAt])
 }
 
-model GuardCheck {
-  id            String       @id @default(cuid())
-  userId        String
-  amount        Decimal      @db.Decimal(14, 2)
-  beneficiaryId String?
-  context       Json
-  verdict       GuardVerdict
-  userDecision  Decision
-  createdAt     DateTime     @default(now())
+model PauseCheck {
+  id              String       @id @default(cuid())
+  userId          String
+  amount          Decimal      @db.Decimal(14, 2)
+  beneficiaryId   String?
+  context         Json
+  level           RiskLevel    @default(SAFE)
+  score           Int          @default(0)
+  signals         Json         @default("[]")
+  pauseSeconds    Int          @default(0)
+  userDecision    Decision
+  decisionAfterMs Int?
+  createdAt       DateTime     @default(now())
 
   user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   beneficiary Beneficiary? @relation(fields: [beneficiaryId], references: [id], onDelete: SetNull)

@@ -21,7 +21,9 @@ const TransferRequestSchema = z.object({
   amount: z.number().positive().max(1_000_000),
   note: z.string().trim().max(240).optional(),
   guardCheckId: z.string().trim().min(1).max(64).optional(),
-  decision: z.enum(["PROCEEDED", "CANCELLED", "VERIFIED_FIRST"]),
+  pauseCheckId: z.string().trim().min(1).max(64).optional(),
+  decisionAfterMs: z.number().int().min(0).max(3_600_000).optional(),
+  decision: z.enum(["PROCEEDED", "CANCELLED", "VERIFIED_FIRST", "REPORTED"]),
 });
 
 export async function POST(request: Request): Promise<NextResponse> {
@@ -72,25 +74,31 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   try {
     const result = await prisma.$transaction(async (tx) => {
-      let guardVerdict: "ALLOW" | "WARN" | "BLOCK" = "ALLOW";
+      let pauseLevel: "SAFE" | "SUSPICIOUS" | "DANGEROUS" = "SAFE";
+      const checkId = data.pauseCheckId ?? data.guardCheckId;
 
-      if (data.guardCheckId) {
-        const existingCheck = await tx.guardCheck.findFirst({
-          where: { id: data.guardCheckId, userId },
-          select: { id: true, verdict: true },
+      if (checkId) {
+        const existingCheck = await tx.pauseCheck.findFirst({
+          where: { id: checkId, userId },
+          select: { id: true, level: true },
         });
         if (existingCheck) {
-          guardVerdict = existingCheck.verdict;
-          await tx.guardCheck.update({
+          pauseLevel = existingCheck.level;
+          await tx.pauseCheck.update({
             where: { id: existingCheck.id },
-            data: { userDecision: data.decision },
+            data: {
+              userDecision: data.decision,
+              ...(typeof data.decisionAfterMs === "number"
+                ? { decisionAfterMs: data.decisionAfterMs }
+                : {}),
+            },
           });
         }
       }
 
       if (data.decision !== "PROCEEDED") {
-        // Reward safe verification/cancellation reflex gently if guard warned/blocked
-        if (guardVerdict === "BLOCK" || guardVerdict === "WARN") {
+        // Reward safe verification/cancellation reflex gently if pause flagged risk
+        if (pauseLevel === "DANGEROUS" || pauseLevel === "SUSPICIOUS") {
           const user = await tx.user.findUnique({
             where: { id: userId },
             select: { securityScore: true },
@@ -154,7 +162,7 @@ export async function POST(request: Request): Promise<NextResponse> {
         },
       });
 
-      const status = guardVerdict === "BLOCK" ? "FLAGGED" : "COMPLETED";
+      const status = pauseLevel === "DANGEROUS" ? "FLAGGED" : "COMPLETED";
       const label = data.note
         ? `Virement — ${beneficiaryName} (${data.note.slice(0, 60)})`
         : `Virement — ${beneficiaryName}`;
