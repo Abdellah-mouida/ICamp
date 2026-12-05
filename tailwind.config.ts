@@ -13,6 +13,13 @@ const config: Config = {
         text: "var(--text)",
         muted: "var(--muted)",
         brand: {
+          DEFAULT: "var(--brand)",
+          hover: "var(--brand-hover)",
+          soft: "var(--brand-soft)",
+          gold: "var(--brand-gold)",
+          "gold-soft": "var(--brand-gold-soft)",
+          teal: "var(--brand-teal)",
+          "teal-soft": "var(--brand-teal-soft)",
           from: "var(--brand-from)",
           to: "var(--brand-to)",
           accent: "var(--brand-accent)",
@@ -35,8 +42,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
-        heading: ["var(--font-jakarta)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-open-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        heading: ["var(--font-montserrat)", "ui-sans-serif", "system-ui", "sans-serif"],
         arabic: ["var(--font-cairo)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       borderRadius: {

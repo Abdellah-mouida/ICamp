@@ -1,26 +1,29 @@
 import type { Metadata } from "next";
-import { Cairo, Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Cairo, Montserrat, Open_Sans } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactElement, ReactNode } from "react";
 import { LenisProvider } from "@/components/motion/lenis-provider";
+import { PageTransition } from "@/components/motion/page-transition";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { WarmupPing } from "@/components/shared/warmup-ping";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { routing } from "@/i18n/routing";
 import "@/styles/globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
+  weight: ["600", "700", "800"],
+  variable: "--font-montserrat",
   display: "swap",
 });
 
-const inter = Inter({
+const openSans = Open_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-open-sans",
   display: "swap",
 });
 
@@ -32,9 +35,9 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  title: "Wafa Shield",
+  title: "Vigilance IA — Un doute ? Vérifiez avant d'agir.",
   description:
-    "Virtual demonstration bank with embedded AI Scam Shield — STOP, VERIFY, REPORT.",
+    "Assistant IA bancaire anti-arnaque (Banque Démo) — Gardien de l'appel, AI Coach Bancaire et Mou3ayin Lien & QR. STOP · VÉRIFIER · SIGNALER.",
 };
 
 export function generateStaticParams(): Array<{ locale: string }> {
@@ -66,7 +69,7 @@ export default async function LocaleLayout({
       lang={locale}
       dir={dir}
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${inter.variable} ${cairo.variable}`}
+      className={`${montserrat.variable} ${openSans.variable} ${cairo.variable}`}
     >
       <body className="min-h-screen bg-bg text-text antialiased">
         <a
@@ -78,12 +81,15 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
             attribute="class"
-            defaultTheme="dark"
+            defaultTheme="light"
             enableSystem={false}
             disableTransitionOnChange
           >
             <TooltipProvider>
-              <LenisProvider>{children}</LenisProvider>
+              <WarmupPing />
+              <LenisProvider>
+                <PageTransition>{children}</PageTransition>
+              </LenisProvider>
               <Toaster />
             </TooltipProvider>
           </ThemeProvider>

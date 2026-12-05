@@ -717,7 +717,12 @@
   "notFound": {
     "badge": "Erreur 404",
     "title": "Page introuvable",
-    "description": "Cette page n'existe pas ou a été déplacée dans Wafa Shield.",
+    "description": "Cette page n'existe pas ou a été déplacée dans Vigilance IA.",
     "backHome": "Retour à l'accueil"
+  },
+  "mandatory": {
+    "aiLimit": "L'IA apporte une aide à la vigilance ; elle ne garantit pas qu'un message est sûr.",
+    "neverAskCode": "La banque ne vous demandera jamais votre code confidentiel.",
+    "simulationLabel": "Simulation"
   }
 }

@@ -14,12 +14,15 @@ interface RiskGaugeProps {
 
 function getStrokeColor(level: UnifiedRiskLevel): string {
   switch (level) {
+    case "SAFE":
     case "safe":
     case "green":
       return "var(--safe)";
+    case "SUSPICIOUS":
     case "suspicious":
     case "amber":
       return "var(--suspicious)";
+    case "DANGEROUS":
     case "dangerous":
     case "red":
       return "var(--dangerous)";

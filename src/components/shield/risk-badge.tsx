@@ -5,6 +5,9 @@ import type { ReactElement } from "react";
 import { cn } from "@/lib/utils";
 
 export type UnifiedRiskLevel =
+  | "SAFE"
+  | "SUSPICIOUS"
+  | "DANGEROUS"
   | "safe"
   | "suspicious"
   | "dangerous"
@@ -19,29 +22,41 @@ interface RiskBadgeProps {
 }
 
 const LEVEL_STYLES = {
+  SAFE: {
+    icon: ShieldCheck,
+    className: "border-safe/35 bg-safe-soft text-safe",
+  },
   safe: {
     icon: ShieldCheck,
-    className: "border-safe/30 bg-safe-soft text-safe",
+    className: "border-safe/35 bg-safe-soft text-safe",
   },
   green: {
     icon: ShieldCheck,
-    className: "border-safe/30 bg-safe-soft text-safe",
+    className: "border-safe/35 bg-safe-soft text-safe",
+  },
+  SUSPICIOUS: {
+    icon: AlertTriangle,
+    className: "border-suspicious/40 bg-suspicious-soft text-suspicious",
   },
   suspicious: {
     icon: AlertTriangle,
-    className: "border-suspicious/40 bg-suspicious-soft text-text",
+    className: "border-suspicious/40 bg-suspicious-soft text-suspicious",
   },
   amber: {
     icon: AlertTriangle,
-    className: "border-suspicious/40 bg-suspicious-soft text-text",
+    className: "border-suspicious/40 bg-suspicious-soft text-suspicious",
+  },
+  DANGEROUS: {
+    icon: ShieldAlert,
+    className: "border-dangerous/35 bg-dangerous-soft text-dangerous",
   },
   dangerous: {
     icon: ShieldAlert,
-    className: "border-dangerous/30 bg-dangerous-soft text-dangerous",
+    className: "border-dangerous/35 bg-dangerous-soft text-dangerous",
   },
   red: {
     icon: ShieldAlert,
-    className: "border-dangerous/30 bg-dangerous-soft text-dangerous",
+    className: "border-dangerous/35 bg-dangerous-soft text-dangerous",
   },
 } as const;
 
