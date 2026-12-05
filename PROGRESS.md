@@ -11,7 +11,7 @@ Checklist for refactoring to **Keno** (*"La pause qui vous protège."*) on Next.
 - [x] **Step G**: Home `/` (flagship dark-first landing) and `/projet` (personas, situations, Avant/Après, limits, 9-block BMC, architecture, jury Q&A)
 - [x] **Step H**: Bank & module pages (`/login`, `/bank` dashboard + Scenario Director, `/keno-call`, `/keno-link`, `/keno-pause`, `/transfer`, `/ask`, `/academy`, `/reports`, 301 redirects)
 - [x] **Step I**: `/demo` hub and `/demo/jury` (keyboard shortcuts, 3-minute timer, speaker notes, offline golden fixtures)
-- [ ] **Step J**: Complete & proofread FR, EN, AR translations (retire all old names, RTL pass, locale formatting)
+- [x] **Step J**: Complete & proofread FR, EN, AR translations (retire all old names, RTL pass, locale formatting)
 - [ ] **Step K**: Polish (axe & `jsx-a11y`, blur/backdrop mobile budget, security headers/CSP, error/404/500, `README.md`, `DEMO_SCRIPT.md`)
 - [ ] **Phase 9**: Deployment verification (`postinstall`, `prisma migrate deploy`, Node 22, `DEPLOY.md`, `/api/health`, live `scripts/check-routes.mjs`)
 - [ ] **Phase 10**: Complete testing suite (Vitest ≥80%, fixture accuracy, API/Next 16 tests, component tests, Playwright E2E + Scenario Director + 20x jury run, visual regression, axe, Lighthouse mobile + Slow 4G + 4x CPU, security audit, CI, `TEST_REPORT.md`)

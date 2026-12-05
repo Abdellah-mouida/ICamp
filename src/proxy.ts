@@ -39,7 +39,7 @@ export function proxy(request: NextRequest): NextResponse {
     }
 
     if (PROTECTED_BANK_SEGMENTS.has(parts[1] ?? "")) {
-      const hasCookie = Boolean(request.cookies.get("wafa_demo_user")?.value);
+      const hasCookie = Boolean(request.cookies.get("keno_demo_user")?.value);
       if (!hasCookie) {
         const loginUrl = new URL(`/${parts[0]}/login`, request.url);
         loginUrl.searchParams.set("next", pathname);

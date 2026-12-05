@@ -25,7 +25,7 @@ describe("AI Zod schemas", () => {
         { phase: "REPORT", action: "Log the attempt in Keno." },
       ],
       doNot: ["Never share an OTP code."],
-      reportTo: "https://www.attijariwafabank.com/fr/contact",
+      reportTo: "https://banque-demo.example/fr/contact-officiel",
       confidence: 0.92,
       language: "en",
     });

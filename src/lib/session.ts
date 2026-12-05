@@ -2,8 +2,8 @@ import "server-only";
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
 
-export const TEAM_ADMIN_COOKIE_NAME = "wafa_team_admin";
-export const DEMO_USER_COOKIE_NAME = "wafa_demo_user";
+export const TEAM_ADMIN_COOKIE_NAME = "keno_team_admin";
+export const DEMO_USER_COOKIE_NAME = "keno_demo_user";
 
 const TEAM_ADMIN_TTL_SECONDS = 8 * 60 * 60; // 8 hours
 const DEMO_USER_TTL_SECONDS = 24 * 60 * 60; // 24 hours
@@ -26,7 +26,7 @@ function getSessionSecret(): string {
   const seed =
     process.env.TEAM_ADMIN_CODE?.trim() ||
     process.env.DATABASE_URL?.trim() ||
-    "vigilance-ia-dev-local";
+    "keno-dev-local";
   return crypto.createHash("sha256").update(`session:${seed}`).digest("hex");
 }
 

@@ -489,7 +489,7 @@ export function DashboardView({ context }: DashboardViewProps): ReactElement {
         })}
       </div>
 
-      {/* Recent Vigilance Alerts */}
+      {/* Recent Keno Alerts */}
       {context.recentAlerts.length > 0 ? (
         <Card className="rounded-3xl border-border bg-card shadow-sm">
           <CardHeader className="pb-3">

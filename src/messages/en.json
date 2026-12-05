@@ -64,20 +64,20 @@
     }
   },
   "solution": {
-    "eyebrow": "The Vigilance IA Method",
+    "eyebrow": "The Keno Method",
     "title": "Three steps to regain control before taking action.",
     "subtitle": "Instead of leaving customers alone with doubt, AI steps in at the decisive moment.",
     "steps": {
       "spot": {
         "badge": "01 · Spot",
         "title": "Spot — Catch the early red flags",
-        "desc": "Paste an SMS, email, link, or start a transfer: Vigilance IA flags false urgency, lookalike domains, and secret-code requests.",
+        "desc": "Paste an SMS, email, link, or start a transfer: Keno flags false urgency, lookalike domains, and secret-code requests.",
         "visualLabel": "Multi-signal detection"
       },
       "understand": {
         "badge": "02 · Understand",
         "title": "Understand — Clear risk, zero jargon",
-        "desc": "Paste an SMS, email, link, or start a transfer: Vigilance IA flags false urgency, lookalike domains, and secret-code requests.",
+        "desc": "Paste an SMS, email, link, or start a transfer: Keno flags false urgency, lookalike domains, and secret-code requests.",
         "visualLabel": "Plain-language reasoning"
       },
       "react": {
@@ -280,7 +280,7 @@
       "role": "Role",
       "rolePlaceholder": "e.g. AI & Cybersecurity Lead",
       "bio": "Short bio",
-      "bioPlaceholder": "One or two sentences about what they built for Vigilance IA.",
+      "bioPlaceholder": "One or two sentences about what they built for Keno.",
       "linkedin": "LinkedIn URL (optional)",
       "linkedinPlaceholder": "https://www.linkedin.com/in/...",
       "github": "GitHub URL (optional)",
@@ -504,7 +504,7 @@
           "badge": "Red · Dangerous",
           "headline": "Strong signs of social engineering or scam pressure. Stop and verify."
         },
-        "reportedDesc": "The transfer was cancelled and a scam report was saved to your Vigilance IA log."
+        "reportedDesc": "The transfer was cancelled and a scam report was saved to your Keno log."
       },
       "actions": {
         "cancel": "Cancel",
@@ -734,7 +734,7 @@
     "levels": {
       "l1": "Vigilant Rookie",
       "l2": "Sharp Spotter",
-      "l3": "Wafa Guardian",
+      "l3": "Keno Guardian",
       "l4": "Shield Master"
     },
     "badges": {
@@ -821,7 +821,7 @@
   "notFound": {
     "badge": "404 Error",
     "title": "Page not found",
-    "description": "This page does not exist or has been moved inside Vigilance IA.",
+    "description": "This page does not exist or has been moved inside Keno.",
     "backHome": "Back to home"
   },
   "mandatory": {
@@ -1099,7 +1099,7 @@
     }
   },
   "linkChecker": {
-    "eyebrow": "Mou3ayin Link & QR",
+    "eyebrow": "Keno Link & QR",
     "title": "Check a link or QR code before opening it",
     "subtitle": "100% static inspection (URL, domain lookalikes, homoglyphs, QR payload) without ever fetching the target page.",
     "staticOnlyNotice": "SSRF protection: we never fetch or open the submitted URL. Analysis is strictly static.",
@@ -1131,7 +1131,7 @@
     "doNotTitle": "Never do this",
     "actions": {
       "report": "Report",
-      "reportedToast": "Saved to your Vigilance reports.",
+      "reportedToast": "Saved to your Keno reports.",
       "askCoach": "Ask Coach",
       "copySummary": "Copy summary",
       "copiedToast": "Summary copied to clipboard."

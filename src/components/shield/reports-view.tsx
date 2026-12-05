@@ -186,7 +186,9 @@ export function ReportsView({
   }
 
   function formatDate(iso: string): string {
-    return new Intl.DateTimeFormat(locale, {
+    const numberLocale =
+      locale === "ar" ? "ar-MA-u-nu-latn" : locale === "en" ? "en-US" : "fr-MA";
+    return new Intl.DateTimeFormat(numberLocale, {
       dateStyle: "medium",
       timeStyle: "short",
     }).format(new Date(iso));

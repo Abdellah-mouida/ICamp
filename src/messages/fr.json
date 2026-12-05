@@ -64,20 +64,20 @@
     }
   },
   "solution": {
-    "eyebrow": "La méthode Vigilance IA",
+    "eyebrow": "La méthode Keno",
     "title": "Trois étapes pour reprendre le contrôle avant d'agir.",
     "subtitle": "Au lieu de vous laisser seul face au doute, l'IA intervient au moment décisif.",
     "steps": {
       "spot": {
         "badge": "01 · Repérer",
         "title": "Spot — Repérer les signaux d'alerte",
-        "desc": "Collez un SMS, un e-mail, un lien ou initiez un virement : Vigilance IA détecte l'urgence artificielle, les domaines suspects et les demandes de code secret.",
+        "desc": "Collez un SMS, un e-mail, un lien ou initiez un virement : Keno détecte l'urgence artificielle, les domaines suspects et les demandes de code secret.",
         "visualLabel": "Détection multi-signaux"
       },
       "understand": {
         "badge": "02 · Comprendre",
         "title": "Understand — Comprendre le risque sans jargon",
-        "desc": "Collez un SMS, un e-mail, un lien ou initiez un virement : Vigilance IA détecte l'urgence artificielle, les domaines suspects et les demandes de code secret.",
+        "desc": "Collez un SMS, un e-mail, un lien ou initiez un virement : Keno détecte l'urgence artificielle, les domaines suspects et les demandes de code secret.",
         "visualLabel": "Explication claire & empathique"
       },
       "react": {
@@ -280,7 +280,7 @@
       "role": "Rôle dans l'équipe",
       "rolePlaceholder": "Ex. Lead IA & Cybersécurité",
       "bio": "Courte bio",
-      "bioPlaceholder": "Décrivez en une ou deux phrases sa contribution au projet Vigilance IA.",
+      "bioPlaceholder": "Décrivez en une ou deux phrases sa contribution au projet Keno.",
       "linkedin": "URL LinkedIn (optionnel)",
       "linkedinPlaceholder": "https://www.linkedin.com/in/...",
       "github": "URL GitHub (optionnel)",
@@ -504,7 +504,7 @@
           "badge": "Rouge · Dangereux",
           "headline": "Forte probabilité de manipulation ou d'arnaque. Arrêtez-vous et vérifiez."
         },
-        "reportedDesc": "Le virement a été annulé et un signalement a été ajouté à votre historique Vigilance IA."
+        "reportedDesc": "Le virement a été annulé et un signalement a été ajouté à votre historique Keno."
       },
       "actions": {
         "cancel": "Annuler",
@@ -734,7 +734,7 @@
     "levels": {
       "l1": "Débutant vigilant",
       "l2": "Observateur attentif",
-      "l3": "Gardien Wafa",
+      "l3": "Gardien Keno",
       "l4": "Maître Bouclier"
     },
     "badges": {
@@ -821,7 +821,7 @@
   "notFound": {
     "badge": "Erreur 404",
     "title": "Page introuvable",
-    "description": "Cette page n'existe pas ou a été déplacée dans Vigilance IA.",
+    "description": "Cette page n'existe pas ou a été déplacée dans Keno.",
     "backHome": "Retour à l'accueil"
   },
   "mandatory": {
@@ -1099,7 +1099,7 @@
     }
   },
   "linkChecker": {
-    "eyebrow": "Mou3ayin Lien & QR",
+    "eyebrow": "Keno Link & QR",
     "title": "Vérifiez un lien ou un QR code avant de cliquer",
     "subtitle": "Analyse statique complète (URL, domaine, homoglyphes, charge QR) sans jamais ouvrir la page cible.",
     "staticOnlyNotice": "Sécurité SSRF : nous n’ouvrons ni ne chargeons jamais le lien soumis. L’inspection est 100% statique.",
@@ -1140,7 +1140,7 @@
     "emptyDesc": "Choisissez un exemple fictif ou collez un lien pour obtenir le feu tricolore instantané."
   },
   "callGuardian": {
-    "eyebrow": "Gardien de l’appel",
+    "eyebrow": "Keno Call",
     "title": "Repérer un faux conseiller avant de donner un code",
     "subtitle": "Détecte en direct les demandes de code OTP, les faux comptes sécurisés et les outils de prise en main.",
     "simulationNotice": "Simulation web : un navigateur ne peut pas intercepter vos appels téléphoniques réels. Dans l’application mobile Banque Démo, ce module analyse l’audio en local sur l’appareil.",
