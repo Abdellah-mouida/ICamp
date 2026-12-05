@@ -77,7 +77,7 @@ describe("heuristicPreScore", () => {
 });
 
 describe("evaluateGuardHeuristics", () => {
-  it("returns red verdict when caller asked for OTP code and secrecy", () => {
+  it("returns DANGEROUS verdict when caller asked for OTP code and secrecy", () => {
     const guard = evaluateGuardHeuristics({
       amount: 6000,
       beneficiaryName: "Compte Inconnu",
@@ -91,11 +91,11 @@ describe("evaluateGuardHeuristics", () => {
         askedForCode: true,
       },
     });
-    expect(guard.verdict).toBe("red");
-    expect(guard.coolingOffSeconds).toBeGreaterThanOrEqual(45);
+    expect(guard.verdict).toBe("DANGEROUS");
+    expect(guard.coolingOffSeconds).toBeGreaterThanOrEqual(60);
   });
 
-  it("returns green verdict for low-risk routine transfer", () => {
+  it("returns SAFE verdict for low-risk routine transfer", () => {
     const guard = evaluateGuardHeuristics({
       amount: 350,
       beneficiaryName: "Loyer Appartement",
@@ -109,7 +109,7 @@ describe("evaluateGuardHeuristics", () => {
         askedForCode: false,
       },
     });
-    expect(guard.verdict).toBe("green");
+    expect(guard.verdict).toBe("SAFE");
     expect(guard.coolingOffSeconds).toBe(0);
   });
 });

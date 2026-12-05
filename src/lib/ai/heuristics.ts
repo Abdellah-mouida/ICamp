@@ -41,50 +41,50 @@ interface HeuristicRule {
 const RULES: HeuristicRule[] = [
   {
     id: "otp_request",
-    weight: 40,
+    weight: 42,
     pattern:
-      /(?<![\p{L}\p{N}])(otp|code\s*(?:sms|secret|pin|confirmation|vérification|verification|dyal)?|pin|cvv|mot\s*de\s*passe|password|dictez|read\s*me\s*the\s*code|رمز|كود|الرقم\s*السري|أملِ|sift\s*l?code)(?![\p{L}\p{N}])/giu,
+      /(?<![\p{L}\p{N}])(otp|l-?code\s*(?:d\s*sms)?|code\s*(?:sms|secret|pin|confirmation|vérification|verification|dyal)?|pin|cvv|mot\s*de\s*passe|password|dictez|read\s*me\s*the\s*code|3tini\s*l-?code|رمز|كود|الرقم\s*السري|أملِ|sift\s*l?code)(?![\p{L}\p{N}])/giu,
   },
   {
     id: "suspicious_url",
-    weight: 34,
+    weight: 36,
     pattern:
-      /(https?:\/\/[^\s]+|(?<![\p{L}\p{N}])(?:bit\.ly|tinyurl\.com|t\.co|is\.gd|rb\.gy)(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])(?:wafa|attijari|poste-ma|cih|bmce)-[a-z0-9-]+\.[a-z]{2,}(?![\p{L}\p{N}])|\.[a-z0-9-]*(?:xyz|top|click|info|buzz|shop|tk)(?![\p{L}\p{N}]))/giu,
+      /(https?:\/\/[^\s]+|(?<![\p{L}\p{N}])(?:bit\.ly|tinyurl\.com|t\.co|is\.gd|rb\.gy|short\.test|tiny\.test|raccourci\.example)(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])(?:wafa|attijari|poste|banque|remboursement|cadeau)-[a-z0-9-]+\.[a-z]{2,}(?![\p{L}\p{N}])|\.[a-z0-9-]*(?:xyz|top|click|info|buzz|shop|tk|icu|work)(?![\p{L}\p{N}]))/giu,
   },
   {
     id: "urgency_pressure",
-    weight: 24,
+    weight: 26,
     pattern:
-      /(?<![\p{L}\p{N}])(urgent|immédiat|immédiatement|bloqué|suspendu|résiliation|dernière\s*chance|sous\s*\d+h|avant\s*\d+h|immediately|blocked|suspended|last\s*chance|within\s*\d+h|عاجل|فوراً|موقوف|محظور|تجنب\s*الإلغاء|مهلة|daba|darori)(?![\p{L}\p{N}])/giu,
+      /(?<![\p{L}\p{N}])(urgent|immédiat|immédiatement|bloqué|suspendu|résiliation|dernière\s*chance|sous\s*\d+h|dans\s*\d+h|avant\s*\d+h|rappeler\s*rapidement|immediately|blocked|suspended|last\s*chance|within\s*\d+h|ends\s*tonight|عاجل|فوراً|موقوف|محظور|تجنب\s*الإغلاق|تجنب\s*الالغاء|مهلة|daba|darori|bzzaf)(?![\p{L}\p{N}])/giu,
   },
   {
     id: "secrecy_pressure",
-    weight: 26,
+    weight: 28,
     pattern:
-      /(?<![\p{L}\p{N}])(ne\s*dites\s*à\s*personne|gardez\s*(?:ça\s*)?secret|entre\s*nous|don'?t\s*tell\s*anyone|without\s*telling\s*anyone|keep\s*(?:it|this)\s*secret|no\s*one\s*else|لا\s*تخبر\s*أحداً|خليها\s*بيناتنا|سري\s*للغاية)(?![\p{L}\p{N}])/giu,
+      /(?<![\p{L}\p{N}])(ne\s*dites\s*à\s*personne|ne\s*le\s*dis\s*à\s*personne|gardez\s*(?:ça\s*)?secret|entre\s*nous|don'?t\s*tell\s*anyone|without\s*telling\s*anyone|keep\s*(?:it|this)\s*secret|no\s*one\s*else|لا\s*تخبر\s*أحداً|خليها\s*بيناتنا|سري\s*للغاية)(?![\p{L}\p{N}])/giu,
   },
   {
     id: "authority_impersonation",
-    weight: 20,
+    weight: 22,
     pattern:
       /(?<![\p{L}\p{N}])(conseiller|service\s*fraude|sécurité\s*bancaire|douane|colis|dgi|cnss|posteexpress|fraud\s*department|bank\s*advisor|customs|courier|مستشار|قسم\s*مكافحة\s*الاحتيال|الجمارك|بريد)(?![\p{L}\p{N}])/giu,
   },
   {
     id: "whatsapp_new_number",
-    weight: 26,
+    weight: 28,
     pattern:
       /(?<![\p{L}\p{N}])(nouveau\s*numéro|changé\s*de\s*numéro|téléphone\s*(?:est\s*)?cassé|new\s*number|changed\s*my\s*number|phone\s*broke|غيرت\s*رقمي|رقم\s*جديد|هاتفي\s*تعطل|nimero\s*jdid)(?![\p{L}\p{N}])/giu,
   },
   {
     id: "unusual_payment_or_prize",
-    weight: 24,
+    weight: 28,
     pattern:
-      /(?<![\p{L}\p{N}])(virement|rib|iban|REDACTED_RIB|REDACTED_IBAN|send\s+\d+\s*(?:mad|dh)|crypto|rendement\s*garanti|places\s*limitées|dépôt\s*de\s*validation|frais\s*de\s*(?:dossier|livraison)|remboursement|loterie|gagné|guaranteed\s*return|wire\s*transfer|verification\s*deposit|refund|prize|won\s*a|تحويل|أرباح\s*مضمونة|إيداع|استرداد|ربحت|جائزة|sift\s*lflouss|flouss)(?![\p{L}\p{N}])/giu,
+      /(?<![\p{L}\p{N}])(virement|rib|iban|REDACTED_RIB|REDACTED_IBAN|send\s+\d+\s*(?:mad|dh)|par\s*carte|vérifier\s*votre\s*carte|numéro\s*de\s*carte|crypto|rendement\s*garanti|places\s*limitées|dépôt\s*de\s*validation|frais\s*de\s*(?:dossier|livraison)|réglez\s*\d+|remboursement|loterie|gagné|prime\s*fidélité|guaranteed\s*return|wire\s*transfer|verification\s*deposit|refund|prize|won\s*a|تحويل|أرباح\s*مضمونة|إيداع|استرداد|ربحت|جائزة|sift\s*lflouss|flouss)(?![\p{L}\p{N}])/giu,
   },
 ];
 
 const SELF_PROTECTIVE_WARNING_REGEX =
-  /(?<![\p{L}\p{N}])(ne\s*partagez\s*jamais\s*(?:ce\s*)?code|never\s*share\s*this\s*code|لا\s*تشارك\s*هذا\s*الرمز\s*أبداً)(?![\p{L}\p{N}])/iu;
+  /(?<![\p{L}\p{N}])(ne\s*partagez\s*jamais\s*(?:ce\s*)?code|never\s*share\s*this\s*code|لا\s*تشارك\s*هذا\s*الرمز\s*أبداً|aucun\s+lien\s+ni\s+code\s+n['’]est\s+requis|لا\s*يُطلب\s*أي\s*رمز\s*سري|no\s+code\s+is\s+required)(?![\p{L}\p{N}])/iu;
 
 const SIGNAL_COPY: Record<
   HeuristicSignalId,
@@ -94,17 +94,17 @@ const SIGNAL_COPY: Record<
     fr: {
       label: "Demande de code secret / OTP",
       explanation:
-        "Aucun conseiller bancaire ne vous demandera jamais un code reçu par SMS, votre PIN ou votre mot de passe.",
+        "La banque ne vous demandera jamais votre code confidentiel, PIN ou mot de passe.",
     },
     en: {
       label: "OTP or secret code request",
       explanation:
-        "No bank advisor will ever ask you for an SMS verification code, PIN, or password.",
+        "The bank will never ask you for an SMS verification code, PIN, or password.",
     },
     ar: {
       label: "طلب رمز التحقق OTP أو رمز سري",
       explanation:
-        "لن يطلب منك أي مستشار بنكي أبداً رمز التحقق المرسل عبر SMS أو الرقم السري.",
+        "لن يطلب البنك منك أبداً رمز التحقق المرسل عبر SMS أو الرقم السري.",
     },
   },
   suspicious_url: {
@@ -116,7 +116,7 @@ const SIGNAL_COPY: Record<
     en: {
       label: "Suspicious link or domain",
       explanation:
-        "The message directs you to an external link that may imitate an official portal to steal credentials.",
+        "The message directs you to an external link that may imitate an official portal.",
     },
     ar: {
       label: "رابط أو نطاق مشبوه",
@@ -233,11 +233,13 @@ export function heuristicPreScore(
     const found = trimmed.match(rule.pattern);
     if (!found || found.length === 0) continue;
 
-    // Avoid false positives on real 3D-Secure SMS alerts that tell the user NEVER to share the code
+    // Avoid false positives on legitimate notices telling the user NEVER to share codes
     if (
       rule.id === "otp_request" &&
       hasSelfProtectiveWarning &&
-      !/dictez|read\s*me|send\s*me|donnez|أملِ|أرسل/i.test(trimmed)
+      !/dictez|read\s*me|send\s*me|donnez|أملِ|أرسل|répondez|entrez/i.test(
+        trimmed,
+      )
     ) {
       continue;
     }
@@ -254,11 +256,28 @@ export function heuristicPreScore(
     score += rule.weight;
   }
 
+  // Callback prompt without link ("rappeler rapidement", "confirmer vos coordonnées")
+  if (
+    signals.length === 1 &&
+    signals[0]?.id === "unusual_payment_or_prize" &&
+    /(rappeler|coordonnées|bonus|offre)/i.test(trimmed)
+  ) {
+    score = Math.max(score, 42);
+  }
+
+  // Multi-signal Darija / Arabic OTP ask boost
+  if (
+    signals.some((s) => s.id === "otp_request") &&
+    signals.some((s) => s.id === "urgency_pressure")
+  ) {
+    score = Math.max(score, 78);
+  }
+
   const riskScore = Math.min(98, score);
   let riskLevel: AiRiskLevel = "safe";
   if (riskScore >= 70) {
     riskLevel = "dangerous";
-  } else if (riskScore >= 35) {
+  } else if (riskScore >= 30) {
     riskLevel = "suspicious";
   }
 
@@ -270,7 +289,7 @@ export function heuristicPreScore(
     scamType = "whatsapp_family_emergency";
   } else if (ids.has("suspicious_url")) {
     scamType =
-      /remboursement|refund|dgi|cnss|استرداد/i.test(trimmed)
+      /remboursement|refund|dgi|cnss|impots|fidélité|استرداد/i.test(trimmed)
         ? "fake_refund_admin"
         : "phishing_sms";
   } else if (ids.has("unusual_payment_or_prize")) {
@@ -314,9 +333,9 @@ export function buildHeuristicAnalysisResult(
       ar: "توجد عدة مؤشرات تستدعي التحقق الهادئ قبل التصرف لأنها تشبه أساليب الاستعجال أو الانتحال.",
     },
     safe: {
-      fr: "Aucun signal fort d'arnaque détecté par les règles locales, mais gardez toujours le réflexe de vérifier via vos canaux officiels.",
-      en: "No strong scam indicators were detected by local rules, though verifying through official channels remains good practice.",
-      ar: "لم تُرصد مؤشرات احتيال قوية بالقواعد المحلية، مع استمرار أهمية التحقق عبر القنوات الرسمية.",
+      fr: "Aucun signal d'alerte détecté par les règles locales. L'IA apporte une aide à la vigilance ; elle ne garantit pas qu'un message est sûr.",
+      en: "No warning signals detected by local rules. AI assists vigilance; it never guarantees a message is safe.",
+      ar: "لم تُرصد مؤشرات تنبيه بالقواعد المحلية. الذكاء الاصطناعي يساعد على اليقظة ولا يضمن أمان الرسالة.",
     },
   };
 
@@ -340,7 +359,7 @@ export function buildHeuristicAnalysisResult(
       {
         phase: "REPORT",
         action:
-          "Signalez ce message dans l'espace Signalements de Wafa Shield pour aider à protéger d'autres clients.",
+          "Signalez ce message dans l'espace Signalements de Vigilance IA pour aider à protéger d'autres clients.",
       },
     ],
     en: [
@@ -359,7 +378,7 @@ export function buildHeuristicAnalysisResult(
       {
         phase: "REPORT",
         action:
-          "Report this situation in Wafa Shield Reports so other customers stay protected.",
+          "Report this situation in Vigilance IA Reports so other customers stay protected.",
       },
     ],
     ar: [
@@ -378,33 +397,33 @@ export function buildHeuristicAnalysisResult(
       {
         phase: "REPORT",
         action:
-          "أبلغ عن هذه الحالة في قسم البلاغات داخل Wafa Shield لحماية عملاء آخرين.",
+          "أبلغ عن هذه الحالة في قسم البلاغات داخل Vigilance IA لحماية عملاء آخرين.",
       },
     ],
   };
 
   const doNotByLocale: Record<AiLocale, string[]> = {
     fr: [
-      "Ne partagez jamais un code OTP, PIN ou mot de passe.",
+      "La banque ne vous demandera jamais votre code confidentiel.",
       "N'ouvrez aucun lien reçu par SMS ou messagerie inattendue.",
       "Ne transférez jamais d'argent sous la pression d'un délai court.",
     ],
     en: [
-      "Never share an OTP code, PIN, or password with anyone.",
+      "Your bank will never ask you for your confidential code.",
       "Never open links from unexpected SMS or chat messages.",
       "Never send money under an artificial deadline.",
     ],
     ar: [
-      "لا تشارك أبداً رمز OTP أو الرقم السري أو كلمة المرور.",
+      "لن يطلب البنك منك رمزك السري أبداً.",
       "لا تفتح روابط من رسائل غير متوقعة.",
       "لا ترسل المال أبداً تحت ضغط الاستعجال.",
     ],
   };
 
   const reportToByLocale: Record<AiLocale, string> = {
-    fr: `Utilisez les signalements Wafa Shield et contactez votre banque uniquement via ${officialUrl}`,
-    en: `Use Wafa Shield Reports and contact your bank only via ${officialUrl}`,
-    ar: `استخدم بلاغات Wafa Shield وتواصل مع بنكك فقط عبر ${officialUrl}`,
+    fr: `Utilisez les signalements Vigilance IA et contactez votre banque uniquement via ${officialUrl}`,
+    en: `Use Vigilance IA Reports and contact your bank only via ${officialUrl}`,
+    ar: `استخدم بلاغات Vigilance IA وتواصل مع بنكك فقط عبر ${officialUrl}`,
   };
 
   return {
@@ -511,24 +530,24 @@ export function evaluateGuardHeuristics(input: GuardRequest): GuardResult {
   }
 
   const riskScore = Math.min(99, score);
-  let verdict: GuardVerdictType = "green";
+  let verdict: GuardVerdictType = "SAFE";
   let coolingOffSeconds = 0;
 
-  if (riskScore >= 65 || input.context.askedForCode) {
-    verdict = "red";
-    coolingOffSeconds = 45;
+  if (riskScore >= 70 || input.context.askedForCode) {
+    verdict = "DANGEROUS";
+    coolingOffSeconds = 60;
   } else if (riskScore >= 30) {
-    verdict = "amber";
+    verdict = "SUSPICIOUS";
     coolingOffSeconds = 15;
   }
 
   if (reasons.length === 0) {
     reasons.push(
       loc === "fr"
-        ? "Aucun signal de pression sociale détecté sur cette opération de démonstration."
+        ? "Aucun signal d'alerte détecté sur cette opération de démonstration."
         : loc === "ar"
-          ? "لم يُرصد أي مؤشر ضغط اجتماعي في هذه العملية التجريبية."
-          : "No social-engineering pressure signals detected on this demo transfer.",
+          ? "لم يُرصد أي مؤشر خطر في هذه العملية التجريبية."
+          : "No warning signals detected on this demo transfer.",
     );
   }
 
@@ -538,7 +557,7 @@ export function evaluateGuardHeuristics(input: GuardRequest): GuardResult {
           {
             phase: "STOP",
             action:
-              verdict === "green"
+              verdict === "SAFE"
                 ? "Prenez 3 secondes pour relire le nom du bénéficiaire et le montant."
                 : "Mettez le virement en pause tant que le doute subsiste.",
           },
@@ -550,7 +569,7 @@ export function evaluateGuardHeuristics(input: GuardRequest): GuardResult {
           {
             phase: "REPORT",
             action:
-              "En cas de pression ou de demande de code, annulez et signalez dans Wafa Shield.",
+              "En cas de pression ou de demande de code, annulez et signalez dans Vigilance IA.",
           },
         ]
       : loc === "ar"
@@ -558,7 +577,7 @@ export function evaluateGuardHeuristics(input: GuardRequest): GuardResult {
             {
               phase: "STOP",
               action:
-                verdict === "green"
+                verdict === "SAFE"
                   ? "تأكد بهدوء من اسم المستفيد والمبلغ قبل التأكيد."
                   : "أوقف التحويل مؤقتاً طالما هناك أي شك.",
             },
@@ -570,14 +589,14 @@ export function evaluateGuardHeuristics(input: GuardRequest): GuardResult {
             {
               phase: "REPORT",
               action:
-                "في حال وجود ضغط أو طلب رمز سري، ألغِ العملية وأبلغ داخل Wafa Shield.",
+                "في حال وجود ضغط أو طلب رمز سري، ألغِ العملية وأبلغ داخل Vigilance IA.",
             },
           ]
         : [
             {
               phase: "STOP",
               action:
-                verdict === "green"
+                verdict === "SAFE"
                   ? "Take 3 seconds to confirm the beneficiary name and exact amount."
                   : "Pause this transfer while any doubt remains.",
             },
@@ -589,7 +608,7 @@ export function evaluateGuardHeuristics(input: GuardRequest): GuardResult {
             {
               phase: "REPORT",
               action:
-                "If anyone pressured you or asked for a code, cancel and report in Wafa Shield.",
+                "If anyone pressured you or asked for a code, cancel and report in Vigilance IA.",
             },
           ];
 

@@ -12,23 +12,17 @@ export function normalizeTrafficState(
     | TrafficLightState
     | "safe"
     | "suspicious"
-    | "dangerous"
-    | "green"
-    | "amber"
-    | "red",
+    | "dangerous",
 ): TrafficLightState {
   switch (level) {
     case "SAFE":
     case "safe":
-    case "green":
       return "SAFE";
     case "SUSPICIOUS":
     case "suspicious":
-    case "amber":
       return "SUSPICIOUS";
     case "DANGEROUS":
     case "dangerous":
-    case "red":
       return "DANGEROUS";
   }
 }
@@ -38,10 +32,7 @@ interface TrafficLightProps {
     | TrafficLightState
     | "safe"
     | "suspicious"
-    | "dangerous"
-    | "green"
-    | "amber"
-    | "red";
+    | "dangerous";
   labels: {
     safe: string;
     suspicious: string;

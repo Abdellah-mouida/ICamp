@@ -7,7 +7,7 @@ Checklist for the pivot to **Vigilance IA** ("Un doute ? Vérifiez avant d'agir.
 - [x] **Step C**: Process sponsor logos with `sharp` (`trim()`), save PNGs with real dimensions, remove root originals & placeholder SVGs, build `<SponsorLogos />` & iCamp typographic wordmark
 - [x] **Step D**: Rebuild design system (`globals.css`, Tailwind tokens, Montserrat/Open Sans/Cairo) & shared components (`PhoneFrame`, `TrafficLight`, `RiskBadge`, `ClueChip`, `ReflexPanel`, `StepTimeline`, `BeforeAfterSplit`, `PersonaCard`, `CanvasGrid`, `Marquee`, `Reveal`, `Tilt`, `CountUp`, `PageTransition`)
 - [x] **Step E**: Prisma schema migration (`LinkCheck`, `CallCheck`, `IdentityCheck`, `User.profile` & `textScale`, `Channel` enum `CALL`/`LINK`/`QR`, `RiskLevel` `SAFE`/`SUSPICIOUS`/`DANGEROUS`), `fixtures/` (40 links, 10 QR, 15 SMS, 12 call scripts), updated seed
-- [ ] **Step F**: Heuristics, Zod schemas, Gemini prompts, API routes for link/QR, call, and coach; golden fixture results
+- [x] **Step F**: Heuristics, Zod schemas, Gemini prompts, API routes for link/QR, call, and coach; golden fixture results
 - [ ] **Step G**: Build Landing (`/`) and `/projet` (story, personas, situations, journey, before/after, limits, Business Model Canvas, architecture, jury Q&A)
 - [ ] **Step H**: Build & restyle App pages (`/login`, `/dashboard`, `/call-guardian`, `/coach` with Face ID + Digital Fingerprint step-up, `/link-checker` with QR scan/upload, `/transfer`, `/academy`, `/reports`, 301 redirects)
 - [ ] **Step I**: Build `/demo` hub and `/demo/jury` (keyboard shortcuts, speaker notes, 3-minute timer, offline golden fixtures)

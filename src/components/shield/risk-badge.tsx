@@ -10,10 +10,7 @@ export type UnifiedRiskLevel =
   | "DANGEROUS"
   | "safe"
   | "suspicious"
-  | "dangerous"
-  | "green"
-  | "amber"
-  | "red";
+  | "dangerous";
 
 interface RiskBadgeProps {
   level: UnifiedRiskLevel;
@@ -30,10 +27,6 @@ const LEVEL_STYLES = {
     icon: ShieldCheck,
     className: "border-safe/35 bg-safe-soft text-safe",
   },
-  green: {
-    icon: ShieldCheck,
-    className: "border-safe/35 bg-safe-soft text-safe",
-  },
   SUSPICIOUS: {
     icon: AlertTriangle,
     className: "border-suspicious/40 bg-suspicious-soft text-suspicious",
@@ -42,19 +35,11 @@ const LEVEL_STYLES = {
     icon: AlertTriangle,
     className: "border-suspicious/40 bg-suspicious-soft text-suspicious",
   },
-  amber: {
-    icon: AlertTriangle,
-    className: "border-suspicious/40 bg-suspicious-soft text-suspicious",
-  },
   DANGEROUS: {
     icon: ShieldAlert,
     className: "border-dangerous/35 bg-dangerous-soft text-dangerous",
   },
   dangerous: {
-    icon: ShieldAlert,
-    className: "border-dangerous/35 bg-dangerous-soft text-dangerous",
-  },
-  red: {
     icon: ShieldAlert,
     className: "border-dangerous/35 bg-dangerous-soft text-dangerous",
   },

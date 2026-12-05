@@ -3,25 +3,46 @@ import type {
   AiLocale,
   AiRiskLevel,
   AnalysisResult,
+  CallAnalysisResult,
   GuardResult,
   GuardVerdictType,
+  LinkAiOutput,
+  LinkAnalysisResult,
+  UnifiedRiskLevel,
 } from "@/lib/ai/schemas";
 
 function scoreToRiskLevel(score: number): AiRiskLevel {
   if (score >= 70) return "dangerous";
-  if (score >= 35) return "suspicious";
+  if (score >= 30) return "suspicious";
   return "safe";
 }
 
-function scoreToGuardVerdict(score: number): GuardVerdictType {
-  if (score >= 65) return "red";
-  if (score >= 30) return "amber";
-  return "green";
+function scoreToUnifiedLevel(score: number): UnifiedRiskLevel {
+  if (score >= 70) return "DANGEROUS";
+  if (score >= 30) return "SUSPICIOUS";
+  return "SAFE";
+}
+
+function orderedReflexSteps(
+  fromAi: Array<{ phase: "STOP" | "VERIFY" | "REPORT"; action: string }>,
+  fromHeuristic: Array<{ phase: "STOP" | "VERIFY" | "REPORT"; action: string }>,
+) {
+  const phases: Array<"STOP" | "VERIFY" | "REPORT"> = [
+    "STOP",
+    "VERIFY",
+    "REPORT",
+  ];
+  return phases.map((phase) => {
+    const aiStep = fromAi.find((s) => s.phase === phase);
+    if (aiStep) return aiStep;
+    const hStep = fromHeuristic.find((s) => s.phase === phase);
+    return hStep ?? { phase, action: "Verify before acting." };
+  });
 }
 
 /**
  * Combines deterministic heuristic pre-scoring with Gemini structured output.
- * Ensures critical heuristic signals act as a safety floor that AI cannot dangerously under-score.
+ * Safety rule: AI may escalate risk, NEVER downgrade a heuristic RED (dangerous).
  */
 export function mergeAnalysisResults(
   heuristic: AnalysisResult,
@@ -34,18 +55,16 @@ export function mergeAnalysisResults(
 
   const officialUrl = getOfficialBankContactUrl();
 
-  // Safety floor: if deterministic heuristics found high risk, prevent AI from under-scoring
   const floorScore =
-    heuristic.riskScore >= 70
-      ? Math.max(65, Math.round(heuristic.riskScore * 0.85))
-      : heuristic.riskScore >= 35
-        ? Math.max(35, Math.round(heuristic.riskScore * 0.8))
+    heuristic.riskLevel === "dangerous" || heuristic.riskScore >= 70
+      ? Math.max(70, heuristic.riskScore)
+      : heuristic.riskLevel === "suspicious" || heuristic.riskScore >= 30
+        ? Math.max(30, heuristic.riskScore)
         : 0;
 
   const riskScore = Math.min(100, Math.max(ai.riskScore, floorScore));
   const riskLevel = scoreToRiskLevel(riskScore);
 
-  // Merge redFlags without duplicate labels
   const seenLabels = new Set(ai.redFlags.map((f) => f.label.toLowerCase()));
   const mergedFlags = [...ai.redFlags];
   for (const hFlag of heuristic.redFlags) {
@@ -58,25 +77,10 @@ export function mergeAnalysisResults(
     }
   }
 
-  // Ensure STOP -> VERIFY -> REPORT phases are all represented in order
-  const phases: Array<"STOP" | "VERIFY" | "REPORT"> = [
-    "STOP",
-    "VERIFY",
-    "REPORT",
-  ];
-  const orderedReflex = phases.map((phase) => {
-    const fromAi = ai.recommendedReflex.find((s) => s.phase === phase);
-    if (fromAi) return fromAi;
-    const fromHeuristic = heuristic.recommendedReflex.find(
-      (s) => s.phase === phase,
-    );
-    return (
-      fromHeuristic ?? {
-        phase,
-        action: heuristic.recommendedReflex[0]?.action ?? "Verify before acting.",
-      }
-    );
-  });
+  const orderedReflex = orderedReflexSteps(
+    ai.recommendedReflex,
+    heuristic.recommendedReflex,
+  );
 
   const safeReportTo = ai.reportTo.includes("http")
     ? ai.reportTo
@@ -97,6 +101,112 @@ export function mergeAnalysisResults(
   };
 }
 
+/**
+ * Combines static URL/QR heuristics with Gemini structured output.
+ * Safety rule: AI may escalate risk, NEVER downgrade a heuristic DANGEROUS verdict.
+ */
+export function mergeLinkResults(
+  heuristic: LinkAnalysisResult,
+  ai: LinkAiOutput | null,
+  locale: AiLocale,
+): LinkAnalysisResult {
+  if (!ai) {
+    return heuristic;
+  }
+
+  const floorScore =
+    heuristic.riskLevel === "DANGEROUS"
+      ? Math.max(70, heuristic.riskScore)
+      : heuristic.riskLevel === "SUSPICIOUS"
+        ? Math.max(30, heuristic.riskScore)
+        : 0;
+
+  const riskScore = Math.min(100, Math.max(ai.riskScore, floorScore));
+  const riskLevel = scoreToUnifiedLevel(riskScore);
+
+  const seenClues = new Set(ai.clues.map((c) => c.label.toLowerCase()));
+  const mergedClues = [...ai.clues];
+  for (const hClue of heuristic.clues) {
+    if (
+      mergedClues.length < 8 &&
+      !seenClues.has(hClue.label.toLowerCase())
+    ) {
+      mergedClues.push(hClue);
+      seenClues.add(hClue.label.toLowerCase());
+    }
+  }
+
+  return {
+    ...heuristic,
+    riskScore,
+    riskLevel,
+    summary:
+      riskLevel === "DANGEROUS" && ai.riskLevel === "SAFE"
+        ? heuristic.summary
+        : ai.summary,
+    clues: mergedClues,
+    recommendedReflex: orderedReflexSteps(
+      ai.recommendedReflex,
+      heuristic.recommendedReflex,
+    ),
+    doNot: ai.doNot.length > 0 ? ai.doNot : heuristic.doNot,
+    language: locale,
+  };
+}
+
+export function mergeCallResults(
+  heuristic: CallAnalysisResult,
+  ai: CallAnalysisResult | null,
+  locale: AiLocale,
+): CallAnalysisResult {
+  if (!ai) {
+    return heuristic;
+  }
+
+  const floorScore =
+    heuristic.riskLevel === "DANGEROUS"
+      ? Math.max(70, heuristic.riskScore)
+      : heuristic.riskLevel === "SUSPICIOUS"
+        ? Math.max(30, heuristic.riskScore)
+        : 0;
+
+  const riskScore = Math.min(100, Math.max(ai.riskScore, floorScore));
+  const riskLevel = scoreToUnifiedLevel(riskScore);
+
+  const seenClues = new Set(ai.clues.map((c) => c.label.toLowerCase()));
+  const mergedClues = [...ai.clues];
+  for (const hClue of heuristic.clues) {
+    if (
+      mergedClues.length < 8 &&
+      !seenClues.has(hClue.label.toLowerCase())
+    ) {
+      mergedClues.push(hClue);
+      seenClues.add(hClue.label.toLowerCase());
+    }
+  }
+
+  return {
+    ...ai,
+    riskScore,
+    riskLevel,
+    scamType:
+      ai.scamType === "legitimate" && riskScore >= 70
+        ? heuristic.scamType
+        : ai.scamType,
+    clues: mergedClues,
+    recommendedReflex: orderedReflexSteps(
+      ai.recommendedReflex,
+      heuristic.recommendedReflex,
+    ),
+    doNot: ai.doNot.length > 0 ? ai.doNot : heuristic.doNot,
+    reportTo: ai.reportTo.includes("http")
+      ? ai.reportTo
+      : heuristic.reportTo,
+    simulationOnly: true,
+    language: locale,
+  };
+}
+
 export function mergeGuardResults(
   heuristic: GuardResult,
   ai: GuardResult | null,
@@ -105,11 +215,15 @@ export function mergeGuardResults(
     return heuristic;
   }
 
-  const riskScore = Math.min(
-    100,
-    Math.max(ai.riskScore, Math.round(heuristic.riskScore * 0.9)),
-  );
-  const verdict = scoreToGuardVerdict(riskScore);
+  const floorScore =
+    heuristic.verdict === "DANGEROUS"
+      ? Math.max(70, heuristic.riskScore)
+      : heuristic.verdict === "SUSPICIOUS"
+        ? Math.max(30, heuristic.riskScore)
+        : 0;
+
+  const riskScore = Math.min(100, Math.max(ai.riskScore, floorScore));
+  const verdict: GuardVerdictType = scoreToUnifiedLevel(riskScore);
 
   const seenReasons = new Set(ai.reasons.map((r) => r.toLowerCase()));
   const reasons = [...ai.reasons];

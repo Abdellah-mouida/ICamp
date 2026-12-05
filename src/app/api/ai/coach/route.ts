@@ -8,7 +8,13 @@ import {
   wrapUntrustedUserData,
 } from "@/lib/ai/prompts";
 import { redactPII } from "@/lib/ai/redact";
-import { type AiLocale, type CoachMode, CoachRequestSchema } from "@/lib/ai/schemas";
+import {
+  type AiLocale,
+  type CoachBehaviorFlags,
+  type CoachMode,
+  CoachRequestSchema,
+  type UserProfileType,
+} from "@/lib/ai/schemas";
 import {
   getClientIp,
   rateLimiter,
@@ -22,33 +28,44 @@ function buildCoachHeuristicFallback(
   locale: AiLocale,
   mode: CoachMode,
   officialUrl: string,
+  profile?: UserProfileType,
+  behaviorFlags?: CoachBehaviorFlags,
 ): string {
   if (mode === "scammer-roleplay") {
     if (locale === "fr") {
-      return "Mode simulation locale (IA indisponible) : « Bonjour, service fraude. Un virement suspect est en cours. Quel est le code reçu par SMS ? » — Rappel du bon réflexe : ARRÊTEZ, ne donnez jamais de code, VÉRIFIEZ via l'application officielle, SIGNALEZ dans Wafa Shield.";
+      return "Simulation locale (IA indisponible) : « Bonjour, service sécurité. Un virement suspect est en cours. Quel est votre code reçu par SMS ? » — Bon réflexe : ARRÊTEZ, la banque ne vous demandera jamais votre code confidentiel, VÉRIFIEZ via l'application officielle, SIGNALEZ dans Vigilance IA.";
     }
     if (locale === "ar") {
-      return "وضع المحاكاة المحلي (الذكاء الاصطناعي غير متاح حالياً): « مرحباً، معك قسم الاحتيال. هناك تحويل مشبوه، ما هو الرمز الذي وصلك عبر SMS؟ » — تذكر: توقف، لا تعطِ أي رمز، تحقق عبر التطبيق الرسمي، أبلغ في Wafa Shield.";
+      return "وضع المحاكاة المحلي (الذكاء الاصطناعي غير متاح حالياً): « مرحباً، معك قسم الأمن. هناك تحويل مشبوه، ما هو الرمز الذي وصلك عبر SMS؟ » — تذكر: توقف، لن يطلب البنك منك رمزك السري أبداً، تحقق عبر التطبيق الرسمي، أبلغ في Vigilance IA.";
     }
-    return "Local simulation fallback (AI unavailable): \"Hello, bank fraud desk here. A suspicious transfer is running—read me your SMS code.\" — Remember the reflex: STOP, never share codes, VERIFY in the official app, REPORT in Wafa Shield.";
+    return "Local simulation fallback (AI unavailable): \"Hello, security desk here. A suspicious transfer is running—read me your SMS code.\" — Reflex: STOP, your bank will never ask for your confidential code, VERIFY in the official app, REPORT in Vigilance IA.";
   }
 
   const assessment = heuristicPreScore(lastUserText, "SMS");
   const isRisky = assessment.riskLevel !== "safe";
+  const hasBehaviorAlerts =
+    behaviorFlags &&
+    Object.values(behaviorFlags).some((value) => Boolean(value));
+  const seniorTone = profile === "SENIOR";
 
   if (locale === "fr") {
-    return isRisky
-      ? `Attention : votre message contient des signaux fréquents d'arnaque (${assessment.signals.map((s) => s.id).join(", ")}). Appliquez le réflexe STOP → VÉRIFIER → SIGNALER : ne partagez aucun code OTP ou RIB, vérifiez directement via votre application officielle ou ${officialUrl}, puis signalez l'incident dans Wafa Shield.`
-      : `Je reste à vos côtés pour vérifier tout message ou appel suspect. En cas de doute : 1) ARRÊTEZ avant d'agir, 2) VÉRIFIEZ via le canal officiel (${officialUrl}), 3) SIGNALEZ dans Wafa Shield.`;
+    if (isRisky || hasBehaviorAlerts) {
+      return seniorTone
+        ? `Restez calme, vous faites bien de vérifier. Des signaux de prudence apparaissent. 1) ARRÊTEZ tout de suite. 2) La banque ne vous demandera jamais votre code confidentiel. 3) VÉRIFIEZ avec votre application officielle ou ${officialUrl}, puis SIGNALEZ dans Vigilance IA.`
+        : `Signaux détectés : prudence recommandée. Appliquez STOP → VÉRIFIER → SIGNALER : ne partagez aucun code OTP ou RIB, utilisez votre vérification double (Face ID + Empreinte appareil) si besoin, vérifiez via ${officialUrl} et signalez dans Vigilance IA.`;
+    }
+    return `Je vous accompagne pour vérifier toute situation avant d'agir. Règle d'or : 1) STOP si on vous presse, 2) VÉRIFIER par le canal officiel (${officialUrl}), 3) SIGNALER dans Vigilance IA. La banque ne vous demandera jamais votre code confidentiel.`;
   }
   if (locale === "ar") {
-    return isRisky
-      ? `تنبيه: رسالتك تحتوي على مؤشرات احتيال شائعة (${assessment.signals.map((s) => s.id).join(", ")}). طبّق قاعدة توقف ← تحقق ← أبلغ: لا تشارك أي رمز OTP، تحقق عبر التطبيق الرسمي أو ${officialUrl}، ثم أبلغ داخل Wafa Shield.`
-      : `أنا هنا لمساعدتك في فحص أي رسالة أو مكالمة مشبوهة. عند الشك: 1) توقف، 2) تحقق عبر القناة الرسمية (${officialUrl})، 3) أبلغ داخل Wafa Shield.`;
+    if (isRisky || hasBehaviorAlerts) {
+      return `تنبيه مهم: توجد مؤشرات تستوجب الحذر. طبّق قاعدة توقف ← تحقق ← أبلغ: لن يطلب البنك منك رمزك السري أبداً، تحقق عبر التطبيق الرسمي أو ${officialUrl}، ثم أبلغ داخل Vigilance IA.`;
+    }
+    return `أنا هنا لمساعدتك قبل التصرف. القاعدة الذهبية: 1) توقف عند أي استعجال، 2) تحقق عبر القناة الرسمية (${officialUrl})، 3) أبلغ في Vigilance IA.`;
   }
-  return isRisky
-    ? `Heads up: your message contains common scam indicators (${assessment.signals.map((s) => s.id).join(", ")}). Follow STOP → VERIFY → REPORT: never share an OTP or card code, verify via your official app or ${officialUrl}, and report it in Wafa Shield.`
-    : `I am here to help you stay safe. Whenever something feels urgent or unusual: 1) STOP before acting, 2) VERIFY through official channels (${officialUrl}), and 3) REPORT in Wafa Shield.`;
+  if (isRisky || hasBehaviorAlerts) {
+    return `Caution advised: warning indicators are active. Follow STOP → VERIFY → REPORT: your bank will never ask for your confidential code, verify through your official app or ${officialUrl}, and report inside Vigilance IA.`;
+  }
+  return `I am here to help you verify before acting. Golden reflex: 1) STOP if pressured, 2) VERIFY via official channels (${officialUrl}), and 3) REPORT in Vigilance IA.`;
 }
 
 function encodeSseEvent(payload: Record<string, unknown>): Uint8Array {
@@ -80,10 +97,21 @@ export async function POST(request: Request): Promise<Response> {
     );
   }
 
-  const { mode, locale, messages } = parsed.data;
+  const { mode, locale, profile, behaviorFlags, analysisSummary, messages } =
+    parsed.data;
   const recentMessages = messages.slice(-12);
   const officialUrl = getOfficialBankContactUrl();
-  const systemInstruction = buildCoachSystemPrompt(locale, mode, officialUrl);
+  const redactedSummary = analysisSummary
+    ? redactPII(analysisSummary).redactedText
+    : undefined;
+  const systemInstruction = buildCoachSystemPrompt(
+    locale,
+    mode,
+    officialUrl,
+    profile,
+    behaviorFlags,
+    redactedSummary,
+  );
 
   const redactedHistory: Content[] = recentMessages.map((msg) => {
     const { redactedText } = redactPII(msg.content);
@@ -114,6 +142,8 @@ export async function POST(request: Request): Promise<Response> {
           locale,
           mode,
           officialUrl,
+          profile,
+          behaviorFlags,
         );
         controller.enqueue(encodeSseEvent({ type: "chunk", text: fallbackText }));
         controller.enqueue(

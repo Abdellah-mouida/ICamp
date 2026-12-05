@@ -84,9 +84,9 @@ export async function POST(request: Request): Promise<NextResponse> {
       const userId = await getDemoUserSessionId();
       if (userId) {
         const verdictEnum =
-          finalResult.verdict === "red"
+          finalResult.verdict === "DANGEROUS"
             ? "BLOCK"
-            : finalResult.verdict === "amber"
+            : finalResult.verdict === "SUSPICIOUS"
               ? "WARN"
               : "ALLOW";
         const created = await prisma.guardCheck.create({

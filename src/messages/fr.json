@@ -469,16 +469,16 @@
       "reasonsTitle": "Signaux identifiés",
       "coolingOffNotice": "Temps de pause obligatoire : vous pourrez débloquer l'action dans {seconds} s. Prenez ce moment pour vérifier.",
       "verdicts": {
-        "green": {
-          "badge": "Feu vert · Sûr",
+        "SAFE": {
+          "badge": "Vert · Sécurisé",
           "headline": "Aucun signal suspect détecté sur ce virement."
         },
-        "amber": {
-          "badge": "Feu orange · Prudence",
+        "SUSPICIOUS": {
+          "badge": "Orange · Suspect",
           "headline": "Des signaux méritent une vérification rapide avant d'envoyer."
         },
-        "red": {
-          "badge": "Feu rouge · Risque élevé",
+        "DANGEROUS": {
+          "badge": "Rouge · Dangereux",
           "headline": "Forte probabilité de manipulation ou d'arnaque. Arrêtez-vous et vérifiez."
         }
       },

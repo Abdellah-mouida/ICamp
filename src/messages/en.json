@@ -469,16 +469,16 @@
       "reasonsTitle": "Detected risk signals",
       "coolingOffNotice": "Cooling-off pause active: override unlocks in {seconds}s. Use this pause to verify safely.",
       "verdicts": {
-        "green": {
-          "badge": "Green · Clear",
+        "SAFE": {
+          "badge": "Green · Safe",
           "headline": "No suspicious signals detected on this transfer."
         },
-        "amber": {
-          "badge": "Amber · Caution",
+        "SUSPICIOUS": {
+          "badge": "Orange · Suspicious",
           "headline": "Some signals deserve a quick verification before sending."
         },
-        "red": {
-          "badge": "Red · High risk",
+        "DANGEROUS": {
+          "badge": "Red · Dangerous",
           "headline": "Strong signs of social engineering or scam pressure. Stop and verify."
         }
       },

@@ -199,7 +199,9 @@ export function TransferWizard({
 
       setGuardResult(payload);
       setCooldownLeft(
-        payload.verdict === "red" ? Math.max(60, payload.coolingOffSeconds) : 0,
+        payload.verdict === "DANGEROUS"
+          ? Math.max(60, payload.coolingOffSeconds)
+          : 0,
       );
       setStep(4);
     } catch {
@@ -807,14 +809,14 @@ export function TransferWizard({
                     </div>
                   ) : null}
 
-                  {guardResult.verdict !== "green" ? (
+                  {guardResult.verdict !== "SAFE" ? (
                     <ReflexPanel
                       steps={guardResult.reflexSteps}
                       officialContactUrl={officialContactUrl}
                     />
                   ) : null}
 
-                  {guardResult.verdict === "red" && cooldownLeft > 0 ? (
+                  {guardResult.verdict === "DANGEROUS" && cooldownLeft > 0 ? (
                     <div
                       aria-live="polite"
                       className="flex items-center gap-3 rounded-lg border border-dangerous/30 bg-dangerous-soft p-4 text-sm text-text"
@@ -831,7 +833,7 @@ export function TransferWizard({
                   ) : null}
 
                   {/* Verdict-specific action buttons */}
-                  {guardResult.verdict === "green" ? (
+                  {guardResult.verdict === "SAFE" ? (
                     <div className="flex flex-wrap justify-end gap-3 pt-2">
                       <Button
                         type="button"
@@ -860,7 +862,7 @@ export function TransferWizard({
                     </div>
                   ) : null}
 
-                  {guardResult.verdict === "amber" ? (
+                  {guardResult.verdict === "SUSPICIOUS" ? (
                     <div className="flex flex-wrap justify-between gap-3 pt-2">
                       <div className="flex flex-wrap gap-2">
                         <Button
@@ -905,7 +907,7 @@ export function TransferWizard({
                     </div>
                   ) : null}
 
-                  {guardResult.verdict === "red" ? (
+                  {guardResult.verdict === "DANGEROUS" ? (
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                       <div className="flex flex-wrap gap-2">
                         <Button
