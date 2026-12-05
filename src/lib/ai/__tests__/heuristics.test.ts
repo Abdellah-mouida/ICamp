@@ -45,7 +45,7 @@ describe("heuristicPreScore", () => {
 
   it("avoids false positives on legitimate monthly statement notices", () => {
     const result = heuristicPreScore(
-      "Info Wafa Shield : Votre relevé mensuel est disponible dans votre espace client habituel.",
+      "Info Banque Démo : Votre relevé mensuel est disponible dans votre espace client habituel.",
       "EMAIL",
     );
     expect(result.riskLevel).toBe("safe");
@@ -55,7 +55,7 @@ describe("heuristicPreScore", () => {
 
   it("avoids false positives on legitimate 3DS code notice warning never to share", () => {
     const result = heuristicPreScore(
-      "Wafa Shield: Code [REDACTED_OTP] for your 240.00 MAD payment at LIBRAIRIE CENTRALE. Never share this code with anyone.",
+      "Banque Démo: Code [REDACTED_OTP] for your 240.00 MAD payment at LIBRAIRIE CENTRALE. Never share this code with anyone.",
       "SMS",
     );
     expect(result.riskLevel).toBe("safe");

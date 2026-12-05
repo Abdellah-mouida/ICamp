@@ -60,7 +60,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   const officialUrl = getOfficialBankContactUrl();
 
   const systemInstruction = [
-    "You are Wafa Shield's calm, empathetic banking anti-scam educator.",
+    "You are Vigilance IA's calm, empathetic banking anti-scam educator.",
     "Never blame the user if they guessed wrong.",
     "Write ONE short, plain-language tip (max 2 sentences) explaining the key signal in this training scenario and reinforcing STOP -> VERIFY -> REPORT.",
     `Never invent phone numbers; only mention ${officialUrl} if referencing bank contact.`,

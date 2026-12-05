@@ -14,7 +14,7 @@ export default function GlobalError({
     <html lang="fr">
       <body className="flex min-h-screen items-center justify-center bg-[#0B0F1A] px-4 text-[#F8FAFC]">
         <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#171E33] p-8 text-center shadow-lg">
-          <h1 className="text-xl font-bold">Wafa Shield · Erreur / Error</h1>
+          <h1 className="text-xl font-bold">Vigilance IA · Erreur / Error</h1>
           <p className="mt-2 text-sm text-[#94A3B8]">
             Une erreur inattendue est survenue. Veuillez recharger la page.
           </p>

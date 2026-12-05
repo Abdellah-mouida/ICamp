@@ -57,20 +57,20 @@
     }
   },
   "solution": {
-    "eyebrow": "The Wafa Shield Method",
+    "eyebrow": "The Vigilance IA Method",
     "title": "Three steps to regain control before taking action.",
     "subtitle": "Instead of leaving customers alone with doubt, AI steps in at the decisive moment.",
     "steps": {
       "spot": {
         "badge": "01 · Spot",
         "title": "Spot — Catch the early red flags",
-        "desc": "Paste an SMS, email, link, or start a transfer: Wafa Shield flags false urgency, lookalike domains, and secret-code requests.",
+        "desc": "Paste an SMS, email, link, or start a transfer: Vigilance IA flags false urgency, lookalike domains, and secret-code requests.",
         "visualLabel": "Multi-signal detection"
       },
       "understand": {
         "badge": "02 · Understand",
         "title": "Understand — Clear risk, zero jargon",
-        "desc": "Every warning explains why a situation looks risky in calm, plain words—never blaming the customer.",
+        "desc": "Paste an SMS, email, link, or start a transfer: Vigilance IA flags false urgency, lookalike domains, and secret-code requests.",
         "visualLabel": "Plain-language reasoning"
       },
       "react": {
@@ -273,7 +273,7 @@
       "role": "Role",
       "rolePlaceholder": "e.g. AI & Cybersecurity Lead",
       "bio": "Short bio",
-      "bioPlaceholder": "One or two sentences about what they built for Wafa Shield.",
+      "bioPlaceholder": "One or two sentences about what they built for Vigilance IA.",
       "linkedin": "LinkedIn URL (optional)",
       "linkedinPlaceholder": "https://www.linkedin.com/in/...",
       "github": "GitHub URL (optional)",
@@ -315,7 +315,7 @@
     "report": "Report",
     "stopDesc": "Stop right here. Do not click this link or share any code. A real bank advisor will never rush you like this.",
     "verifyDesc": "Verify directly. Close this message and contact your bank only through its official website or channel.",
-    "reportDesc": "Report the attempt. Log this alert in Wafa Shield to keep a record and help protect other customers.",
+    "reportDesc": "Report the attempt. Log this alert in Vigilance IA to keep a record and help protect other customers.",
     "officialLink": "Official bank contact"
   },
   "bank": {
@@ -336,7 +336,7 @@
     "login": {
       "noPasswordBadge": "Instant passwordless demo sign-in",
       "title": "Choose a fictional bank persona",
-      "subtitle": "Explore Wafa Shield as a university student, a retiree, or an SMB owner. All accounts and balances are 100% fictional.",
+      "subtitle": "Explore Banque Démo & Vigilance IA as a university student, a retiree, or an SMB owner. All accounts and balances are 100% fictional.",
       "securityLabel": "Security {score}/100",
       "demoBalance": "Total demo balance",
       "accountsCount": "{count} fictional accounts",
@@ -361,7 +361,7 @@
       }
     },
     "quickShield": {
-      "triggerLabel": "Scam Shield",
+      "triggerLabel": "Vigilance IA",
       "triggerAria": "Open quick Scam Shield analyzer",
       "title": "Quick Scam Shield check",
       "subtitle": "Paste a suspicious SMS, email, or message before replying or sending money.",
@@ -381,7 +381,7 @@
       "flipCard": "Flip",
       "cardHolder": "Cardholder",
       "cardBackWarning": "Never share your PIN, CVV, or SMS verification codes with anyone, including someone claiming to be bank staff.",
-      "cardFooterNote": "100% fictional card for the Wafa Shield demonstration.",
+      "cardFooterNote": "100% fictional card for the Vigilance IA demonstration.",
       "securityScoreTitle": "Security Score",
       "scoreLevels": {
         "strong": "Strong vigilance",
@@ -491,7 +491,8 @@
         "DANGEROUS": {
           "badge": "Red · Dangerous",
           "headline": "Strong signs of social engineering or scam pressure. Stop and verify."
-        }
+        },
+        "reportedDesc": "The transfer was cancelled and a scam report was saved to your Vigilance IA log."
       },
       "actions": {
         "cancel": "Cancel",
@@ -508,7 +509,7 @@
         "protectedTitle": "Transfer safely paused",
         "protectedDesc": "No fictional funds left your account. Pausing to verify boosted your Security Score.",
         "reportedTitle": "Attempt blocked and reported",
-        "reportedDesc": "The transfer was cancelled and a scam report was saved to your Wafa Shield log.",
+        "reportedDesc": "The transfer was cancelled and a scam report was saved to your Vigilance IA log.",
         "backDashboard": "Back to dashboard",
         "newTransfer": "Start another transfer"
       },

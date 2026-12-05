@@ -29,7 +29,7 @@ function getSessionSecret(): string {
     );
   }
 
-  const seed = process.env.TEAM_ADMIN_CODE?.trim() || "wafa-shield-dev-local";
+  const seed = process.env.TEAM_ADMIN_CODE?.trim() || "vigilance-ia-dev-local";
   return crypto.createHash("sha256").update(`dev:${seed}`).digest("hex");
 }
 

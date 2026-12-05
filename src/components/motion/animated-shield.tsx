@@ -42,7 +42,7 @@ export function AnimatedShield({
       >
         <defs>
           <linearGradient
-            id="wafaShieldGrad"
+            id="vigilanceShieldGrad"
             x1="28"
             y1="20"
             x2="152"
@@ -70,7 +70,7 @@ export function AnimatedShield({
           d="M90 22L142 42V86C142 119.5 119.8 148.6 90 158C60.2 148.6 38 119.5 38 86V42L90 22Z"
           fill="var(--card)"
           fillOpacity="0.85"
-          stroke="url(#wafaShieldGrad)"
+          stroke="url(#vigilanceShieldGrad)"
           strokeWidth="3"
           initial={prefersReducedMotion ? false : { pathLength: 0.2, opacity: 0.6 }}
           animate={{ pathLength: 1, opacity: 1 }}

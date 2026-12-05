@@ -57,20 +57,20 @@
     }
   },
   "solution": {
-    "eyebrow": "La méthode Wafa Shield",
+    "eyebrow": "La méthode Vigilance IA",
     "title": "Trois étapes pour reprendre le contrôle avant d'agir.",
     "subtitle": "Au lieu de vous laisser seul face au doute, l'IA intervient au moment décisif.",
     "steps": {
       "spot": {
         "badge": "01 · Repérer",
         "title": "Spot — Repérer les signaux d'alerte",
-        "desc": "Collez un SMS, un e-mail, un lien ou initiez un virement : Wafa Shield détecte l'urgence artificielle, les domaines suspects et les demandes de code secret.",
+        "desc": "Collez un SMS, un e-mail, un lien ou initiez un virement : Vigilance IA détecte l'urgence artificielle, les domaines suspects et les demandes de code secret.",
         "visualLabel": "Détection multi-signaux"
       },
       "understand": {
         "badge": "02 · Comprendre",
         "title": "Understand — Comprendre le risque sans jargon",
-        "desc": "Chaque alerte traduit les indices en langage simple et sans jamais culpabiliser le client. Vous voyez exactement pourquoi la situation est risquée.",
+        "desc": "Collez un SMS, un e-mail, un lien ou initiez un virement : Vigilance IA détecte l'urgence artificielle, les domaines suspects et les demandes de code secret.",
         "visualLabel": "Explication claire & empathique"
       },
       "react": {
@@ -273,7 +273,7 @@
       "role": "Rôle dans l'équipe",
       "rolePlaceholder": "Ex. Lead IA & Cybersécurité",
       "bio": "Courte bio",
-      "bioPlaceholder": "Décrivez en une ou deux phrases sa contribution au projet Wafa Shield.",
+      "bioPlaceholder": "Décrivez en une ou deux phrases sa contribution au projet Vigilance IA.",
       "linkedin": "URL LinkedIn (optionnel)",
       "linkedinPlaceholder": "https://www.linkedin.com/in/...",
       "github": "URL GitHub (optionnel)",
@@ -315,7 +315,7 @@
     "report": "Signaler",
     "stopDesc": "Arrêtez tout. Ne cliquez pas sur ce lien et ne partagez jamais votre code. Un vrai conseiller ne vous pressera jamais ainsi.",
     "verifyDesc": "Vérifiez à la source. Fermez ce message et contactez votre banque uniquement via son site ou canal officiel.",
-    "reportDesc": "Signalez l'alerte. Enregistrez cette tentative dans Wafa Shield pour garder une trace et protéger d'autres clients.",
+    "reportDesc": "Signalez l'alerte. Enregistrez cette tentative dans Vigilance IA pour garder une trace et protéger d'autres clients.",
     "officialLink": "Canal officiel de la banque"
   },
   "bank": {
@@ -336,7 +336,7 @@
     "login": {
       "noPasswordBadge": "Connexion instantanée sans mot de passe",
       "title": "Choisissez un profil bancaire fictif",
-      "subtitle": "Explorez Wafa Shield dans la peau d'un étudiant, d'un retraité ou d'un dirigeant de PME. Toutes les données sont 100 % fictives.",
+      "subtitle": "Explorez Banque Démo & Vigilance IA dans la peau d'un étudiant, d'un retraité ou d'un dirigeant de PME. Toutes les données sont 100 % fictives.",
       "securityLabel": "Sécurité {score}/100",
       "demoBalance": "Solde démo cumulé",
       "accountsCount": "{count} comptes fictifs",
@@ -361,7 +361,7 @@
       }
     },
     "quickShield": {
-      "triggerLabel": "Scam Shield",
+      "triggerLabel": "Vigilance IA",
       "triggerAria": "Ouvrir l'analyse rapide Scam Shield",
       "title": "Analyse rapide Scam Shield",
       "subtitle": "Collez un SMS, e-mail ou message douteux avant de répondre ou de transférer.",
@@ -381,7 +381,7 @@
       "flipCard": "Retourner",
       "cardHolder": "Titulaire",
       "cardBackWarning": "Ne partagez jamais votre code PIN, CVV ni aucun code SMS, même avec un soi-disant conseiller.",
-      "cardFooterNote": "Carte 100 % fictive pour la démonstration Wafa Shield.",
+      "cardFooterNote": "Carte 100 % fictive pour la démonstration Vigilance IA.",
       "securityScoreTitle": "Score de vigilance",
       "scoreLevels": {
         "strong": "Vigilance élevée",
@@ -491,7 +491,8 @@
         "DANGEROUS": {
           "badge": "Rouge · Dangereux",
           "headline": "Forte probabilité de manipulation ou d'arnaque. Arrêtez-vous et vérifiez."
-        }
+        },
+        "reportedDesc": "Le virement a été annulé et un signalement a été ajouté à votre historique Vigilance IA."
       },
       "actions": {
         "cancel": "Annuler",
@@ -508,7 +509,7 @@
         "protectedTitle": "Virement mis en pause en toute sécurité",
         "protectedDesc": "Aucun dirham fictif n'a été débité. Votre vigilance a renforcé votre score de sécurité.",
         "reportedTitle": "Tentative bloquée et signalée",
-        "reportedDesc": "Le virement a été annulé et un signalement a été ajouté à votre historique Wafa Shield.",
+        "reportedDesc": "Le virement a été annulé et un signalement a été ajouté à votre historique Vigilance IA.",
         "backDashboard": "Retour au tableau de bord",
         "newTransfer": "Faire un autre virement"
       },

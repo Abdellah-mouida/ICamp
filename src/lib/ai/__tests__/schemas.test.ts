@@ -22,7 +22,7 @@ describe("AI Zod schemas", () => {
       recommendedReflex: [
         { phase: "STOP", action: "Hang up immediately." },
         { phase: "VERIFY", action: "Open the official banking app." },
-        { phase: "REPORT", action: "Log the attempt in Wafa Shield." },
+        { phase: "REPORT", action: "Log the attempt in Vigilance IA." },
       ],
       doNot: ["Never share an OTP code."],
       reportTo: "https://www.attijariwafabank.com/fr/contact",

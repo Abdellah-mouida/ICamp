@@ -1,7 +1,8 @@
 "use client";
 
 import { useInView, useReducedMotion } from "framer-motion";
-import { type ReactElement, useEffect, useRef, useState } from "react";
+import { useLocale } from "next-intl";
+import { type ReactElement, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface CountUpProps {
@@ -21,6 +22,7 @@ export function CountUp({
   decimals = 0,
   className,
 }: CountUpProps): ReactElement {
+  const locale = useLocale();
   const prefersReducedMotion = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.3 });
@@ -52,10 +54,19 @@ export function CountUp({
     return () => cancelAnimationFrame(frameId);
   }, [inView, to, durationMs, prefersReducedMotion]);
 
+  const formatter = useMemo(() => {
+    const numberLocale =
+      locale === "ar" ? "ar-MA-u-nu-latn" : locale === "en" ? "en-US" : "fr-MA";
+    return new Intl.NumberFormat(numberLocale, {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    });
+  }, [locale, decimals]);
+
   const formatted =
     decimals > 0
-      ? value.toFixed(decimals)
-      : Math.round(value).toLocaleString();
+      ? formatter.format(Number(value.toFixed(decimals)))
+      : formatter.format(Math.round(value));
 
   return (
     <span ref={ref} className={cn("tabular-nums", className)}>

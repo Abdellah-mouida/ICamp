@@ -350,7 +350,7 @@ export function ReportsView({
                         onClick={() => setPage((p) => Math.max(1, p - 1))}
                         className="min-h-[40px]"
                       >
-                        <ChevronLeft className="me-1 size-4" strokeWidth={1.75} aria-hidden="true" />
+                        <ChevronLeft className="me-1 size-4 rtl:rotate-180" strokeWidth={1.75} aria-hidden="true" />
                         {t("prevPage")}
                       </Button>
                       <span className="text-xs text-muted tabular-nums">
@@ -365,7 +365,7 @@ export function ReportsView({
                         className="min-h-[40px]"
                       >
                         {t("nextPage")}
-                        <ChevronRight className="ms-1 size-4" strokeWidth={1.75} aria-hidden="true" />
+                        <ChevronRight className="ms-1 size-4 rtl:rotate-180" strokeWidth={1.75} aria-hidden="true" />
                       </Button>
                     </div>
                   ) : null}
