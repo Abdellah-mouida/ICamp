@@ -86,7 +86,7 @@ export function BeforeAfterSplit({
             </li>
           ))}
         </ul>
-        <div className="mt-5 rounded-md border border-brand-teal/30 bg-brand-teal-soft px-3.5 py-2.5 text-xs font-semibold text-brand-teal">
+        <div className="mt-5 rounded-md border border-[var(--keno-blue)]/30 bg-[var(--keno-blue-soft)] px-3.5 py-2.5 text-xs font-semibold text-[var(--keno-blue)]">
           {after.outcome}
         </div>
       </motion.div>

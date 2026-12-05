@@ -17,7 +17,7 @@ export function ThemeToggle(): ReactElement {
     () => false,
   );
 
-  const isDark = mounted ? resolvedTheme === "dark" : false;
+  const isDark = mounted ? resolvedTheme === "dark" : true;
 
   return (
     <Button

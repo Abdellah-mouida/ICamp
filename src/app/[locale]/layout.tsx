@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cairo, Montserrat, Open_Sans } from "next/font/google";
+import { Cairo, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -13,17 +13,17 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { routing } from "@/i18n/routing";
 import "@/styles/globals.css";
 
-const montserrat = Montserrat({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
-  variable: "--font-montserrat",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
-const openSans = Open_Sans({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-open-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -35,6 +35,9 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://keno-icamp.vercel.app",
+  ),
   title: "Keno — La pause qui vous protège.",
   description:
     "Assistant IA anti-arnaque bancaire (Banque Démo) — Keno Call, Keno Link & QR et Keno Pause. STOP · VÉRIFIER · SIGNALER.",
@@ -75,7 +78,7 @@ export default async function LocaleLayout({
       lang={locale}
       dir={dir}
       suppressHydrationWarning
-      className={`${montserrat.variable} ${openSans.variable} ${cairo.variable}`}
+      className={`${plusJakarta.variable} ${inter.variable} ${cairo.variable}`}
     >
       <body className="min-h-screen bg-bg text-text antialiased">
         <a
@@ -87,7 +90,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
             attribute="class"
-            defaultTheme="light"
+            defaultTheme="dark"
             enableSystem={false}
             disableTransitionOnChange
           >

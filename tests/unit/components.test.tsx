@@ -2,6 +2,8 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
 import { PhoneFrame } from "@/components/shared/phone-frame";
+import { PauseCard } from "@/components/shared/pause-card";
+import { KenoMark } from "@/components/shared/keno-mark";
 import { TrafficLight } from "@/components/shared/traffic-light";
 import { ReflexPanel } from "@/components/shield/reflex-panel";
 import { RiskBadge } from "@/components/shield/risk-badge";
@@ -70,6 +72,32 @@ describe("Shared & Shield UI Components", () => {
     expect(screen.getByText("Banque Démo")).toBeInTheDocument();
     expect(screen.getByText("Simulation")).toBeInTheDocument();
     expect(screen.getByText("Contenu du téléphone")).toBeInTheDocument();
+  });
+
+  it("renders KenoMark and PauseCard with locked continue during DANGEROUS countdown", () => {
+    const onCancel = vi.fn();
+    renderWithIntl(
+      <div>
+        <KenoMark showWordmark />
+        <PauseCard
+          riskLevel="DANGEROUS"
+          riskLabel="Dangereux"
+          title="Virement inhabituel détecté"
+          summary="Prenez 60 secondes avant de valider."
+          countdownSeconds={60}
+          clues={["Nouveau bénéficiaire", "Appel en cours"]}
+          onCancel={onCancel}
+          onContinue={() => {}}
+        />
+      </div>,
+    );
+    expect(screen.getByText("Keno")).toBeInTheDocument();
+    expect(screen.getByText("Virement inhabituel détecté")).toBeInTheDocument();
+    expect(screen.getByText("60s")).toBeInTheDocument();
+    const continueBtn = screen.getByRole("button", { name: /Je continue/i });
+    expect(continueBtn).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: /J'annule/i }));
+    expect(onCancel).toHaveBeenCalledTimes(1);
   });
 
   it("runs StepUpModal Face ID + Digital Fingerprint simulation cleanly", async () => {

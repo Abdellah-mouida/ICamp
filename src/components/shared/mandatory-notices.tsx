@@ -26,7 +26,7 @@ export function MandatoryNotices({
     >
       <p className="flex items-start gap-2 leading-relaxed">
         <Info
-          className="mt-0.5 size-4 shrink-0 text-brand-teal"
+          className="mt-0.5 size-4 shrink-0 text-[var(--keno-blue)]"
           strokeWidth={1.75}
           aria-hidden="true"
         />
@@ -34,7 +34,7 @@ export function MandatoryNotices({
       </p>
       <p className="flex items-start gap-2 font-semibold leading-relaxed text-text">
         <ShieldAlert
-          className="mt-0.5 size-4 shrink-0 text-brand"
+          className="mt-0.5 size-4 shrink-0 text-[var(--keno-yellow-ink)]"
           strokeWidth={1.75}
           aria-hidden="true"
         />

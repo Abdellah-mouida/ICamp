@@ -30,7 +30,7 @@ export function ClueChip({
     severity === "high"
       ? "border-dangerous/35 bg-dangerous-soft text-dangerous"
       : severity === "info"
-        ? "border-brand-teal/35 bg-brand-teal-soft text-brand-teal"
+        ? "border-[var(--keno-blue)]/35 bg-[var(--keno-blue-soft)] text-[var(--keno-blue)]"
         : "border-suspicious/40 bg-suspicious-soft text-text";
 
   return (
