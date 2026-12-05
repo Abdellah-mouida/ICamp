@@ -6,13 +6,13 @@ import { getBankUserContext, requireBankUser } from "@/lib/bank";
 
 export const dynamic = "force-dynamic";
 
-interface DashboardPageProps {
+interface BankPageProps {
   params: Promise<{ locale: string }>;
 }
 
-export default async function DashboardPage({
+export default async function BankPage({
   params,
-}: DashboardPageProps): Promise<ReactElement> {
+}: BankPageProps): Promise<ReactElement> {
   const { locale } = await params;
   setRequestLocale(locale);
 

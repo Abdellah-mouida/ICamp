@@ -49,7 +49,7 @@ export default function BankErrorPage({
             variant="outline"
             className="min-h-[44px] border-border bg-surface text-text"
           >
-            <Link href="/dashboard">
+            <Link href="/bank">
               <LayoutDashboard className="me-2 size-4" strokeWidth={1.75} aria-hidden="true" />
               {t("backDashboard")}
             </Link>

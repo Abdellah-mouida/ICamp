@@ -52,7 +52,7 @@ export async function loginDemoPersonaAction(
     parsed.data.nextPath &&
     parsed.data.nextPath.startsWith(`/${parsed.data.locale}/`)
       ? parsed.data.nextPath
-      : `/${parsed.data.locale}/dashboard`;
+      : `/${parsed.data.locale}/bank`;
 
   redirect(safeTarget);
 }

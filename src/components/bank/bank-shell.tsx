@@ -10,8 +10,8 @@ import {
   LayoutDashboard,
   Link2,
   LogOut,
+  PauseCircle,
   PhoneCall,
-  Shield,
   ShieldCheck,
   Users,
 } from "lucide-react";
@@ -19,6 +19,8 @@ import { useLocale, useTranslations } from "next-intl";
 import type { ReactElement, ReactNode } from "react";
 import { logoutDemoUserAction } from "@/app/[locale]/(bank)/login/actions";
 import { QuickShieldDrawer } from "@/components/bank/quick-shield-drawer";
+import { ScenarioDirector } from "@/components/bank/scenario-director";
+import { KenoMark } from "@/components/shared/keno-mark";
 import { SponsorLogos } from "@/components/shared/sponsor-logos";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -71,11 +73,12 @@ export function BankShell({
   const pathname = usePathname();
 
   const navItems = [
-    { href: "/dashboard", label: t("dashboard"), icon: LayoutDashboard },
-    { href: "/link-checker", label: t("linkChecker"), icon: Link2 },
-    { href: "/call-guardian", label: t("callGuardian"), icon: PhoneCall },
-    { href: "/coach", label: t("coach"), icon: BotMessageSquare },
+    { href: "/bank", label: t("dashboard"), icon: LayoutDashboard },
+    { href: "/keno-call", label: t("callGuardian"), icon: PhoneCall },
+    { href: "/keno-link", label: t("linkChecker"), icon: Link2 },
+    { href: "/keno-pause", label: t("kenoPause"), icon: PauseCircle },
     { href: "/transfer", label: t("transfer"), icon: ArrowLeftRight },
+    { href: "/ask", label: t("coach"), icon: BotMessageSquare },
     { href: "/academy", label: t("academy"), icon: GraduationCap },
     { href: "/reports", label: t("reports"), icon: Flag },
   ] as const;
@@ -92,10 +95,8 @@ export function BankShell({
                 href="/"
                 className="flex min-h-[44px] items-center gap-2.5 rounded-md"
               >
-                <span className="brand-gradient flex size-9 shrink-0 items-center justify-center rounded-md text-white shadow-sm">
-                  <Shield className="size-5" strokeWidth={1.75} aria-hidden="true" />
-                </span>
-                <span className="font-heading text-base font-bold tracking-tight sm:text-lg">
+                <KenoMark size="sm" pulse />
+                <span className="font-heading text-base font-extrabold tracking-tight sm:text-lg">
                   {tBrand("name")}
                 </span>
               </Link>
@@ -145,13 +146,11 @@ export function BankShell({
         <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <Link
-              href="/dashboard"
+              href="/bank"
               className="flex min-h-[44px] items-center gap-2.5 rounded-md"
             >
-              <span className="brand-gradient flex size-9 shrink-0 items-center justify-center rounded-md text-white shadow-sm">
-                <Shield className="size-5" strokeWidth={1.75} aria-hidden="true" />
-              </span>
-              <span className="font-heading text-base font-bold tracking-tight sm:text-lg">
+              <KenoMark size="sm" pulse />
+              <span className="font-heading text-base font-extrabold tracking-tight sm:text-lg">
                 {tBrand("name")}
               </span>
             </Link>
@@ -356,6 +355,7 @@ export function BankShell({
       </nav>
 
       <QuickShieldDrawer officialContactUrl={officialContactUrl} />
+      <ScenarioDirector officialContactUrl={officialContactUrl} />
     </div>
   );
 }

@@ -558,7 +558,7 @@ export function ReportsView({
       {selectedAnalysis ? (
         <div className="hidden print:block print:space-y-4">
           <h1 className="text-xl font-bold">
-            Vigilance IA — {selectedAnalysis.channel} ({selectedAnalysis.riskScore}/100)
+            Keno — {selectedAnalysis.channel} ({selectedAnalysis.riskScore}/100)
           </h1>
           <p className="text-xs">{formatDate(selectedAnalysis.createdAt)}</p>
           <p className="border p-3 text-sm">{selectedAnalysis.redactedInput}</p>

@@ -13,9 +13,10 @@ import {
   HeartPulse,
   Home,
   Link2,
+  PauseCircle,
   PhoneCall,
   RefreshCw,
-  Shield,
+  RotateCcw,
   ShieldAlert,
   ShieldCheck,
   ShoppingBag,
@@ -26,6 +27,7 @@ import {
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { type ReactElement, useMemo, useState } from "react";
+import { toast } from "sonner";
 import {
   Bar,
   BarChart,
@@ -37,11 +39,12 @@ import {
   YAxis,
 } from "recharts";
 import { CountUp } from "@/components/motion/count-up";
+import { KenoMark } from "@/components/shared/keno-mark";
 import { RiskBadge } from "@/components/shield/risk-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import type { BankUserContext } from "@/lib/bank";
 import { cn } from "@/lib/utils";
 
@@ -87,6 +90,25 @@ export function DashboardView({ context }: DashboardViewProps): ReactElement {
   const locale = useLocale() as "fr" | "en" | "ar";
   const prefersReducedMotion = useReducedMotion();
   const [cardFlipped, setCardFlipped] = useState(false);
+  const [resettingDemo, setResettingDemo] = useState(false);
+  const router = useRouter();
+
+  async function handleResetDemo(): Promise<void> {
+    setResettingDemo(true);
+    try {
+      await fetch("/api/demo/guest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ persona: "student", action: "reset" }),
+      });
+      toast.success(t("resetDemoSuccess"));
+      router.refresh();
+    } catch {
+      toast.error("Reset failed");
+    } finally {
+      setResettingDemo(false);
+    }
+  }
 
   const numberLocale =
     locale === "ar" ? "ar-MA" : locale === "en" ? "en-US" : "fr-MA";
@@ -144,32 +166,32 @@ export function DashboardView({ context }: DashboardViewProps): ReactElement {
 
   const quickActions = [
     {
-      href: "/link-checker",
-      label: t("quickActions.linkChecker"),
-      desc: t("quickActions.linkCheckerDesc"),
-      icon: Link2,
-      tone: "bg-primary/10 text-primary",
-    },
-    {
-      href: "/call-guardian",
+      href: "/keno-call",
       label: t("quickActions.callGuardian"),
       desc: t("quickActions.callGuardianDesc"),
       icon: PhoneCall,
       tone: "bg-dangerous-soft text-dangerous",
     },
     {
-      href: "/coach",
+      href: "/keno-link",
+      label: t("quickActions.linkChecker"),
+      desc: t("quickActions.linkCheckerDesc"),
+      icon: Link2,
+      tone: "bg-brand-soft text-brand",
+    },
+    {
+      href: "/keno-pause",
+      label: t("quickActions.shield"),
+      desc: t("quickActions.shieldDesc"),
+      icon: PauseCircle,
+      tone: "bg-[var(--keno-yellow-soft)] text-[var(--keno-yellow-ink)]",
+    },
+    {
+      href: "/ask",
       label: t("quickActions.coach"),
       desc: t("quickActions.coachDesc"),
       icon: BotMessageSquare,
       tone: "bg-info-soft text-info",
-    },
-    {
-      href: "/transfer",
-      label: t("quickActions.transfer"),
-      desc: t("quickActions.transferDesc"),
-      icon: ArrowLeftRight,
-      tone: "bg-safe-soft text-safe",
     },
   ] as const;
 
@@ -182,15 +204,27 @@ export function DashboardView({ context }: DashboardViewProps): ReactElement {
             {context.user.name}
           </h1>
         </div>
-        <Button
-          asChild
-          className="brand-gradient min-h-[44px] rounded-md px-5 font-semibold text-white shadow-sm hover:brightness-105"
-        >
-          <Link href="/transfer">
-            <ArrowUpRight className="me-2 size-4" strokeWidth={1.75} aria-hidden="true" />
-            <span>{t("newTransferCta")}</span>
-          </Link>
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={resettingDemo}
+            onClick={() => void handleResetDemo()}
+            className="min-h-[44px] rounded-xl border-border bg-surface px-4 text-xs font-semibold text-text"
+          >
+            <RotateCcw className="me-1.5 size-4" strokeWidth={1.75} aria-hidden="true" />
+            <span>{t("resetDemoButton")}</span>
+          </Button>
+          <Button
+            asChild
+            className="brand-gradient min-h-[44px] rounded-xl px-5 font-semibold text-white shadow-sm hover:brightness-105"
+          >
+            <Link href="/transfer">
+              <ArrowUpRight className="me-2 size-4" strokeWidth={1.75} aria-hidden="true" />
+              <span>{t("newTransferCta")}</span>
+            </Link>
+          </Button>
+        </div>
       </div>
 
       {/* Balance + Accounts + Security Score */}
@@ -275,9 +309,9 @@ export function DashboardView({ context }: DashboardViewProps): ReactElement {
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Shield className="size-5" strokeWidth={1.75} aria-hidden="true" />
+                      <KenoMark size="xs" />
                       <span className="font-heading text-sm font-bold">
-                        Vigilance IA
+                        Banque Démo
                       </span>
                     </div>
                     <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-semibold">

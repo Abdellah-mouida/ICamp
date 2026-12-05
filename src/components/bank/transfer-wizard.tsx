@@ -174,7 +174,7 @@ export function TransferWizard({
 
     setCheckingGuard(true);
     try {
-      const response = await fetch("/api/ai/guard", {
+      const response = await fetch("/api/ai/pause", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -205,7 +205,9 @@ export function TransferWizard({
       setCooldownLeft(
         payload.verdict === "DANGEROUS"
           ? Math.max(60, payload.coolingOffSeconds)
-          : 0,
+          : payload.verdict === "SUSPICIOUS"
+            ? Math.max(12, payload.coolingOffSeconds)
+            : 0,
       );
       setStep(4);
     } catch {
@@ -418,7 +420,7 @@ export function TransferWizard({
                 asChild
                 className="brand-gradient min-h-[44px] rounded-md px-5 font-semibold text-white"
               >
-                <Link href="/dashboard">{t("outcome.backDashboard")}</Link>
+                <Link href="/bank">{t("outcome.backDashboard")}</Link>
               </Button>
               <Button
                 type="button"

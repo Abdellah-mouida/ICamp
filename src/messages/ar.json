@@ -322,28 +322,29 @@
     "report": "أبلغ",
     "stopDesc": "توقف الآن. لا تنقر على هذا الرابط ولا تشارك أي رمز. المستشار البنكي الحقيقي لن يستعجلك أبداً بهذه الطريقة.",
     "verifyDesc": "تحقق من المصدر الرسمي. أغلق هذه الرسالة وتواصل مع بنكك فقط عبر موقعه أو قناته الرسمية.",
-    "reportDesc": "أبلغ عن المحاولة. سجّل هذا التنبيه في Vigilance IA للاحتفاظ بسجل وحماية عملاء آخرين.",
+    "reportDesc": "أبلغ عن المحاولة. سجّل هذا التنبيه في كينو (Keno) للاحتفاظ بسجل وحماية عملاء آخرين.",
     "officialLink": "القناة الرسمية للبنك"
   },
   "bank": {
     "nav": {
-      "dashboard": "لوحة التحكم",
+      "dashboard": "البنك التجريبي",
       "transfer": "تحويل",
-      "shield": "درع الاحتيال",
-      "coach": "المستشار الذكي البنكي",
+      "shield": "Keno Pause",
+      "coach": "اسأل كينو",
       "academy": "الأكاديمية",
       "reports": "البلاغات",
       "securityScore": "مؤشر الأمان",
       "switchPersona": "تغيير الحساب التجريبي",
       "backHome": "العودة للرئيسية",
       "logout": "الخروج من التجربة",
-      "linkChecker": "معاين الروابط و QR",
-      "callGuardian": "حارس المكالمات"
+      "linkChecker": "Keno Link & QR",
+      "callGuardian": "Keno Call",
+      "kenoPause": "Keno Pause"
     },
     "login": {
       "noPasswordBadge": "دخول تجريبي فوري بدون كلمة مرور",
       "title": "اختر ملفاً بنكياً تجريبياً",
-      "subtitle": "جرّب Banque Démo و Vigilance IA في دور طالب أو متقاعد أو مسير مقاولة. جميع الحسابات والأرصدة وهمية 100٪.",
+      "subtitle": "جرّب البنك التجريبي و Keno في دور طالب أو متقاعد أو مسير مقاولة. جميع الحسابات والأرصدة وهمية 100٪.",
       "securityLabel": "الأمان {score}/100",
       "demoBalance": "إجمالي الرصيد التجريبي",
       "accountsCount": "{count} حسابات وهمية",
@@ -368,10 +369,10 @@
       }
     },
     "quickShield": {
-      "triggerLabel": "فحص سريع",
-      "triggerAria": "فتح الفحص السريع لدرع الاحتيال",
-      "title": "فحص سريع بدرع الاحتيال",
-      "subtitle": "الصق رسالة SMS أو بريد إلكتروني أو نصاً مشبوهاً قبل الرد أو التحويل.",
+      "triggerLabel": "اسأل كينو",
+      "triggerAria": "فتح الفحص السريع من كينو",
+      "title": "فحص سريع مع Keno",
+      "subtitle": "ألصق رسالة SMS أو بريد إلكتروني أو رابطاً مشبوهاً قبل الرد أو التحويل.",
       "inputLabel": "الرسالة المراد فحصها",
       "placeholder": "الصق النص هنا (مثل طلب رمز OTP أو رابط طرد أو تغيير حساب)...",
       "analyzeButton": "تحليل الآن",
@@ -388,7 +389,7 @@
       "flipCard": "قلب البطاقة",
       "cardHolder": "صاحب البطاقة",
       "cardBackWarning": "لا تشارك أبداً الرمز السري أو CVV أو رموز SMS مع أي شخص، حتى لو ادعى أنه مستشار بنكي.",
-      "cardFooterNote": "بطاقة وهمية 100٪ لعرض Vigilance IA التوضيحي.",
+      "cardFooterNote": "بطاقة وهمية 100٪ لعرض Keno التوضيحي.",
       "securityScoreTitle": "مؤشر اليقظة الأمنية",
       "scoreLevels": {
         "strong": "يقظة عالية",
@@ -408,16 +409,16 @@
       "loadError": "تعذر تحميل الفضاء البنكي التجريبي.",
       "quickActions": {
         "transfer": "إجراء تحويل",
-        "transferDesc": "محمي بحارس المعاملات والتحقق المزدوج",
-        "shield": "فحص رسالة",
-        "shieldDesc": "SMS أو مكالمة أو رابط أو صورة",
-        "coach": "المستشار الذكي البنكي",
-        "coachDesc": "نصائح مخصصة + تحقق مزدوج",
+        "transferDesc": "محمي بـ Keno Pause والتحقق المزدوج",
+        "shield": "Keno Pause",
+        "shieldDesc": "جرّب التوقف الذكي قبل التحويل",
+        "coach": "اسأل كينو",
+        "coachDesc": "نصائح هادئة تتكيف مع ملفك",
         "academy": "تدريب الأكاديمية",
-        "academyDesc": "12 سيناريو ضد الاحتيال",
-        "linkChecker": "معاين الروابط و QR",
-        "linkCheckerDesc": "افحص الرابط أو رمز QR قبل الفتح",
-        "callGuardian": "حارس المكالمات",
+        "academyDesc": "سيناريوهات المكالمات والروابط و QR",
+        "linkChecker": "Keno Link & QR",
+        "linkCheckerDesc": "افحص الرابط أو رمز QR دون فتحه",
+        "callGuardian": "Keno Call",
         "callGuardianDesc": "اكشف طلبات رمز OTP أثناء المكالمة"
       },
       "categories": {
@@ -440,10 +441,14 @@
       },
       "deviceTrustedBadge": "جهاز موثوق",
       "deviceUnverifiedBadge": "جهاز غير موثق",
-      "recentAlertsTitle": "أحدث تنبيهات Vigilance IA"
+      "recentAlertsTitle": "قرارات وتنبيهات Keno",
+      "kenoProtectsTitle": "Keno يحمي حسابك التجريبي",
+      "kenoProtectsSubtitle": "لحظات التوقف الثلاث قبل القرار",
+      "resetDemoButton": "إعادة ضبط العرض",
+      "resetDemoSuccess": "تمت إعادة ضبط جلسة العرض."
     },
     "transfer": {
-      "title": "تحويل محمي · حارس المعاملات",
+      "title": "تحويل محمي · Keno Pause",
       "subtitle": "يمر كل تحويل عبر فحص اليقظة الذكي قبل التأكيد النهائي.",
       "loadError": "تعذر تحميل الحسابات التجريبية.",
       "steps": {
@@ -464,7 +469,7 @@
       "sourceAccountLabel": "الحساب المخصوم منه",
       "amountLabel": "المبلغ بالدرهم",
       "step3Title": "سبب التحويل وسياقه",
-      "step3Subtitle": "ساعد حارس المعاملات على رصد أي ضغط خارجي قبل الإرسال.",
+      "step3Subtitle": "ساعد Keno Pause على رصد أي ضغط خارجي قبل التأكيد.",
       "reasonLabel": "ملاحظة / سبب التحويل (اختياري)",
       "reasonPlaceholder": "مثال: كراء شهري، فاتورة مورد، شراء عبر الإنترنت...",
       "contextTitle": "هل تنطبق إحدى هذه الحالات عليك الآن؟",
@@ -478,9 +483,9 @@
       },
       "nextButton": "متابعة",
       "backButton": "رجوع",
-      "runGuardCta": "فحص عبر حارس المعاملات",
+      "runGuardCta": "الفحص عبر Keno Pause",
       "checkingGuard": "جارٍ تقييم المخاطر...",
-      "step4Title": "نتيجة حارس المعاملات",
+      "step4Title": "وقفة Keno Pause قبل الإرسال",
       "editTransfer": "تعديل",
       "fallbackNotice": "تم استخدام التقييم الفوري بالقواعد المحلية لعدم توفر الذكاء الاصطناعي.",
       "guardScoreLabel": "مؤشر خطورة التحويل",
@@ -516,7 +521,7 @@
         "protectedTitle": "تم إيقاف التحويل بأمان",
         "protectedDesc": "لم يغادر أي مبلغ وهمي حسابك. توقفك للتحقق رفع مؤشر الأمان لديك.",
         "reportedTitle": "تم حظر المحاولة والإبلاغ عنها",
-        "reportedDesc": "أُلغي التحويل وحُفظ بلاغ في سجل Vigilance IA الخاص بك.",
+        "reportedDesc": "تم إلغاء التحويل وإضافة بلاغ إلى سجل Keno الخاص بك.",
         "backDashboard": "العودة للوحة التحكم",
         "newTransfer": "إجراء تحويل آخر"
       },
@@ -531,10 +536,45 @@
         "noAccount": "لا يوجد حساب تجريبي متاح.",
         "invalidAmount": "أدخل مبلغاً موجباً صحيحاً.",
         "insufficientFunds": "الرصيد الوهمي غير كافٍ في هذا الحساب.",
-        "guardFailed": "تعذر تشغيل حارس المعاملات.",
+        "guardFailed": "حدث خطأ أثناء تشغيل Keno Pause.",
         "transferFailed": "تعذر إتمام التحويل التجريبي.",
         "stepUpBlocked": "تم حظر التحقق من الهوية: التحويل لا يزال محمياً."
       }
+    },
+    "scenarioDirector": {
+      "badge": "وضع الاختبار",
+      "title": "موجه السيناريوهات",
+      "subtitle": "أطلق حدثاً واقعياً داخل البنك التجريبي",
+      "resetDemo": "إعادة الضبط",
+      "launchCall": "مكالمة مشبوهة واردة",
+      "launchSmsQr": "SMS + دفع عبر QR",
+      "launchPause": "تحويل تحت الضغط",
+      "close": "إغلاق",
+      "callTitle": "مكالمة واردة · رقم غير موثق",
+      "callSub": "محاكاة تطبيق الهاتف · Keno Call",
+      "callAlert": "لا تشارك رمزك السري أبداً",
+      "callHangup": "إنهاء المكالمة",
+      "callReport": "إبلاغ",
+      "callOfficial": "التحقق عبر القناة الرسمية",
+      "smsQrTitle": "رسالة SMS + دفع عبر QR",
+      "smsQrSub": "فحص ثابت · Keno Link & QR",
+      "smsSample": "Banque Démo: سيتم إيقاف حسابك خلال 24 ساعة. أكّد عبر https://banqve-demo.example/verif",
+      "qrSampleLabel": "رمز QR للدفع",
+      "qrSamplePayload": "https://qr-paiement-demo.test/pay?ref=urgent",
+      "smsBlock": "عدم الفتح والإبلاغ",
+      "smsVerify": "التحقق من التطبيق الرسمي",
+      "pauseTitle": "تحويل تحت الضغط · 4800 درهم",
+      "pauseSub": "يرصد Keno Pause: مستفيد جديد + مكالمة جارية + استعجال",
+      "pauseCancel": "إلغاء التحويل",
+      "pauseVerify": "التحقق عبر القناة الرسمية",
+      "pauseReport": "إبلاغ",
+      "pauseProceed": "المتابعة",
+      "pauseCountdown": "توقف إجباري: {seconds} ث",
+      "debriefTitle": "ملخص السيناريو",
+      "debriefClues": "المؤشرات المرصودة",
+      "debriefChoice": "قرارك",
+      "debriefReflex": "رد الفعل الصحيح (توقف ← تحقق ← أبلغ)",
+      "debriefDone": "فهمت، إغلاق"
     }
   },
   "shieldPage": {
@@ -603,9 +643,9 @@
     "officialChannelButton": "القناة الرسمية"
   },
   "coachPage": {
-    "eyebrow": "المدرب الذكي ضد الاحتيال",
-    "title": "توجيه هادئ وتدريب على الرفض",
-    "subtitle": "اطرح أسئلتك بثقة أو تدرب على مواجهة محتال افتراضي مباشرة.",
+    "eyebrow": "اسأل كينو",
+    "title": "إرشاد هادئ وتدريب على الرفض",
+    "subtitle": "اطرح سؤالك بثقة أو تدرب على رفض محتال في محاكاة مباشرة.",
     "modes": {
       "coach": "وضع المدرب",
       "roleplay": "محاكاة محتال"
@@ -617,10 +657,10 @@
     "retryButton": "إعادة المحاولة",
     "clearButton": "مسح المحادثة",
     "emptyCoachTitle": "رأيك الثاني الهادئ قبل أي قرار",
-    "emptyCoachDesc": "اشرح الرسالة أو المكالمة التي وصلتك وسنرشدك خطوة بخطوة دون أي لوم.",
+    "emptyCoachDesc": "اشرح الرسالة أو المكالمة التي وصلتك. يساعدك Keno على التوقف دون أي لوم.",
     "emptyRoleplayTitle": "تدريب آمن بمحاكاة محتال",
     "emptyRoleplayDesc": "يلعب الذكاء الاصطناعي دور محتال يحاول استعجالك. تدرب على الرفض ثم اطلب تقييمك.",
-    "typing": "المدرب يكتب...",
+    "typing": "Keno يكتب...",
     "streamError": "انقطع الرد. يمكنك إعادة المحاولة.",
     "prompts": {
       "coach1": "هل يحق لمستشار بنكي طلب رمز SMS الخاص بي؟",
@@ -634,7 +674,7 @@
     "inputPlaceholderRoleplay": "أجب المحتال أو اكتب «إنهاء» للحصول على التقييم...",
     "stopButton": "إيقاف",
     "sendButton": "إرسال",
-    "personaSwitcherTitle": "تكييف المستشار حسب ملف العميل",
+    "personaSwitcherTitle": "تكييف Keno حسب الملف",
     "personaSwitcherDesc": "يضبط أسلوب الشرح وحجم الخط والتنبيهات.",
     "seniorScaleActive": "وضع كبار السن مفعّل: نص أكبر (+20%) وتنبيهات واضحة.",
     "personas": {
@@ -1172,8 +1212,8 @@
     "done": "متابعة"
   },
   "callGuardianPage": {
-    "eyebrow": "حارس المكالمات",
-    "title": "اكشف المستشار البنكي المزيف قبل مشاركة أي رمز",
+    "eyebrow": "Keno Call · محاكاة",
+    "title": "اكشف المستشار المزيف قبل مشاركة أي رمز",
     "honestyLine": "محاكاة ويب: لا يستطيع المتصفح اعتراض المكالمات الحقيقية. في تطبيق بنك ديمو يعمل الفحص محلياً على الهاتف.",
     "tabs": {
       "scenarios": "مكالمات محاكاة (8)",
@@ -1182,7 +1222,7 @@
     "scenariosTitle": "اختر سيناريو مكالمة",
     "verifiedBadge": "مكالمة موثقة من البنك",
     "unverifiedBadge": "رقم غير موثق",
-    "phoneTitle": "حارس المكالمات",
+    "phoneTitle": "Keno Call",
     "play": "تشغيل",
     "pause": "إيقاف مؤقت",
     "step": "السطر التالي",
@@ -1206,10 +1246,12 @@
     "customError": "تعذر تحليل النص.",
     "fallbackNotice": "تم استخدام التحليل المحلي بالقواعد (الذكاء الاصطناعي غير متاح).",
     "customEmptyTitle": "جاهز لفحص نص مكالمة",
-    "customEmptyDesc": "ألصق نص مكالمة مشبوهة لرصد طلبات رمز OTP والضغط."
+    "customEmptyDesc": "ألصق نص مكالمة مشبوهة لرصد طلبات رمز OTP والضغط.",
+    "overlayTitle": "لا تشارك رمزك السري أبداً",
+    "overlaySubtitle": "البنك لن يطلب رمزك السري أبداً. أغلق الخط وتحقق عبر القناة الرسمية."
   },
   "linkCheckerPage": {
-    "eyebrow": "معاين الروابط و QR",
+    "eyebrow": "Keno Link & QR",
     "title": "افحص الرابط أو رمز QR قبل النقر",
     "subtitle": "فحص ثابت 100% (النطاق، الانتحال، التحويلات، محتوى QR) دون فتح الصفحة أبداً.",
     "neverOpensBadge": "نحن لا نفتح الرابط أبداً",
@@ -1248,7 +1290,7 @@
     "reportButton": "إبلاغ",
     "reportSuccess": "تم حفظ البلاغ.",
     "reportError": "تعذر حفظ البلاغ.",
-    "askCoachButton": "اسأل المستشار",
+    "askCoachButton": "اسأل كينو",
     "copyButton": "نسخ الملخص",
     "copiedSuccess": "تم نسخ الملخص."
   },
@@ -1418,5 +1460,48 @@
       "ملخص تعليمي فوري بعد كل سيناريو",
       "بيانات وهمية 100% قابلة لإعادة الضبط بنقرة واحدة"
     ]
+  },
+  "kenoPausePage": {
+    "eyebrow": "Keno Pause · الإنسان في صلب القرار",
+    "title": "الوقفة الذكية قبل أي تحويل حساس",
+    "subtitle": "لا يقوم Keno بالمنع الصامت أبداً: عند رصد ضغط أو مؤشرات غير معتادة، تمنحك الوقفة التدريجية فرصة القرار الهادئ.",
+    "presetsTitle": "تجربة سيناريو سريع",
+    "presets": {
+      "safe": "تحويل اعتيادي (350 درهم)",
+      "suspicious": "مستفيد جديد + مبلغ غير معتاد",
+      "dangerous": "مكالمة جارية + استعجال + سرية + رمز"
+    },
+    "amountLabel": "مبلغ التحويل (درهم)",
+    "beneficiaryLabel": "المستفيد (وهمي)",
+    "triggersTitle": "المؤشرات المرصودة أو المعلنة",
+    "triggers": {
+      "newBeneficiary": "مستفيد جديد",
+      "unusualAmount": "مبلغ غير معتاد",
+      "unusualHour": "توقيت متأخر غير معتاد",
+      "someoneCalledMe": "مكالمة جارية أثناء التحويل",
+      "newDevice": "محاكاة جهاز جديد",
+      "toldToHurry": "طُلب مني الاستعجال",
+      "askedToKeepSecret": "طُلب مني إبقاء الأمر سرياً",
+      "askedForCode": "طُلب مني رمز تحقق"
+    },
+    "triggerButton": "تفعيل Keno Pause",
+    "analyzing": "جارٍ تقييم Keno...",
+    "reflectionTitle": "أسئلة للتفكير أثناء الوقفة",
+    "reflectionQuestions": [
+      "هل تعرف هذا المستفيد شخصياً؟",
+      "هل يضغط عليك متصل لتأكيد التحويل بسرعة؟",
+      "هل تحققت عبر التطبيق الرسمي أو الرقم المعتاد؟"
+    ],
+    "actions": {
+      "cancel": "إلغاء",
+      "verify": "التحقق عبر القناة الرسمية",
+      "report": "إبلاغ",
+      "proceed": "متابعة",
+      "proceedWait": "متابعة ({seconds} ث)",
+      "stepUp": "تحقق مزدوج محاكى (Face ID + بصمة)"
+    },
+    "outcomeTitle": "تم تسجيل القرار",
+    "outcomeDesc": "القرار: {decision} · مدة التفكير: {ms} مللي ثانية.",
+    "resetButton": "تجربة وقفة أخرى"
   }
 }

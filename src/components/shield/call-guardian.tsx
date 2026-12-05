@@ -440,7 +440,7 @@ export function CallGuardian({
                             disabled={reporting}
                             onClick={() =>
                               void handleReportCall(
-                                `[Gardien de l'appel] ${activeScenario.title[locale]} (${liveAssessment.riskScore}/100)`,
+                                `[Keno Call] ${activeScenario.title[locale]} (${liveAssessment.riskScore}/100)`,
                               )
                             }
                             className="min-h-[40px] rounded-xl border-dangerous/30 bg-card text-xs font-semibold text-dangerous"

@@ -151,7 +151,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       return { report, securityScore: updatedScore };
     });
 
-    revalidatePath("/[locale]/dashboard", "page");
+    revalidatePath("/[locale]/bank", "page");
     revalidatePath("/[locale]/reports", "page");
 
     return NextResponse.json({ ok: true, ...created }, { status: 201 });

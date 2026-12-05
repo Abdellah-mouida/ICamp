@@ -223,7 +223,7 @@ export function AiCoach({
       prior.length === 0 &&
       apiMessages[0]
     ) {
-      const contextPrefix = `[Context from my last Vigilance IA analysis: channel=${lastAnalysis.channel}, risk=${lastAnalysis.riskLevel} (${lastAnalysis.riskScore}/100), type=${lastAnalysis.scamType}, text="${lastAnalysis.redactedInput.slice(0, 350)}"]\n\n`;
+      const contextPrefix = `[Context from my last Keno analysis: channel=${lastAnalysis.channel}, risk=${lastAnalysis.riskLevel} (${lastAnalysis.riskScore}/100), type=${lastAnalysis.scamType}, text="${lastAnalysis.redactedInput.slice(0, 350)}"]\n\n`;
       apiMessages[0] = {
         ...apiMessages[0],
         content: `${contextPrefix}${apiMessages[0].content}`.slice(0, 1000),

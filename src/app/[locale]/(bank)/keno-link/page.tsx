@@ -1,20 +1,22 @@
+import { setRequestLocale } from "next-intl/server";
 import type { ReactElement } from "react";
-import { CallGuardian } from "@/components/shield/call-guardian";
+import { LinkChecker } from "@/components/shield/link-checker";
 import { getOfficialBankContactUrl } from "@/lib/ai/prompts";
 import { requireBankUser } from "@/lib/bank";
 
 export const dynamic = "force-dynamic";
 
-interface CallGuardianPageProps {
+interface KenoLinkPageProps {
   params: Promise<{ locale: string }>;
 }
 
-export default async function CallGuardianPage({
+export default async function KenoLinkPage({
   params,
-}: CallGuardianPageProps): Promise<ReactElement> {
+}: KenoLinkPageProps): Promise<ReactElement> {
   const { locale } = await params;
+  setRequestLocale(locale);
   await requireBankUser(locale);
   const officialContactUrl = getOfficialBankContactUrl();
 
-  return <CallGuardian officialContactUrl={officialContactUrl} />;
+  return <LinkChecker officialContactUrl={officialContactUrl} />;
 }

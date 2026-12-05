@@ -322,28 +322,29 @@
     "report": "Signaler",
     "stopDesc": "Arrêtez tout. Ne cliquez pas sur ce lien et ne partagez jamais votre code. Un vrai conseiller ne vous pressera jamais ainsi.",
     "verifyDesc": "Vérifiez à la source. Fermez ce message et contactez votre banque uniquement via son site ou canal officiel.",
-    "reportDesc": "Signalez l'alerte. Enregistrez cette tentative dans Vigilance IA pour garder une trace et protéger d'autres clients.",
+    "reportDesc": "Signalez l’alerte. Enregistrez cette tentative dans Keno pour garder une trace et protéger d’autres clients.",
     "officialLink": "Canal officiel de la banque"
   },
   "bank": {
     "nav": {
-      "dashboard": "Tableau de bord",
+      "dashboard": "Banque Démo",
       "transfer": "Virement",
-      "shield": "Scam Shield",
-      "coach": "AI Coach Bancaire",
+      "shield": "Keno Pause",
+      "coach": "Demander à Keno",
       "academy": "Académie",
       "reports": "Signalements",
       "securityScore": "Score sécurité",
       "switchPersona": "Changer de profil démo",
-      "backHome": "Retour à l'accueil",
+      "backHome": "Retour à l’accueil",
       "logout": "Quitter la démo",
-      "linkChecker": "Mou3ayin Lien & QR",
-      "callGuardian": "Gardien de l’appel"
+      "linkChecker": "Keno Link & QR",
+      "callGuardian": "Keno Call",
+      "kenoPause": "Keno Pause"
     },
     "login": {
       "noPasswordBadge": "Connexion instantanée sans mot de passe",
       "title": "Choisissez un profil bancaire fictif",
-      "subtitle": "Explorez Banque Démo & Vigilance IA dans la peau d'un étudiant, d'un retraité ou d'un dirigeant de PME. Toutes les données sont 100 % fictives.",
+      "subtitle": "Explorez Banque Démo & Keno dans la peau d’un étudiant, d’un retraité ou d’un dirigeant de PME. Toutes les données sont 100 % fictives.",
       "securityLabel": "Sécurité {score}/100",
       "demoBalance": "Solde démo cumulé",
       "accountsCount": "{count} comptes fictifs",
@@ -368,10 +369,10 @@
       }
     },
     "quickShield": {
-      "triggerLabel": "Vigilance IA",
-      "triggerAria": "Ouvrir l'analyse rapide Scam Shield",
-      "title": "Analyse rapide Scam Shield",
-      "subtitle": "Collez un SMS, e-mail ou message douteux avant de répondre ou de transférer.",
+      "triggerLabel": "Demander à Keno",
+      "triggerAria": "Ouvrir l’analyse rapide Keno",
+      "title": "Vérification rapide Keno",
+      "subtitle": "Collez un SMS, e-mail ou lien douteux avant de répondre ou de transférer.",
       "inputLabel": "Message suspect à vérifier",
       "placeholder": "Collez ici le message reçu (ex: demande de code OTP, lien de colis ou changement de RIB)...",
       "analyzeButton": "Analyser maintenant",
@@ -388,7 +389,7 @@
       "flipCard": "Retourner",
       "cardHolder": "Titulaire",
       "cardBackWarning": "Ne partagez jamais votre code PIN, CVV ni aucun code SMS, même avec un soi-disant conseiller.",
-      "cardFooterNote": "Carte 100 % fictive pour la démonstration Vigilance IA.",
+      "cardFooterNote": "Carte 100 % fictive pour la démonstration Keno.",
       "securityScoreTitle": "Score de vigilance",
       "scoreLevels": {
         "strong": "Vigilance élevée",
@@ -408,16 +409,16 @@
       "loadError": "Impossible de charger votre espace de démonstration.",
       "quickActions": {
         "transfer": "Effectuer un virement",
-        "transferDesc": "Protégé par Transaction Guard + step-up",
-        "shield": "Analyser un message",
-        "shieldDesc": "SMS, appel, lien ou capture",
-        "coach": "AI Coach Bancaire",
-        "coachDesc": "Conseils adaptés + double vérification",
+        "transferDesc": "Protégé par Keno Pause + step-up",
+        "shield": "Keno Pause",
+        "shieldDesc": "Tester la pause graduée pré-virement",
+        "coach": "Demander à Keno",
+        "coachDesc": "Conseils calmes adaptés au profil",
         "academy": "Entraînement Académie",
-        "academyDesc": "12 scénarios anti-arnaque",
-        "linkChecker": "Mou3ayin Lien & QR",
-        "linkCheckerDesc": "Inspecter un lien ou QR avant d’ouvrir",
-        "callGuardian": "Gardien de l’appel",
+        "academyDesc": "Scénarios appels, liens, QR et virements",
+        "linkChecker": "Keno Link & QR",
+        "linkCheckerDesc": "Inspecter un lien ou QR sans l’ouvrir",
+        "callGuardian": "Keno Call",
         "callGuardianDesc": "Détecter les demandes de code OTP"
       },
       "categories": {
@@ -440,10 +441,14 @@
       },
       "deviceTrustedBadge": "Appareil reconnu",
       "deviceUnverifiedBadge": "Appareil non vérifié",
-      "recentAlertsTitle": "Alertes récentes Vigilance IA"
+      "recentAlertsTitle": "Décisions & alertes Keno",
+      "kenoProtectsTitle": "Keno protège votre banque",
+      "kenoProtectsSubtitle": "Les 3 moments de pause juste avant la décision",
+      "resetDemoButton": "Réinitialiser la démo",
+      "resetDemoSuccess": "Session démo réinitialisée."
     },
     "transfer": {
-      "title": "Virement sécurisé · Transaction Guard",
+      "title": "Virement sécurisé · Keno Pause",
       "subtitle": "Chaque virement passe par un contrôle intelligent avant validation définitive.",
       "loadError": "Impossible de charger les comptes de démonstration.",
       "steps": {
@@ -464,7 +469,7 @@
       "sourceAccountLabel": "Compte à débiter",
       "amountLabel": "Montant en MAD",
       "step3Title": "Motif et contexte du virement",
-      "step3Subtitle": "Aidez Transaction Guard à détecter une éventuelle pression extérieure.",
+      "step3Subtitle": "Aidez Keno Pause à détecter une éventuelle pression extérieure.",
       "reasonLabel": "Motif du virement (facultatif)",
       "reasonPlaceholder": "Ex : Loyer mensuel, facture fournisseur, achat en ligne...",
       "contextTitle": "Ces situations s'appliquent-elles à ce virement ?",
@@ -478,9 +483,9 @@
       },
       "nextButton": "Continuer",
       "backButton": "Retour",
-      "runGuardCta": "Vérifier avec Transaction Guard",
+      "runGuardCta": "Vérifier avec Keno Pause",
       "checkingGuard": "Analyse de sécurité...",
-      "step4Title": "Verdict Transaction Guard",
+      "step4Title": "Pause Keno avant envoi",
       "editTransfer": "Modifier",
       "fallbackNotice": "Analyse instantanée par règles locales utilisée pendant que l'IA est indisponible.",
       "guardScoreLabel": "Indice de risque du virement",
@@ -516,7 +521,7 @@
         "protectedTitle": "Virement mis en pause en toute sécurité",
         "protectedDesc": "Aucun dirham fictif n'a été débité. Votre vigilance a renforcé votre score de sécurité.",
         "reportedTitle": "Tentative bloquée et signalée",
-        "reportedDesc": "Le virement a été annulé et un signalement a été ajouté à votre historique Vigilance IA.",
+        "reportedDesc": "Le virement a été annulé et un signalement a été ajouté à votre historique Keno.",
         "backDashboard": "Retour au tableau de bord",
         "newTransfer": "Faire un autre virement"
       },
@@ -531,10 +536,45 @@
         "noAccount": "Aucun compte de démonstration disponible.",
         "invalidAmount": "Saisissez un montant positif valide.",
         "insufficientFunds": "Solde fictif insuffisant sur ce compte.",
-        "guardFailed": "Erreur lors du contrôle Transaction Guard.",
+        "guardFailed": "Erreur lors de l’analyse Keno Pause.",
         "transferFailed": "Impossible de finaliser le virement démo.",
         "stepUpBlocked": "Vérification d’identité bloquée : le virement reste protégé."
       }
+    },
+    "scenarioDirector": {
+      "badge": "Mode test",
+      "title": "Scenario Director",
+      "subtitle": "Déclenchez un événement réaliste dans Banque Démo",
+      "resetDemo": "Reset démo",
+      "launchCall": "Appel suspect entrant",
+      "launchSmsQr": "SMS + Payer par QR",
+      "launchPause": "Virement sous pression",
+      "close": "Fermer",
+      "callTitle": "Appel entrant · Numéro non vérifié",
+      "callSub": "Simulation prototype mobile · Keno Call",
+      "callAlert": "Ne communiquez jamais votre code",
+      "callHangup": "Raccrocher",
+      "callReport": "Signaler",
+      "callOfficial": "Vérifier canal officiel",
+      "smsQrTitle": "SMS reçu + Payer par QR",
+      "smsQrSub": "Analyse statique Keno Link & QR",
+      "smsSample": "Banque Démo : Votre compte sera bloqué dans 24h. Confirmez sur https://banqve-demo.example/verif",
+      "qrSampleLabel": "QR paiement reçu",
+      "qrSamplePayload": "https://qr-paiement-demo.test/pay?ref=urgent",
+      "smsBlock": "Ne pas ouvrir & signaler",
+      "smsVerify": "Vérifier dans l’app officielle",
+      "pauseTitle": "Virement sous pression · 4 800 MAD",
+      "pauseSub": "Keno Pause détecte : nouveau bénéficiaire + appel en cours + urgence",
+      "pauseCancel": "J’annule",
+      "pauseVerify": "Vérifier par le canal officiel",
+      "pauseReport": "Signaler",
+      "pauseProceed": "Je continue",
+      "pauseCountdown": "Pause obligatoire : {seconds}s",
+      "debriefTitle": "Bilan du scénario (Débrief)",
+      "debriefClues": "Indices repérés",
+      "debriefChoice": "Votre décision",
+      "debriefReflex": "Bon réflexe (STOP → VÉRIFIER → SIGNALER)",
+      "debriefDone": "Compris, fermer"
     }
   },
   "shieldPage": {
@@ -603,7 +643,7 @@
     "officialChannelButton": "Canal officiel"
   },
   "coachPage": {
-    "eyebrow": "Coach Anti-Arnaque IA",
+    "eyebrow": "Demander à Keno",
     "title": "Conseils calmes & entraînement au refus",
     "subtitle": "Posez vos questions en toute confiance ou entraînez-vous à déjouer un faux escroc en direct.",
     "modes": {
@@ -617,10 +657,10 @@
     "retryButton": "Réessayer",
     "clearButton": "Effacer",
     "emptyCoachTitle": "Votre allié avant toute décision",
-    "emptyCoachDesc": "Expliquez la situation reçue par SMS, appel ou WhatsApp. Le Coach répond sans jamais juger.",
+    "emptyCoachDesc": "Expliquez la situation reçue par SMS, appel ou WhatsApp. Keno vous aide à faire une pause sans jamais juger.",
     "emptyRoleplayTitle": "Simulation d'arnaque sans risque",
     "emptyRoleplayDesc": "L'IA joue un escroc qui tente de vous presser. Entraînez-vous à dire non puis demandez votre score.",
-    "typing": "Le Coach rédige...",
+    "typing": "Keno rédige...",
     "streamError": "La réponse a été interrompue. Vous pouvez réessayer.",
     "prompts": {
       "coach1": "Est-ce qu'un conseiller peut demander mon code SMS ?",
@@ -634,7 +674,7 @@
     "inputPlaceholderRoleplay": "Répondez à l'escroc ou tapez « fin » pour recevoir votre bilan...",
     "stopButton": "Arrêter",
     "sendButton": "Envoyer",
-    "personaSwitcherTitle": "Adapter le Coach au profil",
+    "personaSwitcherTitle": "Adapter Keno au profil",
     "personaSwitcherDesc": "Ajuste le niveau de langage, la taille des alertes et les conseils.",
     "seniorScaleActive": "Mode Senior actif : texte agrandi (+20%) et alertes renforcées.",
     "personas": {
@@ -1172,7 +1212,7 @@
     "done": "Continuer"
   },
   "callGuardianPage": {
-    "eyebrow": "Gardien de l’appel",
+    "eyebrow": "Keno Call · Simulation",
     "title": "Repérer un faux conseiller avant de donner un code",
     "honestyLine": "Simulation web : un navigateur ne peut pas intercepter vos appels réels. Dans l’application mobile Banque Démo, l’analyse audio reste privée sur l’appareil.",
     "tabs": {
@@ -1182,7 +1222,7 @@
     "scenariosTitle": "Choisir un scénario d’appel",
     "verifiedBadge": "Appel vérifié par la banque",
     "unverifiedBadge": "Numéro non vérifié",
-    "phoneTitle": "Gardien de l’appel",
+    "phoneTitle": "Keno Call",
     "play": "Lecture",
     "pause": "Pause",
     "step": "Suivant",
@@ -1206,10 +1246,12 @@
     "customError": "Impossible d’analyser la transcription.",
     "fallbackNotice": "Analyse heuristique locale utilisée (IA indisponible).",
     "customEmptyTitle": "Prêt à analyser un script d’appel",
-    "customEmptyDesc": "Collez une conversation suspecte pour détecter demandes d’OTP et manipulation."
+    "customEmptyDesc": "Collez une conversation suspecte pour détecter demandes d’OTP et manipulation.",
+    "overlayTitle": "Ne communiquez jamais votre code",
+    "overlaySubtitle": "La banque ne vous demandera jamais votre code confidentiel. Raccrochez et vérifiez via le canal officiel."
   },
   "linkCheckerPage": {
-    "eyebrow": "Mou3ayin Lien & QR",
+    "eyebrow": "Keno Link & QR",
     "title": "Vérifiez un lien ou un QR code avant de cliquer",
     "subtitle": "Inspection 100% statique (domaine, homoglyphes, redirections, charge QR) avant ouverture.",
     "neverOpensBadge": "Nous n’ouvrons jamais le lien",
@@ -1248,7 +1290,7 @@
     "reportButton": "Signaler",
     "reportSuccess": "Signalement enregistré.",
     "reportError": "Erreur lors du signalement.",
-    "askCoachButton": "Demander au Coach",
+    "askCoachButton": "Demander à Keno",
     "copyButton": "Copier le résumé",
     "copiedSuccess": "Résumé copié dans le presse-papiers."
   },
@@ -1418,5 +1460,48 @@
       "Debrief immédiat après chaque scénario",
       "Données 100 % fictives, réinitialisables en 1 clic"
     ]
+  },
+  "kenoPausePage": {
+    "eyebrow": "Keno Pause · Human-in-the-loop",
+    "title": "La pause intelligente avant un virement sensible",
+    "subtitle": "Keno ne bloque jamais en silence : lorsque la pression ou des signaux inhabituels s’accumulent, une pause graduée vous rend le contrôle.",
+    "presetsTitle": "Tester un scénario rapide",
+    "presets": {
+      "safe": "Virement habituel (350 MAD)",
+      "suspicious": "Nouveau bénéficiaire + montant inhabituel",
+      "dangerous": "Appel en cours + urgence + secret + code"
+    },
+    "amountLabel": "Montant du virement (MAD)",
+    "beneficiaryLabel": "Bénéficiaire (fictif)",
+    "triggersTitle": "Signaux détectés ou déclarés",
+    "triggers": {
+      "newBeneficiary": "Nouveau bénéficiaire",
+      "unusualAmount": "Montant inhabituel",
+      "unusualHour": "Heure inhabituelle (tardive)",
+      "someoneCalledMe": "Appel en cours pendant le virement",
+      "newDevice": "Simuler un nouvel appareil",
+      "toldToHurry": "On m’a demandé d’aller vite",
+      "askedToKeepSecret": "On m’a demandé de garder le secret",
+      "askedForCode": "On m’a demandé un code"
+    },
+    "triggerButton": "Lancer Keno Pause",
+    "analyzing": "Évaluation Keno...",
+    "reflectionTitle": "Questions de réflexion pendant la pause",
+    "reflectionQuestions": [
+      "Connaissez-vous personnellement ce bénéficiaire ?",
+      "Est-ce que quelqu’un au téléphone vous presse de valider ?",
+      "Avez-vous vérifié via l’application officielle ou le numéro habituel ?"
+    ],
+    "actions": {
+      "cancel": "J’annule",
+      "verify": "Vérifier par le canal officiel",
+      "report": "Signaler",
+      "proceed": "Je continue",
+      "proceedWait": "Je continue ({seconds}s)",
+      "stepUp": "Double vérification simulée (Face ID + Empreinte)"
+    },
+    "outcomeTitle": "Décision enregistrée (Human-in-the-loop)",
+    "outcomeDesc": "Décision : {decision} · Temps de réflexion : {ms} ms.",
+    "resetButton": "Tester une autre pause"
   }
 }

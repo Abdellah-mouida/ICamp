@@ -1,7 +1,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import type { ReactElement } from "react";
 
-export default function DashboardLoading(): ReactElement {
+export default function BankLoading(): ReactElement {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">

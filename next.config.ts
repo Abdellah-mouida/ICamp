@@ -40,12 +40,52 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:locale(fr|en|ar)/shield",
-        destination: "/:locale/link-checker",
+        destination: "/:locale/keno-link",
+        permanent: true,
+      },
+      {
+        source: "/:locale(fr|en|ar)/link-checker",
+        destination: "/:locale/keno-link",
+        permanent: true,
+      },
+      {
+        source: "/:locale(fr|en|ar)/call-guardian",
+        destination: "/:locale/keno-call",
+        permanent: true,
+      },
+      {
+        source: "/:locale(fr|en|ar)/coach",
+        destination: "/:locale/ask",
+        permanent: true,
+      },
+      {
+        source: "/:locale(fr|en|ar)/dashboard",
+        destination: "/:locale/bank",
         permanent: true,
       },
       {
         source: "/shield",
-        destination: "/fr/link-checker",
+        destination: "/fr/keno-link",
+        permanent: true,
+      },
+      {
+        source: "/link-checker",
+        destination: "/fr/keno-link",
+        permanent: true,
+      },
+      {
+        source: "/call-guardian",
+        destination: "/fr/keno-call",
+        permanent: true,
+      },
+      {
+        source: "/coach",
+        destination: "/fr/ask",
+        permanent: true,
+      },
+      {
+        source: "/dashboard",
+        destination: "/fr/bank",
         permanent: true,
       },
     ];

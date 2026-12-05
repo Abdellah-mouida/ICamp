@@ -252,8 +252,8 @@ export function ScamAnalyzer({
 
   function handleAskCoach(): void {
     const url = result?.analysisId
-      ? `/${locale}/coach?analysisId=${encodeURIComponent(result.analysisId)}`
-      : `/${locale}/coach`;
+      ? `/${locale}/ask?analysisId=${encodeURIComponent(result.analysisId)}`
+      : `/${locale}/ask`;
     router.push(url);
   }
 

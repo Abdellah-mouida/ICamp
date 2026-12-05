@@ -339,7 +339,7 @@ export function LinkChecker({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          note: `[Mou3ayin Lien & QR] ${result.riskLevel} (${result.riskScore}/100) — ${inspectedTarget}: ${result.summary}`.slice(
+          note: `[Keno Link & QR] ${result.riskLevel} (${result.riskScore}/100) — ${inspectedTarget}: ${result.summary}`.slice(
             0,
             1900,
           ),
@@ -357,7 +357,7 @@ export function LinkChecker({
   async function handleCopySummary(): Promise<void> {
     if (!result) return;
     const inspectedTarget = result.extractedUrl ?? result.normalizedDomain ?? input;
-    const summaryText = `Vigilance IA (${result.riskLevel} ${result.riskScore}/100)\n${inspectedTarget}\n${result.summary}\n${tMandatory("neverAskCode")}`;
+    const summaryText = `Keno (${result.riskLevel} ${result.riskScore}/100)\n${inspectedTarget}\n${result.summary}\n${tMandatory("neverAskCode")}`;
     try {
       await navigator.clipboard.writeText(summaryText);
       setCopied(true);
@@ -618,7 +618,7 @@ export function LinkChecker({
 
         <div className="lg:col-span-6">
           <PhoneFrame
-            title="Mou3ayin Lien & QR"
+            title="Keno Link & QR"
             badgeText={t("neverOpensBadge")}
           >
             {!result ? (
@@ -740,7 +740,7 @@ export function LinkChecker({
                     size="sm"
                     className="min-h-[40px] flex-1 rounded-xl border-border bg-surface text-xs font-semibold text-text"
                   >
-                    <Link href="/coach">
+                    <Link href="/ask">
                       <BotMessageSquare className="me-1.5 size-3.5" strokeWidth={1.75} aria-hidden="true" />
                       {t("askCoachButton")}
                     </Link>

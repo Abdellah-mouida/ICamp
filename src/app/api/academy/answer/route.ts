@@ -60,7 +60,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   const officialUrl = getOfficialBankContactUrl();
 
   const systemInstruction = [
-    "You are Vigilance IA's calm, empathetic banking anti-scam educator.",
+    "You are Keno's calm, empathetic banking anti-scam educator.",
     "Never blame the user if they guessed wrong.",
     "Write ONE short, plain-language tip (max 2 sentences) explaining the key signal in this training scenario and reinforcing STOP -> VERIFY -> REPORT.",
     `Never invent phone numbers; only mention ${officialUrl} if referencing bank contact.`,
@@ -142,7 +142,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       });
 
       securityScore = outcome;
-      revalidatePath("/[locale]/dashboard", "page");
+      revalidatePath("/[locale]/bank", "page");
       revalidatePath("/[locale]/academy", "page");
     } catch (err) {
       console.error("[api/academy/answer] Failed to persist quiz result:", err);

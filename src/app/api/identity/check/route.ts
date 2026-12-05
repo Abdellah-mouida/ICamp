@@ -123,8 +123,8 @@ export async function POST(request: Request): Promise<NextResponse> {
         return undefined;
       });
       securityScore = updated;
-      revalidatePath("/[locale]/dashboard", "page");
-      revalidatePath("/[locale]/coach", "page");
+      revalidatePath("/[locale]/bank", "page");
+      revalidatePath("/[locale]/ask", "page");
     } catch (err) {
       console.warn("[api/identity/check] Failed to persist IdentityCheck:", err);
     }

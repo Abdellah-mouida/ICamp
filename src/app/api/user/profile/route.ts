@@ -41,8 +41,8 @@ export async function PATCH(request: Request): Promise<NextResponse> {
         where: { id: userId },
         data: { profile, textScale, persona: personaKey },
       });
-      revalidatePath("/[locale]/coach", "page");
-      revalidatePath("/[locale]/dashboard", "page");
+      revalidatePath("/[locale]/ask", "page");
+      revalidatePath("/[locale]/bank", "page");
     } catch (err) {
       console.warn("[api/user/profile] Failed to update profile:", err);
     }

@@ -5,14 +5,23 @@ import { routing } from "./i18n/routing";
 const intlMiddleware = createMiddleware(routing);
 
 const PROTECTED_BANK_SEGMENTS = new Set([
-  "dashboard",
+  "bank",
+  "keno-call",
+  "keno-link",
+  "keno-pause",
   "transfer",
-  "call-guardian",
-  "link-checker",
-  "coach",
+  "ask",
   "academy",
   "reports",
 ]);
+
+const LEGACY_REDIRECTS: Record<string, string> = {
+  shield: "keno-link",
+  "link-checker": "keno-link",
+  "call-guardian": "keno-call",
+  coach: "ask",
+  dashboard: "bank",
+};
 
 export function proxy(request: NextRequest): NextResponse {
   const { pathname } = request.nextUrl;
@@ -22,8 +31,9 @@ export function proxy(request: NextRequest): NextResponse {
     parts.length >= 2 &&
     (parts[0] === "fr" || parts[0] === "en" || parts[0] === "ar")
   ) {
-    if (parts[1] === "shield") {
-      const target = new URL(`/${parts[0]}/link-checker`, request.url);
+    const legacyTarget = LEGACY_REDIRECTS[parts[1] ?? ""];
+    if (legacyTarget) {
+      const target = new URL(`/${parts[0]}/${legacyTarget}`, request.url);
       target.search = request.nextUrl.search;
       return NextResponse.redirect(target, 301);
     }
@@ -36,6 +46,10 @@ export function proxy(request: NextRequest): NextResponse {
         return NextResponse.redirect(loginUrl);
       }
     }
+  } else if (parts.length === 1 && LEGACY_REDIRECTS[parts[0] ?? ""]) {
+    const target = new URL(`/fr/${LEGACY_REDIRECTS[parts[0]!]}`, request.url);
+    target.search = request.nextUrl.search;
+    return NextResponse.redirect(target, 301);
   }
 
   return intlMiddleware(request);

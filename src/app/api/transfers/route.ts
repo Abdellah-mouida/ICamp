@@ -186,7 +186,8 @@ export async function POST(request: Request): Promise<NextResponse> {
       };
     });
 
-    revalidatePath("/[locale]/dashboard", "page");
+    revalidatePath("/[locale]/bank", "page");
+    revalidatePath("/[locale]/keno-pause", "page");
     revalidatePath("/[locale]/transfer", "page");
 
     return NextResponse.json({ ok: true, ...result }, { status: 200 });

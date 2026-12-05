@@ -1,17 +1,19 @@
 import { setRequestLocale } from "next-intl/server";
-import { type ReactElement } from "react";
+import type { ReactElement } from "react";
 import { AiCoach } from "@/components/shield/ai-coach";
 import { getLatestUserAnalysis, requireBankUser } from "@/lib/bank";
 
 export const dynamic = "force-dynamic";
 
-export default async function CoachPage({
-  params,
-  searchParams,
-}: {
+interface AskPageProps {
   params: Promise<{ locale: string }>;
   searchParams: Promise<{ analysisId?: string }>;
-}): Promise<ReactElement> {
+}
+
+export default async function AskPage({
+  params,
+  searchParams,
+}: AskPageProps): Promise<ReactElement> {
   const { locale } = await params;
   setRequestLocale(locale);
   const { analysisId } = await searchParams;

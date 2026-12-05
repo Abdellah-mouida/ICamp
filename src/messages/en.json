@@ -322,28 +322,29 @@
     "report": "Report",
     "stopDesc": "Stop right here. Do not click this link or share any code. A real bank advisor will never rush you like this.",
     "verifyDesc": "Verify directly. Close this message and contact your bank only through its official website or channel.",
-    "reportDesc": "Report the attempt. Log this alert in Vigilance IA to keep a record and help protect other customers.",
+    "reportDesc": "Report the attempt. Log this alert in Keno to keep a record and help protect other customers.",
     "officialLink": "Official bank contact"
   },
   "bank": {
     "nav": {
-      "dashboard": "Dashboard",
+      "dashboard": "Banque Démo",
       "transfer": "Transfer",
-      "shield": "Scam Shield",
-      "coach": "AI Bank Coach",
+      "shield": "Keno Pause",
+      "coach": "Ask Keno",
       "academy": "Academy",
       "reports": "Reports",
       "securityScore": "Security Score",
       "switchPersona": "Switch demo persona",
       "backHome": "Back to landing",
       "logout": "Leave demo bank",
-      "linkChecker": "Mou3ayin Link & QR",
-      "callGuardian": "Call Guardian"
+      "linkChecker": "Keno Link & QR",
+      "callGuardian": "Keno Call",
+      "kenoPause": "Keno Pause"
     },
     "login": {
       "noPasswordBadge": "Instant passwordless demo sign-in",
       "title": "Choose a fictional bank persona",
-      "subtitle": "Explore Banque Démo & Vigilance IA as a university student, a retiree, or an SMB owner. All accounts and balances are 100% fictional.",
+      "subtitle": "Explore Banque Démo & Keno as a university student, a retiree, or an SMB owner. All accounts and balances are 100% fictional.",
       "securityLabel": "Security {score}/100",
       "demoBalance": "Total demo balance",
       "accountsCount": "{count} fictional accounts",
@@ -368,10 +369,10 @@
       }
     },
     "quickShield": {
-      "triggerLabel": "Vigilance IA",
-      "triggerAria": "Open quick Scam Shield analyzer",
-      "title": "Quick Scam Shield check",
-      "subtitle": "Paste a suspicious SMS, email, or message before replying or sending money.",
+      "triggerLabel": "Ask Keno",
+      "triggerAria": "Open quick Keno analyzer",
+      "title": "Quick Keno Check",
+      "subtitle": "Paste a suspicious SMS, email, or link before replying or sending money.",
       "inputLabel": "Suspicious message to check",
       "placeholder": "Paste the message here (e.g., OTP request, parcel fee link, or urgent IBAN change)...",
       "analyzeButton": "Analyze now",
@@ -388,7 +389,7 @@
       "flipCard": "Flip",
       "cardHolder": "Cardholder",
       "cardBackWarning": "Never share your PIN, CVV, or SMS verification codes with anyone, including someone claiming to be bank staff.",
-      "cardFooterNote": "100% fictional card for the Vigilance IA demonstration.",
+      "cardFooterNote": "100% fictional card for the Keno demonstration.",
       "securityScoreTitle": "Security Score",
       "scoreLevels": {
         "strong": "Strong vigilance",
@@ -408,17 +409,17 @@
       "loadError": "Could not load your demo bank workspace.",
       "quickActions": {
         "transfer": "Make a transfer",
-        "transferDesc": "Protected by Transaction Guard + step-up",
-        "shield": "Analyze a message",
-        "shieldDesc": "SMS, call, link, or screenshot",
-        "coach": "AI Bank Coach",
-        "coachDesc": "Adaptive guidance + double check",
+        "transferDesc": "Protected by Keno Pause + step-up",
+        "shield": "Keno Pause",
+        "shieldDesc": "Test the pre-transfer smart pause",
+        "coach": "Ask Keno",
+        "coachDesc": "Calm persona-aware guidance",
         "academy": "Academy training",
-        "academyDesc": "12 anti-scam scenarios",
-        "linkChecker": "Mou3ayin Link & QR",
-        "linkCheckerDesc": "Inspect a link or QR before opening",
-        "callGuardian": "Call Guardian",
-        "callGuardianDesc": "Spot OTP code requests in real time"
+        "academyDesc": "Call, link, QR & transfer scenarios",
+        "linkChecker": "Keno Link & QR",
+        "linkCheckerDesc": "Inspect a link or QR without opening",
+        "callGuardian": "Keno Call",
+        "callGuardianDesc": "Spot OTP code requests during a call"
       },
       "categories": {
         "food": "Food",
@@ -440,10 +441,14 @@
       },
       "deviceTrustedBadge": "Trusted device",
       "deviceUnverifiedBadge": "Unverified device",
-      "recentAlertsTitle": "Recent Vigilance IA alerts"
+      "recentAlertsTitle": "Recent Keno decisions & alerts",
+      "kenoProtectsTitle": "Keno protects your bank",
+      "kenoProtectsSubtitle": "The 3 pause moments right before the decision",
+      "resetDemoButton": "Reset demo",
+      "resetDemoSuccess": "Demo session reset."
     },
     "transfer": {
-      "title": "Protected transfer · Transaction Guard",
+      "title": "Protected transfer · Keno Pause",
       "subtitle": "Every transfer passes through a scam-reflex check before it is confirmed.",
       "loadError": "Could not load your demo accounts.",
       "steps": {
@@ -464,7 +469,7 @@
       "sourceAccountLabel": "Account to debit",
       "amountLabel": "Amount in MAD",
       "step3Title": "Transfer reason and context",
-      "step3Subtitle": "Help Transaction Guard spot outside pressure before funds leave.",
+      "step3Subtitle": "Help Keno Pause detect any external pressure before confirmation.",
       "reasonLabel": "Reason / note (optional)",
       "reasonPlaceholder": "e.g., Monthly rent, supplier invoice, online purchase...",
       "contextTitle": "Do any of these apply right now?",
@@ -478,9 +483,9 @@
       },
       "nextButton": "Continue",
       "backButton": "Back",
-      "runGuardCta": "Run Transaction Guard",
+      "runGuardCta": "Check with Keno Pause",
       "checkingGuard": "Evaluating risk...",
-      "step4Title": "Transaction Guard verdict",
+      "step4Title": "Keno Pause before sending",
       "editTransfer": "Edit",
       "fallbackNotice": "Instant rule-based evaluation was used while AI is unavailable.",
       "guardScoreLabel": "Transfer risk score",
@@ -516,7 +521,7 @@
         "protectedTitle": "Transfer safely paused",
         "protectedDesc": "No fictional funds left your account. Pausing to verify boosted your Security Score.",
         "reportedTitle": "Attempt blocked and reported",
-        "reportedDesc": "The transfer was cancelled and a scam report was saved to your Vigilance IA log.",
+        "reportedDesc": "The transfer was cancelled and a report was added to your Keno history.",
         "backDashboard": "Back to dashboard",
         "newTransfer": "Start another transfer"
       },
@@ -531,10 +536,45 @@
         "noAccount": "No demo account available.",
         "invalidAmount": "Please enter a valid positive amount.",
         "insufficientFunds": "Insufficient fictional balance in this account.",
-        "guardFailed": "Could not run Transaction Guard.",
+        "guardFailed": "Error while running Keno Pause.",
         "transferFailed": "Could not complete demo transfer.",
         "stepUpBlocked": "Identity verification blocked: the transfer remains protected."
       }
+    },
+    "scenarioDirector": {
+      "badge": "Test mode",
+      "title": "Scenario Director",
+      "subtitle": "Launch a realistic fraud event inside Banque Démo",
+      "resetDemo": "Reset demo",
+      "launchCall": "Incoming suspicious call",
+      "launchSmsQr": "SMS + Pay by QR",
+      "launchPause": "Pressured transfer",
+      "close": "Close",
+      "callTitle": "Incoming call · Unverified number",
+      "callSub": "Mobile prototype simulation · Keno Call",
+      "callAlert": "Never share your secret code",
+      "callHangup": "Hang up",
+      "callReport": "Report",
+      "callOfficial": "Verify via official channel",
+      "smsQrTitle": "SMS received + Pay by QR",
+      "smsQrSub": "Static inspection · Keno Link & QR",
+      "smsSample": "Banque Démo: Your account will be blocked in 24h. Confirm at https://banqve-demo.example/verif",
+      "qrSampleLabel": "Payment QR received",
+      "qrSamplePayload": "https://qr-paiement-demo.test/pay?ref=urgent",
+      "smsBlock": "Do not open & report",
+      "smsVerify": "Check inside official app",
+      "pauseTitle": "Pressured transfer · 4,800 MAD",
+      "pauseSub": "Keno Pause detects: new beneficiary + active call + urgency",
+      "pauseCancel": "Cancel transfer",
+      "pauseVerify": "Verify via official channel",
+      "pauseReport": "Report",
+      "pauseProceed": "Proceed anyway",
+      "pauseCountdown": "Mandatory pause: {seconds}s",
+      "debriefTitle": "Scenario Debrief",
+      "debriefClues": "Clues spotted",
+      "debriefChoice": "Your choice",
+      "debriefReflex": "Right reflex (STOP → VERIFY → REPORT)",
+      "debriefDone": "Got it, close"
     }
   },
   "shieldPage": {
@@ -603,9 +643,9 @@
     "officialChannelButton": "Official channel"
   },
   "coachPage": {
-    "eyebrow": "AI Anti-Scam Coach",
+    "eyebrow": "Ask Keno",
     "title": "Calm guidance & refusal practice",
-    "subtitle": "Ask anything without judgment, or practice turning down a simulated scammer in real time.",
+    "subtitle": "Ask any question with confidence or practice turning down a simulated scammer live.",
     "modes": {
       "coach": "Coach mode",
       "roleplay": "Role-play a scammer"
@@ -617,10 +657,10 @@
     "retryButton": "Retry",
     "clearButton": "Clear chat",
     "emptyCoachTitle": "Your calm second opinion",
-    "emptyCoachDesc": "Describe the SMS, call, or WhatsApp message you received. No blame, just clear steps.",
+    "emptyCoachDesc": "Describe the SMS, call, or WhatsApp message you received. Keno helps you pause without ever judging.",
     "emptyRoleplayTitle": "Safe scammer role-play training",
     "emptyRoleplayDesc": "The AI plays a pushy scammer. Practice saying no and then ask for your feedback score.",
-    "typing": "Coach is typing...",
+    "typing": "Keno is typing...",
     "streamError": "Response interrupted. You can retry.",
     "prompts": {
       "coach1": "Can a bank advisor ever ask for my SMS OTP code?",
@@ -634,7 +674,7 @@
     "inputPlaceholderRoleplay": "Reply to the scammer or type \"end\" for feedback...",
     "stopButton": "Stop",
     "sendButton": "Send",
-    "personaSwitcherTitle": "Adapt Coach to customer profile",
+    "personaSwitcherTitle": "Adapt Keno to persona",
     "personaSwitcherDesc": "Adjusts language level, alert size, and security prompts.",
     "seniorScaleActive": "Senior mode active: larger text (+20%) and high-clarity alerts.",
     "personas": {
@@ -1172,7 +1212,7 @@
     "done": "Continue"
   },
   "callGuardianPage": {
-    "eyebrow": "Call Guardian",
+    "eyebrow": "Keno Call · Simulation",
     "title": "Spot a fake advisor before sharing a code",
     "honestyLine": "Web simulation: browsers cannot intercept real phone calls. Inside the Banque Démo mobile app, audio screening runs privately on-device.",
     "tabs": {
@@ -1182,7 +1222,7 @@
     "scenariosTitle": "Choose a call scenario",
     "verifiedBadge": "Verified by bank",
     "unverifiedBadge": "Unverified number",
-    "phoneTitle": "Call Guardian",
+    "phoneTitle": "Keno Call",
     "play": "Play",
     "pause": "Pause",
     "step": "Next line",
@@ -1206,10 +1246,12 @@
     "customError": "Unable to analyze transcript.",
     "fallbackNotice": "Local heuristic analysis used (AI unavailable).",
     "customEmptyTitle": "Ready to inspect a call script",
-    "customEmptyDesc": "Paste a suspicious call transcript to spot OTP requests and social engineering."
+    "customEmptyDesc": "Paste a suspicious call transcript to spot OTP requests and social engineering.",
+    "overlayTitle": "Never share your secret code",
+    "overlaySubtitle": "Your bank will never ask for your confidential code. Hang up and verify through the official channel."
   },
   "linkCheckerPage": {
-    "eyebrow": "Mou3ayin Link & QR",
+    "eyebrow": "Keno Link & QR",
     "title": "Check a link or QR code before opening",
     "subtitle": "100% static inspection (domain, lookalikes, redirects, QR payload) without opening the target page.",
     "neverOpensBadge": "We never open the link",
@@ -1248,7 +1290,7 @@
     "reportButton": "Report",
     "reportSuccess": "Report saved.",
     "reportError": "Failed to save report.",
-    "askCoachButton": "Ask Coach",
+    "askCoachButton": "Ask Keno",
     "copyButton": "Copy summary",
     "copiedSuccess": "Summary copied to clipboard."
   },
@@ -1418,5 +1460,48 @@
       "Instant educational debrief after every scenario",
       "100% fictional data, 1-click reset"
     ]
+  },
+  "kenoPausePage": {
+    "eyebrow": "Keno Pause · Human-in-the-loop",
+    "title": "The smart pause before a sensitive transfer",
+    "subtitle": "Keno never blocks silently: when pressure or unusual signals appear, an adaptive pause gives you back control.",
+    "presetsTitle": "Try a quick preset",
+    "presets": {
+      "safe": "Routine transfer (350 MAD)",
+      "suspicious": "New beneficiary + unusual amount",
+      "dangerous": "Active call + rush + secrecy + code"
+    },
+    "amountLabel": "Transfer amount (MAD)",
+    "beneficiaryLabel": "Beneficiary (fictional)",
+    "triggersTitle": "Detected or declared pressure signals",
+    "triggers": {
+      "newBeneficiary": "New beneficiary",
+      "unusualAmount": "Unusual amount",
+      "unusualHour": "Unusual late-night hour",
+      "someoneCalledMe": "Call in progress during transfer",
+      "newDevice": "Simulate a new device",
+      "toldToHurry": "Told to hurry up",
+      "askedToKeepSecret": "Asked to keep it secret",
+      "askedForCode": "Asked for a verification code"
+    },
+    "triggerButton": "Trigger Keno Pause",
+    "analyzing": "Evaluating with Keno...",
+    "reflectionTitle": "Questions to ask during your pause",
+    "reflectionQuestions": [
+      "Do you personally know this beneficiary?",
+      "Is someone on the phone pushing you to confirm fast?",
+      "Did you verify via the official app or usual trusted number?"
+    ],
+    "actions": {
+      "cancel": "Cancel",
+      "verify": "Verify via official channel",
+      "report": "Report",
+      "proceed": "Continue",
+      "proceedWait": "Continue ({seconds}s)",
+      "stepUp": "Simulated double check (Face ID + Fingerprint)"
+    },
+    "outcomeTitle": "Decision logged (Human-in-the-loop)",
+    "outcomeDesc": "Decision: {decision} · Reflection time: {ms} ms.",
+    "resetButton": "Test another pause"
   }
 }
