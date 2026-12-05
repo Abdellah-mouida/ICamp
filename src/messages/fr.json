@@ -1,16 +1,18 @@
 {
   "brand": {
-    "name": "Vigilance IA",
-    "demoBadge": "Démo – données fictives",
-    "tagline": "Un doute ? Vérifiez avant d'agir."
+    "name": "Keno",
+    "demoBadge": "Démo, données fictives",
+    "tagline": "La pause qui vous protège.",
+    "secondaryTagline": "Un doute ? Vérifiez avant d’agir."
   },
   "nav": {
     "problem": "Le risque",
-    "modules": "3 modules",
+    "criticalMoment": "Moment critique",
+    "modules": "3 moments Keno",
     "demo": "Mini-démo",
     "projet": "Le projet",
     "team": "Équipe 15",
-    "tryDemo": "Lancer la démo",
+    "tryDemo": "Essayer la banque virtuelle",
     "juryMode": "Mode jury",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
@@ -19,40 +21,45 @@
   },
   "hero": {
     "eyebrow": "Innovation Camp · INJAZ Maroc & Fondation Attijariwafa bank · Équipe 15",
-    "headlineLead": "Vigilance IA :",
-    "headlineAccent": "Vérifiez",
-    "headlineTail": "avant d'agir.",
-    "subheadline": "Un assistant IA intégré à votre banque mobile pour repérer les faux SMS, appels piégés et liens suspects avant le clic.",
+    "headlineLead": "Faites une",
+    "headlineAccent": "pause",
+    "headlineTail": "avant d’agir.",
+    "subheadline": "Keno intervient à l’instant critique quand l’urgence, la peur ou la confiance vous poussent à cliquer ou transférer — puis vous choisissez.",
     "primaryCta": "Lancer la démo",
     "secondaryCta": "Mode jury",
     "projectCta": "Découvrir le projet",
-    "phoneHeader": "Banque Démo · Bouclier actif",
-    "phoneShieldTitle": "Protection temps réel",
-    "phoneShieldSubtitle": "Aucun signal suspect détecté",
-    "phoneTrafficLabel": "Feu de vigilance",
+    "phoneHeader": "Banque Démo · Keno actif",
+    "phoneShieldTitle": "Keno Pause activée",
+    "phoneShieldSubtitle": "Virement de 2 800 MAD vers un nouveau bénéficiaire",
+    "phoneTrafficLabel": "Signal de vigilance",
+    "chips": {
+      "call": "Keno Call",
+      "link": "Keno Link & QR",
+      "pause": "Keno Pause"
+    },
     "phoneModules": {
-      "call": "Gardien de l'appel",
-      "coach": "AI Coach Bancaire",
-      "link": "Mou3ayin Lien & QR"
+      "call": "Keno Call",
+      "link": "Keno Link & QR",
+      "pause": "Keno Pause"
     }
   },
   "problem": {
     "eyebrow": "Le problème",
-    "titleLead": "Trois pièges qui exploitent",
-    "titleAccent": "l'urgence",
-    "subtitle": "Les fraudeurs imitent la banque pour vous faire agir avant de réfléchir.",
+    "titleLead": "Trois leviers qui provoquent",
+    "titleAccent": "l’erreur",
+    "subtitle": "Les fraudeurs ne piratent pas toujours votre téléphone : ils exploitent l’émotion pour court-circuiter votre réflexion.",
     "cards": {
-      "sms": {
-        "title": "Faux SMS bancaire",
-        "desc": "Un message alarmant imite votre banque avec un lien piégé."
+      "urgency": {
+        "title": "Urgence",
+        "desc": "« Compte bloqué dans 24h », « virement en cours » : la pression du temps empêche de vérifier."
       },
-      "otp": {
-        "title": "Demande de code OTP",
-        "desc": "Un prétexte urgent pour vous faire lire votre code confidentiel."
+      "fear": {
+        "title": "Peur",
+        "desc": "Menace d’amende, de suspension de carte ou de débit immédiat pour déclencher la panique."
       },
-      "advisor": {
-        "title": "Faux conseiller",
-        "desc": "Un appel rassurant qui pousse à valider un virement piégé."
+      "trust": {
+        "title": "Confiance",
+        "desc": "Usurpation d’un conseiller bancaire, d’un proche ou d’un service officiel pour rassurer avant de piéger."
       }
     }
   },
@@ -220,11 +227,11 @@
   },
   "team": {
     "eyebrow": "Équipe 15",
-    "titleLead": "L'équipe derrière",
-    "titleAccent": "Vigilance IA",
+    "titleLead": "L’équipe derrière",
+    "titleAccent": "Keno",
     "subtitle": "Des étudiants mobilisés au Innovation Camp pour protéger les clients face aux arnaques.",
-    "emptyTitle": "L'Équipe 15 se prépare…",
-    "emptyDesc": "Les membres ajoutés depuis l'espace d'administration apparaîtront ici.",
+    "emptyTitle": "L’Équipe 15 se prépare…",
+    "emptyDesc": "Les membres ajoutés depuis l’espace d’administration apparaîtront ici.",
     "linkedinLabel": "LinkedIn de {name}",
     "githubLabel": "GitHub de {name}"
   },
@@ -235,12 +242,12 @@
   },
   "footer": {
     "builtBy": "Innovation Camp · Team 15",
-    "disclaimer": "Démo – données fictives. Banque Démo est une simulation pédagogique ; ne saisissez jamais de vraies données bancaires.",
+    "disclaimer": "Démo, données fictives. Banque Démo est une simulation pédagogique ; ne saisissez jamais de vraies données bancaires.",
     "links": {
       "projet": "Le projet",
       "demo": "Démo",
       "jury": "Mode jury",
-      "manageTeam": "Gérer l'équipe"
+      "manageTeam": "Gérer l’équipe"
     }
   },
   "teamManage": {
@@ -783,34 +790,34 @@
     "simulationLabel": "Simulation"
   },
   "modules": {
-    "eyebrow": "Notre solution",
-    "titleLead": "Un assistant IA,",
-    "titleAccent": "trois",
-    "titleTail": "boucliers complémentaires.",
-    "subtitle": "Recevoir → Analyser → Conseiller, directement dans l'application mobile.",
+    "eyebrow": "Les 3 moments Keno",
+    "titleLead": "Trois points d’appui,",
+    "titleAccent": "juste avant",
+    "titleTail": "la décision.",
+    "subtitle": "Recevoir → Analyser → Conseiller : Keno s’intègre dans l’app bancaire là où la fraude frappe.",
     "simulationTag": "Simulation",
     "openModule": "Tester ce module",
     "items": {
       "call": {
-        "title": "Gardien de l'appel",
-        "tag": "Simulation d'appel",
-        "desc": "Repère les demandes de code OTP ou de virement urgent et affiche une alerte claire à l'écran.",
+        "title": "Keno Call",
+        "tag": "Simulation d’appel",
+        "desc": "Détecte les demandes de code OTP, d’accès à distance ou de virement urgent pendant un appel suspect.",
         "phoneLine": "« Lisez-moi le code reçu par SMS… »",
         "phoneAlert": "Alerte : Ne communiquez jamais votre code"
       },
-      "coach": {
-        "title": "AI Coach Bancaire",
-        "tag": "Adapté au profil",
-        "desc": "Guide chaque profil et déclenche une double vérification Face ID + Digital Fingerprint.",
-        "phoneLine": "Vérification requise · Nouvel appareil",
-        "phoneAlert": "Face ID + Empreinte appareil simulés"
-      },
       "link": {
-        "title": "Mou3ayin Lien & QR",
+        "title": "Keno Link & QR",
         "tag": "Analyse statique",
-        "desc": "Inspecte tout lien ou QR code avant ouverture, avec un verdict Vert, Orange ou Rouge.",
+        "desc": "Inspecte tout lien ou QR code sans jamais l’ouvrir : Vert = aucun signal, Orange = suspect, Rouge = dangereux.",
         "phoneLine": "https://banqve-demo.example/verif",
         "phoneAlert": "Rouge : Lien dangereux, ne cliquez pas !"
+      },
+      "pause": {
+        "title": "Keno Pause",
+        "tag": "Pause pré-virement",
+        "desc": "Déclenche une pause graduée avant un virement risqué (nouveau bénéficiaire, pression, appel en cours), puis vous choisissez.",
+        "phoneLine": "2 800 MAD · Nouveau bénéficiaire",
+        "phoneAlert": "Pause active · Prenez le temps de vérifier"
       }
     }
   },
@@ -837,7 +844,7 @@
   "projet": {
     "eyebrow": "Dossier Innovation Camp · Équipe 15",
     "titleLead": "Comprendre le projet",
-    "titleAccent": "Vigilance IA",
+    "titleAccent": "Keno",
     "subtitle": "Aider chaque client à reconnaître une tentative d'arnaque et à adopter le bon réflexe avant d'agir.",
     "launchDemo": "Lancer la démo",
     "launchJury": "Mode jury",
@@ -915,7 +922,7 @@
       "steps": [
         {
           "title": "1. Ce qui alerte",
-          "desc": "Vigilance IA détecte l'urgence, un lien sosie ou une demande de code avant toute action."
+          "desc": "Keno détecte l'urgence, un lien sosie ou une demande de code avant toute action."
         },
         {
           "title": "2. Ce que le client comprend",
@@ -930,14 +937,14 @@
     "beforeAfterSection": {
       "eyebrow": "05 · Impact",
       "titleLead": "Avant et après",
-      "titleAccent": "Vigilance IA",
+      "titleAccent": "Keno",
       "beforeTitle": "Client seul face au doute",
       "beforeItems": [
         "Panique face à la menace de blocage",
         "Clique sur le lien ou dicte le code OTP",
         "Découvre la perte financière trop tard"
       ],
-      "afterTitle": "Client accompagné par Vigilance IA",
+      "afterTitle": "Client accompagné par Keno",
       "afterItems": [
         "Pause immédiate guidée par le feu Rouge",
         "Indices clairs et double vérification simulée",
@@ -1349,5 +1356,67 @@
         "demoBtn": "Tester les modules"
       }
     }
+  },
+  "criticalMoment": {
+    "eyebrow": "Le moment critique",
+    "titleLead": "Quand la pression monte,",
+    "titleAccent": "le point jaune suspend l’action",
+    "subtitle": "Entre le message reçu et le clic irréversible, quelques secondes suffisent pour reprendre le contrôle.",
+    "replay": "Rejouer la scène",
+    "beats": [
+      {
+        "label": "01 · Pression",
+        "title": "Un appel pressant ou un SMS alarmant",
+        "detail": "« Vite, confirmez le code reçu sinon votre compte est bloqué ! »"
+      },
+      {
+        "label": "02 · Hésitation",
+        "title": "Le doigt s’approche de Valider",
+        "detail": "L’émotion prend le dessus sur l’analyse rationnelle."
+      },
+      {
+        "label": "03 · La pause Keno",
+        "title": "Le point jaune apparaît avant la décision",
+        "detail": "Keno calme le rythme, montre les indices et vous rend la main."
+      }
+    ],
+    "pauseTitle": "Faites une pause. L’urgence est le signal.",
+    "pauseBody": "Une vraie banque ne vous demandera jamais de valider un code ou un virement dans la précipitation."
+  },
+  "humanLoop": {
+    "eyebrow": "Human-in-the-loop",
+    "titleLead": "Keno alerte,",
+    "titleAccent": "vous décidez",
+    "subtitle": "L’IA ne bloque jamais silencieusement à votre place : elle crée l’espace de recul et vous garde aux commandes.",
+    "steps": [
+      {
+        "badge": "01 · Signal",
+        "title": "Risque détecté",
+        "desc": "Lien sosie, appel pressant ou virement inhabituel repéré instantanément."
+      },
+      {
+        "badge": "02 · Pause",
+        "title": "Keno suspend l’élan",
+        "desc": "Le point jaune s’ouvre, les indices apparaissent en français simple."
+      },
+      {
+        "badge": "03 · Choix humain",
+        "title": "Vous gardez le dernier mot",
+        "desc": "Annuler, vérifier par le canal officiel, signaler ou confirmer en connaissance de cause."
+      }
+    ]
+  },
+  "bankTeaser": {
+    "eyebrow": "Banque Démo · Environnement de test",
+    "titleLead": "Testez Keno à l’intérieur d’une",
+    "titleAccent": "banque virtuelle",
+    "subtitle": "Explorez Banque Démo avec 3 profils fictifs (Senior, Étudiant, Entrepreneur) et un Mode test (Scenario Director) qui déclenche faux appels, SMS piégés, paiements QR et virements sous pression.",
+    "cta": "Essayer la banque virtuelle",
+    "secondaryCta": "Choisir un profil",
+    "features": [
+      "Mode test : faux appel, SMS, QR & virement sous pression",
+      "Debrief immédiat après chaque scénario",
+      "Données 100 % fictives, réinitialisables en 1 clic"
+    ]
   }
 }

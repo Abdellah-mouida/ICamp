@@ -23,6 +23,8 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Fragment, type ReactElement, useState } from "react";
+import { AuroraBackground } from "@/components/shared/aurora-background";
+import { GradientText } from "@/components/shared/gradient-text";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { BeforeAfterSplit } from "@/components/shared/before-after-split";
 import { CanvasGrid, type CanvasBlock } from "@/components/shared/canvas-grid";
@@ -151,27 +153,28 @@ export function ProjetView(): ReactElement {
 
   return (
     <div className="bg-bg text-text">
-      <section className="border-b border-border bg-surface py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Badge
-              variant="outline"
-              className="border-border bg-card text-xs font-semibold text-muted"
-            >
-              {t("eyebrow")}
-            </Badge>
-            <Badge
-              variant="outline"
-              className="border-brand-teal/30 bg-brand-teal-soft text-xs font-semibold text-brand-teal"
-            >
-              {tBrand("demoBadge")}
-            </Badge>
-          </div>
+      <AuroraBackground className="border-b border-border py-14 sm:py-20">
+        <section>
+          <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Badge
+                variant="outline"
+                className="keno-glass border-border text-xs font-semibold text-muted"
+              >
+                {t("eyebrow")}
+              </Badge>
+              <Badge
+                variant="outline"
+                className="border-brand/35 bg-brand-soft text-xs font-semibold text-brand"
+              >
+                {tBrand("demoBadge")}
+              </Badge>
+            </div>
 
-          <h1 className="max-w-3xl font-heading text-4xl font-extrabold tracking-tight text-text sm:text-5xl">
-            {t("titleLead")}{" "}
-            <span className="text-brand">{t("titleAccent")}</span>
-          </h1>
+            <h1 className="max-w-3xl font-heading text-4xl font-extrabold tracking-tight text-text sm:text-5xl">
+              {t("titleLead")}{" "}
+              <GradientText>{t("titleAccent")}</GradientText>
+            </h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             {t("subtitle")}
           </p>
@@ -221,8 +224,9 @@ export function ProjetView(): ReactElement {
               </a>
             ))}
           </nav>
-        </div>
-      </section>
+          </div>
+        </section>
+      </AuroraBackground>
 
       <section id="projet-problem" className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
@@ -245,10 +249,10 @@ export function ProjetView(): ReactElement {
           </Reveal>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {(["sms", "otp", "advisor"] as const).map((k) => (
+            {(["urgency", "fear", "trust"] as const).map((k) => (
               <Card
                 key={k}
-                className="rounded-2xl border-border bg-card shadow-sm"
+                className="keno-glass rounded-2xl border-border shadow-sm"
               >
                 <CardHeader>
                   <CardTitle className="font-heading text-lg font-bold text-text">
@@ -404,7 +408,7 @@ export function ProjetView(): ReactElement {
               badge: t("nav.beforeAfter"),
               title: t("beforeAfterSection.beforeTitle"),
               points: beforeItems,
-              outcome: tProblem("cards.otp.title"),
+              outcome: tProblem("cards.urgency.title"),
             }}
             after={{
               badge: tBrand("name"),

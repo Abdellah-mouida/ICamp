@@ -240,9 +240,9 @@ export function LiveDemoSection(): ReactElement {
           </div>
 
           <div className="space-y-5 lg:col-span-7">
-            <Card className="rounded-2xl border-border bg-card shadow-sm">
+            <Card className="keno-glass rounded-2xl border-border shadow-sm">
               <CardContent className="space-y-4 p-6">
-                <div className="flex items-start gap-2.5 rounded-xl border border-brand-teal/30 bg-brand-teal-soft p-3 text-xs text-brand-teal">
+                <div className="flex items-start gap-2.5 rounded-xl border border-brand/30 bg-brand-soft p-3 text-xs text-brand">
                   <Info
                     className="mt-0.5 size-4 shrink-0"
                     strokeWidth={1.75}
@@ -335,7 +335,7 @@ export function LiveDemoSection(): ReactElement {
                 )}
 
                 {result.maskedItems.length > 0 && (
-                  <p className="rounded-xl border border-brand-teal/30 bg-brand-teal-soft p-2.5 text-xs text-brand-teal">
+                  <p className="rounded-xl border border-brand/30 bg-brand-soft p-2.5 text-xs text-brand">
                     {t("redactedNotice")} {result.maskedItems.join(", ")}
                   </p>
                 )}

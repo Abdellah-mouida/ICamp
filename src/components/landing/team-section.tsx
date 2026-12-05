@@ -84,7 +84,7 @@ export function TeamSection({ members }: TeamSectionProps): ReactElement {
           <Reveal className="mt-10">
             <Card className="rounded-2xl border-dashed border-border bg-card/60">
               <CardContent className="flex flex-col items-center justify-center gap-3 py-14 text-center">
-                <span className="flex size-12 items-center justify-center rounded-full bg-teal-soft text-teal">
+                <span className="flex size-12 items-center justify-center rounded-full bg-brand-soft text-brand">
                   <Users
                     className="size-6"
                     strokeWidth={1.75}

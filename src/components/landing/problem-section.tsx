@@ -1,40 +1,43 @@
 "use client";
 
-import { KeyRound, MessageSquareWarning, PhoneCall } from "lucide-react";
+import { Clock3, HeartHandshake, ShieldAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactElement } from "react";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { SpotlightCard } from "@/components/shared/glass-card";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export function ProblemSection(): ReactElement {
   const t = useTranslations("problem");
 
   const cards = [
     {
-      key: "sms",
-      icon: MessageSquareWarning,
+      key: "urgency",
+      icon: Clock3,
       tone: "border-suspicious/35 bg-suspicious-soft text-suspicious",
+      spotlight: "yellow",
     },
     {
-      key: "otp",
-      icon: KeyRound,
-      tone: "border-dangerous/30 bg-dangerous-soft text-dangerous",
+      key: "fear",
+      icon: ShieldAlert,
+      tone: "border-dangerous/35 bg-dangerous-soft text-dangerous",
+      spotlight: "blue",
     },
     {
-      key: "advisor",
-      icon: PhoneCall,
-      tone: "border-dangerous/30 bg-dangerous-soft text-dangerous",
+      key: "trust",
+      icon: HeartHandshake,
+      tone: "border-brand/35 bg-brand-soft text-brand",
+      spotlight: "blue",
     },
   ] as const;
 
   return (
-    <section id="problem" className="py-16 sm:py-24 lg:py-28">
+    <section id="problem" className="relative py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl space-y-3">
           <Badge
             variant="outline"
-            className="border-border bg-surface text-xs font-semibold text-muted"
+            className="keno-glass border-border text-xs font-semibold text-muted"
           >
             {t("eyebrow")}
           </Badge>
@@ -50,8 +53,11 @@ export function ProblemSection(): ReactElement {
             const Icon = item.icon;
             return (
               <RevealItem key={item.key}>
-                <Card className="h-full rounded-2xl border-border bg-card shadow-sm transition-shadow duration-300 hover:shadow-md">
-                  <CardHeader className="space-y-3">
+                <SpotlightCard
+                  spotlightColor={item.spotlight}
+                  className="h-full p-6"
+                >
+                  <div className="space-y-4">
                     <span
                       className={`inline-flex size-12 items-center justify-center rounded-xl border ${item.tone}`}
                     >
@@ -61,16 +67,14 @@ export function ProblemSection(): ReactElement {
                         aria-hidden="true"
                       />
                     </span>
-                    <CardTitle className="font-heading text-xl font-bold text-text">
+                    <h3 className="font-heading text-xl font-bold text-text">
                       {t(`cards.${item.key}.title`)}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
+                    </h3>
                     <p className="text-base leading-relaxed text-muted">
                       {t(`cards.${item.key}.desc`)}
                     </p>
-                  </CardContent>
-                </Card>
+                  </div>
+                </SpotlightCard>
               </RevealItem>
             );
           })}

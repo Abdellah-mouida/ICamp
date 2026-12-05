@@ -1,9 +1,10 @@
 "use client";
 
-import { Menu, Shield } from "lucide-react";
+import { Menu } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type ReactElement, useEffect, useState } from "react";
 import { Magnetic } from "@/components/motion/magnetic";
+import { KenoMark } from "@/components/shared/keno-mark";
 import { SponsorLogos } from "@/components/shared/sponsor-logos";
 import { Button } from "@/components/ui/button";
 import { LocaleSwitcher } from "@/components/ui/locale-switcher";
@@ -39,6 +40,11 @@ export function Navbar(): ReactElement {
 
   const links = [
     { href: `${anchorPrefix}#problem`, label: tNav("problem"), external: false },
+    {
+      href: `${anchorPrefix}#critical-moment`,
+      label: tNav("criticalMoment"),
+      external: false,
+    },
     { href: `${anchorPrefix}#modules`, label: tNav("modules"), external: false },
     { href: `${anchorPrefix}#demo`, label: tNav("demo"), external: false },
     { href: "/projet", label: tNav("projet"), external: true },
@@ -48,7 +54,7 @@ export function Navbar(): ReactElement {
   return (
     <header
       className={cn(
-        "glass-surface sticky top-0 z-40 transition-all duration-300",
+        "keno-glass sticky top-0 z-40 border-x-0 border-t-0 transition-all duration-300",
         scrolled ? "shadow-md" : "shadow-none",
       )}
     >
@@ -63,10 +69,8 @@ export function Navbar(): ReactElement {
             href="/"
             className="flex min-h-[44px] items-center gap-2.5 rounded-xl focus-visible:outline-none"
           >
-            <span className="brand-gradient flex size-9 shrink-0 items-center justify-center rounded-xl text-white shadow-sm">
-              <Shield className="size-5" strokeWidth={1.75} aria-hidden="true" />
-            </span>
-            <span className="font-heading text-base font-bold tracking-tight text-text sm:text-lg">
+            <KenoMark size="sm" pulse />
+            <span className="font-heading text-base font-extrabold tracking-tight text-text sm:text-lg">
               {tBrand("name")}
             </span>
           </Link>
@@ -78,7 +82,7 @@ export function Navbar(): ReactElement {
 
         <nav
           aria-label={tNav("primaryNav")}
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center gap-0.5 lg:flex"
         >
           {links.map((item) =>
             item.external ? (
@@ -86,7 +90,7 @@ export function Navbar(): ReactElement {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "inline-flex min-h-[44px] items-center rounded-xl px-3 text-sm font-medium transition-colors",
+                  "inline-flex min-h-[44px] items-center rounded-xl px-2.5 text-sm font-medium transition-colors",
                   pathname === "/projet"
                     ? "bg-brand-soft font-semibold text-brand"
                     : "text-muted hover:text-text",
@@ -98,7 +102,7 @@ export function Navbar(): ReactElement {
               <a
                 key={item.href}
                 href={item.href}
-                className="inline-flex min-h-[44px] items-center rounded-xl px-3 text-sm font-medium text-muted transition-colors hover:text-text"
+                className="inline-flex min-h-[44px] items-center rounded-xl px-2.5 text-sm font-medium text-muted transition-colors hover:text-text"
               >
                 {item.label}
               </a>
@@ -112,7 +116,7 @@ export function Navbar(): ReactElement {
           <Magnetic>
             <Button
               asChild
-              className="brand-gradient min-h-[44px] rounded-xl px-4 font-semibold text-white shadow-sm transition-transform hover:brightness-105"
+              className="brand-gradient min-h-[44px] rounded-xl px-4 font-semibold text-white shadow-brand transition-transform hover:brightness-110"
             >
               <Link href="/demo">{tNav("tryDemo")}</Link>
             </Button>
@@ -135,8 +139,9 @@ export function Navbar(): ReactElement {
             </SheetTrigger>
             <SheetContent side="right" className="w-[85vw] max-w-sm bg-surface">
               <SheetHeader>
-                <SheetTitle className="font-heading text-start text-lg font-bold">
-                  {tBrand("name")}
+                <SheetTitle className="flex items-center gap-2 font-heading text-start text-lg font-bold">
+                  <KenoMark size="xs" />
+                  <span>{tBrand("name")}</span>
                 </SheetTitle>
               </SheetHeader>
               <div className="mt-6 flex flex-col gap-4">

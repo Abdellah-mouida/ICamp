@@ -5,10 +5,21 @@ import { Footer } from "@/components/landing/footer";
 import { HeroSection } from "@/components/landing/hero-section";
 import { Navbar } from "@/components/landing/navbar";
 import { ProblemSection } from "@/components/landing/problem-section";
+import { ScrollDotProgress } from "@/components/shared/scroll-dot-progress";
 import { getTeamMembers } from "@/lib/team";
 
+const CriticalMomentSection = dynamic(() =>
+  import("@/components/landing/critical-moment-section").then(
+    (m) => m.CriticalMomentSection,
+  ),
+);
 const ModulesSection = dynamic(() =>
   import("@/components/landing/modules-section").then((m) => m.ModulesSection),
+);
+const HumanLoopSection = dynamic(() =>
+  import("@/components/landing/human-loop-section").then(
+    (m) => m.HumanLoopSection,
+  ),
 );
 const LiveDemoSection = dynamic(() =>
   import("@/components/landing/live-demo-section").then((m) => m.LiveDemoSection),
@@ -16,6 +27,11 @@ const LiveDemoSection = dynamic(() =>
 const GoldenReflexesSection = dynamic(() =>
   import("@/components/landing/golden-reflexes-section").then(
     (m) => m.GoldenReflexesSection,
+  ),
+);
+const BankTeaserSection = dynamic(() =>
+  import("@/components/landing/bank-teaser-section").then(
+    (m) => m.BankTeaserSection,
   ),
 );
 const TeamSection = dynamic(() =>
@@ -39,13 +55,17 @@ export default async function HomePage({
 
   return (
     <div className="flex min-h-screen flex-col bg-bg text-text">
+      <ScrollDotProgress />
       <Navbar />
       <main id="main-content" className="flex-1">
         <HeroSection />
         <ProblemSection />
+        <CriticalMomentSection />
         <ModulesSection />
+        <HumanLoopSection />
         <LiveDemoSection />
         <GoldenReflexesSection />
+        <BankTeaserSection />
         <TeamSection members={members} />
         <SponsorsSection />
       </main>

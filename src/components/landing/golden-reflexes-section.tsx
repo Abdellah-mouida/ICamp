@@ -4,8 +4,8 @@ import { Building2, LockKeyhole, SearchCheck, ShieldAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactElement } from "react";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { GlassCard } from "@/components/shared/glass-card";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export function GoldenReflexesSection(): ReactElement {
   const t = useTranslations("goldenReflexes");
@@ -17,12 +17,12 @@ export function GoldenReflexesSection(): ReactElement {
   ] as const;
 
   return (
-    <section className="border-y border-border bg-surface py-16 sm:py-24">
+    <section className="border-y border-border bg-surface/65 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl space-y-3">
           <Badge
             variant="outline"
-            className="border-border bg-card text-xs font-semibold text-muted"
+            className="keno-glass border-border text-xs font-semibold text-muted"
           >
             {t("eyebrow")}
           </Badge>
@@ -37,32 +37,28 @@ export function GoldenReflexesSection(): ReactElement {
             const Icon = item.icon;
             return (
               <RevealItem key={item.key}>
-                <Card className="h-full rounded-2xl border-border bg-card shadow-sm">
-                  <CardHeader className="space-y-3">
-                    <span className="inline-flex size-11 items-center justify-center rounded-xl border border-safe/30 bg-safe-soft text-safe">
-                      <Icon
-                        className="size-5"
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                      />
-                    </span>
-                    <CardTitle className="font-heading text-lg font-bold text-text">
-                      {t(`cards.${item.key}.title`)}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-base leading-relaxed text-muted">
-                      {t(`cards.${item.key}.desc`)}
-                    </p>
-                  </CardContent>
-                </Card>
+                <GlassCard className="h-full p-6">
+                  <span className="inline-flex size-11 items-center justify-center rounded-xl border border-safe/30 bg-safe-soft text-safe">
+                    <Icon
+                      className="size-5"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </span>
+                  <h3 className="mt-4 font-heading text-lg font-bold text-text">
+                    {t(`cards.${item.key}.title`)}
+                  </h3>
+                  <p className="mt-2 text-base leading-relaxed text-muted">
+                    {t(`cards.${item.key}.desc`)}
+                  </p>
+                </GlassCard>
               </RevealItem>
             );
           })}
         </RevealGroup>
 
         <Reveal className="mt-8">
-          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dangerous/35 bg-dangerous-soft px-6 py-5 text-center sm:flex-row">
+          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dangerous/40 bg-dangerous-soft px-6 py-5 text-center sm:flex-row">
             <ShieldAlert
               className="size-6 shrink-0 text-dangerous"
               strokeWidth={1.75}
