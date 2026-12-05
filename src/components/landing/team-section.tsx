@@ -64,29 +64,27 @@ export function TeamSection({ members }: TeamSectionProps): ReactElement {
   const t = useTranslations("team");
 
   return (
-    <section
-      id="team"
-      className="border-t border-border bg-surface py-16 sm:py-24 lg:py-32"
-    >
+    <section id="team" className="py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="max-w-3xl space-y-4">
+        <Reveal className="max-w-2xl space-y-3">
           <Badge
             variant="outline"
-            className="border-border bg-card text-xs font-semibold text-muted"
+            className="border-border bg-surface text-xs font-semibold text-muted"
           >
             {t("eyebrow")}
           </Badge>
-          <h2 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">
-            {t("title")}
+          <h2 className="font-heading text-3xl font-bold tracking-tight text-text sm:text-4xl">
+            {t("titleLead")}{" "}
+            <span className="text-brand">{t("titleAccent")}</span>
           </h2>
           <p className="text-base text-muted sm:text-lg">{t("subtitle")}</p>
         </Reveal>
 
         {members.length === 0 ? (
-          <Reveal className="mt-12">
-            <Card className="rounded-xl border-dashed border-border bg-card/60">
+          <Reveal className="mt-10">
+            <Card className="rounded-2xl border-dashed border-border bg-card/60">
               <CardContent className="flex flex-col items-center justify-center gap-3 py-14 text-center">
-                <span className="flex size-12 items-center justify-center rounded-full bg-info-soft text-info">
+                <span className="flex size-12 items-center justify-center rounded-full bg-teal-soft text-teal">
                   <Users
                     className="size-6"
                     strokeWidth={1.75}
@@ -101,11 +99,11 @@ export function TeamSection({ members }: TeamSectionProps): ReactElement {
             </Card>
           </Reveal>
         ) : (
-          <RevealGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <RevealGroup className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {members.map((member) => (
               <RevealItem key={member.id}>
                 <Tilt>
-                  <Card className="h-full rounded-lg border-border bg-card shadow-sm transition-shadow duration-300 hover:shadow-md">
+                  <Card className="h-full rounded-2xl border-border bg-card shadow-sm transition-shadow duration-300 hover:shadow-md">
                     <CardContent className="flex h-full flex-col gap-4 p-6">
                       <div className="flex items-center gap-4">
                         {member.photoUrl ? (
@@ -148,7 +146,7 @@ export function TeamSection({ members }: TeamSectionProps): ReactElement {
                               aria-label={t("linkedinLabel", {
                                 name: member.fullName,
                               })}
-                              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-border bg-surface text-muted transition-colors hover:text-text"
+                              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-border bg-surface text-muted transition-colors hover:text-text"
                             >
                               <LinkedinIcon />
                             </a>
@@ -161,7 +159,7 @@ export function TeamSection({ members }: TeamSectionProps): ReactElement {
                               aria-label={t("githubLabel", {
                                 name: member.fullName,
                               })}
-                              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-border bg-surface text-muted transition-colors hover:text-text"
+                              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-border bg-surface text-muted transition-colors hover:text-text"
                             >
                               <GithubIcon />
                             </a>

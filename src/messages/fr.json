@@ -1,65 +1,59 @@
 {
   "brand": {
-    "name": "Wafa Shield",
-    "demoBadge": "Démo / données fictives",
-    "tagline": "Banque virtuelle protégée par IA — adoptez le bon réflexe avant d'agir."
+    "name": "Vigilance IA",
+    "demoBadge": "Démo – données fictives",
+    "tagline": "Un doute ? Vérifiez avant d'agir."
   },
   "nav": {
     "problem": "Le risque",
-    "solution": "Réflexe",
-    "features": "Bouclier",
-    "demo": "Tester l'IA",
+    "modules": "3 modules",
+    "demo": "Mini-démo",
+    "projet": "Le projet",
     "team": "Équipe 15",
-    "tryDemo": "Essayer la démo",
+    "tryDemo": "Lancer la démo",
+    "juryMode": "Mode jury",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "primaryNav": "Navigation principale",
     "mobileNav": "Navigation mobile"
   },
   "hero": {
-    "eyebrow": "iCamp · IA & Cybersécurité · Équipe 15",
-    "headline": "Arrêtez. Vérifiez. Signalez. Avant d'agir.",
-    "subheadline": "Wafa Shield est une banque virtuelle de démonstration dotée d'un bouclier IA qui repère les tentatives d'arnaque, explique le danger en clair et vous guide vers le bon réflexe.",
-    "primaryCta": "Essayer l'analyse en direct",
-    "secondaryCta": "Voir comment ça marche",
-    "mockTitle": "Analyse en direct · Aperçu",
-    "mockChannel": "SMS suspect détecté",
-    "mockMessage": "URGENT : Votre carte bancaire est bloquée. Validez votre code OTP ici : https://wafa-verif-secure.xyz",
-    "mockFlags": {
-      "urgency": "Fausse urgence",
-      "otp": "Demande de code OTP",
-      "link": "Lien frauduleux"
-    },
-    "mockRiskLabel": "Dangereux",
-    "floatingCardOneTitle": "Protection pré-virement",
-    "floatingCardOneValue": "Blocage avant validation",
-    "floatingCardTwoTitle": "Données masquées",
-    "floatingCardTwoValue": "PII anonymisées avant IA"
+    "eyebrow": "Innovation Camp · INJAZ Maroc & Fondation Attijariwafa bank · Équipe 15",
+    "headlineLead": "Vigilance IA :",
+    "headlineAccent": "Vérifiez",
+    "headlineTail": "avant d'agir.",
+    "subheadline": "Un assistant IA intégré à votre banque mobile pour repérer les faux SMS, appels piégés et liens suspects avant le clic.",
+    "primaryCta": "Lancer la démo",
+    "secondaryCta": "Mode jury",
+    "projectCta": "Découvrir le projet",
+    "phoneHeader": "Banque Démo · Bouclier actif",
+    "phoneShieldTitle": "Protection temps réel",
+    "phoneShieldSubtitle": "Aucun signal suspect détecté",
+    "phoneTrafficLabel": "Feu de vigilance",
+    "phoneModules": {
+      "call": "Gardien de l'appel",
+      "coach": "AI Coach Bancaire",
+      "link": "Mou3ayin Lien & QR"
+    }
   },
   "problem": {
     "eyebrow": "Le problème",
-    "title": "En 90 secondes, une manipulation bien rodée pousse à agir trop vite.",
-    "subtitle": "Les fraudeurs exploitent la peur, l'urgence ou un faux conseiller bancaire pour contourner votre vigilance avant même que vous ne raccrochiez.",
-    "stats": {
-      "speedValue": 90,
-      "speedSuffix": "s",
-      "speedLabel": "Temps moyen d'une attaque par ingénierie sociale",
-      "otpValue": 84,
-      "otpSuffix": "%",
-      "otpLabel": "Des fraudes reposent sur l'urgence et le partage de code",
-      "preventValue": 3,
-      "preventSuffix": " étapes",
-      "preventLabel": "Pour bloquer le piège avant toute perte"
-    },
-    "timeline": {
-      "step1Title": "1. Contact trompeur",
-      "step1Desc": "Un SMS, appel ou message WhatsApp imite votre banque, la livraison ou un proche.",
-      "step2Title": "2. Pression psychologique",
-      "step2Desc": "On vous annonce un blocage immédiat ou un virement suspect pour bloquer votre réflexion.",
-      "step3Title": "3. Demande d'un code ou lien",
-      "step3Desc": "L'interlocuteur réclame un code OTP, vos identifiants ou une validation sur un faux site.",
-      "step4Title": "4. Argent transféré",
-      "step4Desc": "Une fois le code validé ou le virement confirmé, l'argent quitte le compte."
+    "titleLead": "Trois pièges qui exploitent",
+    "titleAccent": "l'urgence",
+    "subtitle": "Les fraudeurs imitent la banque pour vous faire agir avant de réfléchir.",
+    "cards": {
+      "sms": {
+        "title": "Faux SMS bancaire",
+        "desc": "Un message alarmant imite votre banque avec un lien piégé."
+      },
+      "otp": {
+        "title": "Demande de code OTP",
+        "desc": "Un prétexte urgent pour vous faire lire votre code confidentiel."
+      },
+      "advisor": {
+        "title": "Faux conseiller",
+        "desc": "Un appel rassurant qui pousse à valider un virement piégé."
+      }
     }
   },
   "solution": {
@@ -120,40 +114,50 @@
     }
   },
   "demo": {
-    "eyebrow": "Mini-démo en direct",
-    "title": "Testez l'analyse sur un message suspect.",
-    "subtitle": "Propulsé par notre pipeline hybride (anonymisation + heuristiques + Gemini AI). Aucune donnée réelle n'est collectée.",
-    "mockNotice": "Les numéros de carte, RIB/IBAN, téléphones, e-mails et codes OTP sont automatiquement masqués avant toute analyse.",
-    "analyzingButton": "Analyse en cours...",
-    "heuristicsNotice": "Analyse instantanée par règles locales (mode de secours sans IA).",
-    "offlineNotice": "Hors ligne : aperçu local affiché en mode dégradé.",
-    "redactedNotice": "Données sensibles masquées avant envoi :",
-    "whatTheyWantLabel": "Ce que cherche l'expéditeur",
-    "sourceAi": "Moteur hybride IA",
-    "sourceHeuristics": "Règles locales",
-    "inputLabel": "Collez un SMS, un message WhatsApp ou une demande reçue",
-    "inputPlaceholder": "Ex : Urgent, votre compte est bloqué. Confirmez votre code OTP sur...",
-    "analyzeButton": "Analyser le message",
-    "charCount": "{count} / 600",
-    "examplesLabel": "Exemples cliquables :",
+    "eyebrow": "Mini-démo en ligne",
+    "titleLead": "Voyez l'IA analyser un",
+    "titleAccent": "SMS suspect",
+    "subtitle": "Les indices apparaissent un par un avant de déclencher le feu rouge et le réflexe.",
+    "replaySteps": "Rejouer l'animation",
+    "stepIndicator": "Étape {step} / 3",
+    "clues": {
+      "urgency": "Urgence (24h)",
+      "threat": "Menace de blocage",
+      "unofficialLink": "Lien non officiel"
+    },
     "examples": {
       "otp": {
         "label": "Faux conseiller OTP",
-        "text": "Bonjour, je suis votre conseiller bancaire du service fraude. Un virement suspect est en cours. Communiquez-moi votre code OTP SMS immédiatement pour bloquer l'opération."
+        "text": "Banque Démo : Un virement suspect est en cours. Dictez votre code OTP reçu par SMS immédiatement."
       },
       "phishing": {
         "label": "SMS carte bloquée",
-        "text": "URGENT : Votre carte bancaire est suspendue suite à une activité inhabituelle. Réactivez-la sous 24h sur https://wafa-secure-verif.xyz"
+        "text": "Banque Démo : Votre compte sera bloqué dans 24h, cliquez sur le lien pour confirmer : https://banqve-demo.example/verif"
       },
       "safe": {
         "label": "Message légitime",
-        "text": "Info Wafa Shield : Votre relevé mensuel est disponible dans votre espace client habituel. Aucune action ni code requis."
+        "text": "Info Banque Démo : Votre relevé mensuel est disponible dans votre espace client habituel. Aucune action ni code requis."
       }
     },
-    "resultTitle": "Verdict de l'analyse",
+    "inputLabel": "Tester un autre SMS fictif",
+    "inputPlaceholder": "Collez un SMS fictif (.example) pour l'analyser...",
+    "analyzeButton": "Analyser",
+    "analyzingButton": "Analyse...",
+    "examplesLabel": "Exemples fictifs :",
+    "charCount": "{count} / 600",
+    "mockNotice": "Aucun lien n'est ouvert. Les données personnelles sont masquées avant l'analyse.",
+    "heuristicsNotice": "Analyse locale instantanée (mode secours sans IA).",
+    "offlineNotice": "Hors ligne : analyse locale par règles.",
+    "redactedNotice": "Données masquées :",
+    "whatTheyWantLabel": "Objectif probable",
+    "sourceAi": "Hybride IA + règles",
+    "sourceHeuristics": "Règles locales",
+    "resultTitle": "Verdict",
     "scoreLabel": "Score de risque",
+    "redFlagsTitle": "Indices détectés",
+    "noFlags": "Aucun signal d'alerte détecté. Restez vigilant.",
     "riskLevels": {
-      "safe": "Fiable",
+      "safe": "Sécurisé",
       "suspicious": "Suspect",
       "dangerous": "Dangereux"
     },
@@ -164,21 +168,19 @@
       "vishing_fake_advisor": "Faux conseiller bancaire",
       "whatsapp_family_emergency": "Urgence familiale WhatsApp",
       "fake_marketplace": "Faux acheteur / annonce",
-      "investment_crypto": "Promesse d'investissement / crypto",
-      "fake_refund_admin": "Faux remboursement administratif",
-      "urgent_transfer": "Virement ou paiement piégé",
+      "investment_crypto": "Promesse d'investissement",
+      "fake_refund_admin": "Faux remboursement",
+      "urgent_transfer": "Virement piégé",
       "impersonation": "Usurpation d'identité",
       "other": "Situation suspecte",
-      "legitimate": "Aucun indice d'arnaque détecté"
+      "legitimate": "Aucun signal d'alerte détecté"
     },
-    "redFlagsTitle": "Signaux détectés",
-    "noFlags": "Aucun signal critique détecté par les règles rapides. Restez vigilant et ne partagez jamais de code.",
     "redFlags": {
       "urgency": "Pression d'urgence artificielle",
       "otpRequest": "Demande de code secret / OTP",
       "suspiciousLink": "Lien externe suspect",
-      "impersonation": "Prise d'identité d'un organisme ou conseiller",
-      "unusualPayment": "Incitation au virement ou paiement inhabituel"
+      "impersonation": "Usurpation d'identité",
+      "unusualPayment": "Incitation au virement"
     }
   },
   "architecture": {
@@ -218,26 +220,26 @@
   },
   "team": {
     "eyebrow": "Équipe 15",
-    "title": "Les bâtisseurs de Wafa Shield pour iCamp.",
-    "subtitle": "Une équipe pluridisciplinaire mobilisée autour d'un objectif : donner le bon réflexe avant l'erreur irréversible.",
-    "emptyTitle": "L'Équipe 15 s'assemble...",
-    "emptyDesc": "Les profils des membres apparaîtront ici dès leur ajout depuis l'espace de gestion d'équipe.",
-    "linkedinLabel": "Profil LinkedIn de {name}",
-    "githubLabel": "Profil GitHub de {name}"
+    "titleLead": "L'équipe derrière",
+    "titleAccent": "Vigilance IA",
+    "subtitle": "Des étudiants mobilisés au Innovation Camp pour protéger les clients face aux arnaques.",
+    "emptyTitle": "L'Équipe 15 se prépare…",
+    "emptyDesc": "Les membres ajoutés depuis l'espace d'administration apparaîtront ici.",
+    "linkedinLabel": "LinkedIn de {name}",
+    "githubLabel": "GitHub de {name}"
   },
   "sponsors": {
-    "eyebrow": "Partenaires & Challenge",
-    "title": "Réalisé dans le cadre d'iCamp",
-    "thanks": "Merci à la Fondation Attijariwafa bank, à INJAZ Al-Maghrib et aux organisateurs d'iCamp pour leur accompagnement sur le challenge IA & Cybersécurité."
+    "eyebrow": "Partenaires",
+    "title": "Innovation Camp · Partenaires officiels",
+    "thanks": "Merci à la Fondation Attijariwafa bank, INJAZ Maroc et Innovation Camp pour ce challenge."
   },
   "footer": {
-    "builtBy": "Construit avec ♥ par l'Équipe 15 pour iCamp",
-    "disclaimer": "Banque de démonstration virtuelle — tous les comptes, soldes, bénéficiaires et opérations sont entièrement fictifs. Ne saisissez jamais de vraies données bancaires.",
+    "builtBy": "Innovation Camp · Team 15",
+    "disclaimer": "Démo – données fictives. Banque Démo est une simulation pédagogique ; ne saisissez jamais de vraies données bancaires.",
     "links": {
-      "problem": "Le risque",
-      "solution": "Réflexe",
-      "demo": "Tester l'IA",
-      "team": "Équipe 15",
+      "projet": "Le projet",
+      "demo": "Démo",
+      "jury": "Mode jury",
       "manageTeam": "Gérer l'équipe"
     }
   },
@@ -724,5 +726,274 @@
     "aiLimit": "L'IA apporte une aide à la vigilance ; elle ne garantit pas qu'un message est sûr.",
     "neverAskCode": "La banque ne vous demandera jamais votre code confidentiel.",
     "simulationLabel": "Simulation"
+  },
+  "modules": {
+    "eyebrow": "Notre solution",
+    "titleLead": "Un assistant IA,",
+    "titleAccent": "trois",
+    "titleTail": "boucliers complémentaires.",
+    "subtitle": "Recevoir → Analyser → Conseiller, directement dans l'application mobile.",
+    "simulationTag": "Simulation",
+    "openModule": "Tester ce module",
+    "items": {
+      "call": {
+        "title": "Gardien de l'appel",
+        "tag": "Simulation d'appel",
+        "desc": "Repère les demandes de code OTP ou de virement urgent et affiche une alerte claire à l'écran.",
+        "phoneLine": "« Lisez-moi le code reçu par SMS… »",
+        "phoneAlert": "Alerte : Ne communiquez jamais votre code"
+      },
+      "coach": {
+        "title": "AI Coach Bancaire",
+        "tag": "Adapté au profil",
+        "desc": "Guide chaque profil et déclenche une double vérification Face ID + Digital Fingerprint.",
+        "phoneLine": "Vérification requise · Nouvel appareil",
+        "phoneAlert": "Face ID + Empreinte appareil simulés"
+      },
+      "link": {
+        "title": "Mou3ayin Lien & QR",
+        "tag": "Analyse statique",
+        "desc": "Inspecte tout lien ou QR code avant ouverture, avec un verdict Vert, Orange ou Rouge.",
+        "phoneLine": "https://banqve-demo.example/verif",
+        "phoneAlert": "Rouge : Lien dangereux, ne cliquez pas !"
+      }
+    }
+  },
+  "goldenReflexes": {
+    "eyebrow": "Les 3 réflexes d'or",
+    "titleLead": "Toujours le même réflexe :",
+    "titleAccent": "STOP · VÉRIFIER · SIGNALER",
+    "cards": {
+      "origin": {
+        "title": "1. Vérifier l'origine",
+        "desc": "Ne faites pas confiance au nom affiché ou à un lien reçu par SMS."
+      },
+      "protect": {
+        "title": "2. Protéger mes informations",
+        "desc": "Gardez vos codes OTP, PIN et identifiants strictement confidentiels."
+      },
+      "official": {
+        "title": "3. Contacter la banque officiellement",
+        "desc": "Ouvrez vous-même votre application ou les canaux officiels."
+      }
+    },
+    "banner": "La banque ne vous demandera jamais votre code confidentiel."
+  },
+  "projet": {
+    "eyebrow": "Dossier Innovation Camp · Équipe 15",
+    "titleLead": "Comprendre le projet",
+    "titleAccent": "Vigilance IA",
+    "subtitle": "Aider chaque client à reconnaître une tentative d'arnaque et à adopter le bon réflexe avant d'agir.",
+    "launchDemo": "Lancer la démo",
+    "launchJury": "Mode jury",
+    "nav": {
+      "problem": "Problème",
+      "personas": "Personas",
+      "situations": "Situations",
+      "journey": "Parcours",
+      "beforeAfter": "Avant / Après",
+      "limits": "Limites",
+      "canvas": "Business Model",
+      "architecture": "Architecture",
+      "faq": "Questions jury"
+    },
+    "problemSection": {
+      "eyebrow": "01 · Constat",
+      "titleLead": "Pourquoi les clients tombent dans",
+      "titleAccent": "le piège",
+      "subtitle": "Les escrocs déclenchent la peur ou l'urgence pour court-circuiter l'esprit critique."
+    },
+    "personasSection": {
+      "eyebrow": "02 · Nos 3 personas",
+      "titleLead": "Une protection adaptée à",
+      "titleAccent": "chaque profil",
+      "items": [
+        {
+          "name": "Hassan, 68 ans",
+          "role": "Retraité · Débutant numérique",
+          "badge": "Profil Senior",
+          "tone": "senior",
+          "story": "Utilise surtout WhatsApp et les appels. Les alertes doivent être grandes, calmes et sans jargon. Un faux appel de conseiller est son risque principal."
+        },
+        {
+          "name": "Nadia, 21 ans",
+          "role": "Étudiante · Intermédiaire",
+          "badge": "Profil Étudiant",
+          "tone": "student",
+          "story": "Achète en ligne et reçoit souvent des suivis de colis. Un faux SMS de frais de livraison ou de carte bloquée peut la tromper."
+        },
+        {
+          "name": "Karim, 39 ans",
+          "role": "Gérant de PME · Avancé",
+          "badge": "Profil Entrepreneur",
+          "tone": "entrepreneur",
+          "story": "Valide plusieurs virements fournisseurs par semaine. Un changement de RIB urgent ou un lien piégé met sa trésorerie en danger."
+        }
+      ]
+    },
+    "situationsSection": {
+      "eyebrow": "03 · 3 situations concrètes",
+      "titleLead": "Ce que reçoit le client",
+      "titleAccent": "avant l'erreur",
+      "items": [
+        {
+          "badge": "Situation 1 · Lien piégé",
+          "title": "Faux SMS avec lien",
+          "sample": "« Banque Démo : Votre carte sera suspendue sous 24h. Confirmez sur https://banqve-demo.example/debloquer »"
+        },
+        {
+          "badge": "Situation 2 · Vol de code",
+          "title": "Demande de code OTP",
+          "sample": "« Code 482910 reçu : communiquez ce code pour annuler l'opération suspecte. »"
+        },
+        {
+          "badge": "Situation 3 · Usurpation",
+          "title": "Appel d'un faux conseiller",
+          "sample": "« Service fraude Banque Démo : restez en ligne et validez le virement vers le compte sécurisé. »"
+        }
+      ]
+    },
+    "ideaSection": {
+      "eyebrow": "04 · Notre idée & Parcours client",
+      "titleLead": "Recevoir → Analyser →",
+      "titleAccent": "Conseiller",
+      "steps": [
+        {
+          "title": "1. Ce qui alerte",
+          "desc": "Vigilance IA détecte l'urgence, un lien sosie ou une demande de code avant toute action."
+        },
+        {
+          "title": "2. Ce que le client comprend",
+          "desc": "Des indices simples expliquent le danger dans sa langue, sans jamais le culpabiliser."
+        },
+        {
+          "title": "3. Vers le canal officiel",
+          "desc": "Le client applique STOP → VÉRIFIER → SIGNALER et contacte sa banque via l'app officielle."
+        }
+      ]
+    },
+    "beforeAfterSection": {
+      "eyebrow": "05 · Impact",
+      "titleLead": "Avant et après",
+      "titleAccent": "Vigilance IA",
+      "beforeTitle": "Client seul face au doute",
+      "beforeItems": [
+        "Panique face à la menace de blocage",
+        "Clique sur le lien ou dicte le code OTP",
+        "Découvre la perte financière trop tard"
+      ],
+      "afterTitle": "Client accompagné par Vigilance IA",
+      "afterItems": [
+        "Pause immédiate guidée par le feu Rouge",
+        "Indices clairs et double vérification simulée",
+        "Vérification sur le canal officiel et signalement"
+      ]
+    },
+    "limitsSection": {
+      "eyebrow": "06 · Éthique & Limites",
+      "titleLead": "Une IA transparente et",
+      "titleAccent": "responsable",
+      "doesTitle": "Ce que l'IA fait",
+      "doesItems": [
+        "Masque les données sensibles (RIB, carte, téléphone, OTP) avant analyse",
+        "Combine règles déterministes et IA pour expliquer les signaux suspects",
+        "Adapte le ton et la taille du texte selon le profil (Senior, Étudiant, PME)"
+      ],
+      "doesNotTitle": "Ce que l'IA ne fait pas",
+      "doesNotItems": [
+        "N'ouvre jamais les liens soumis (inspection statique uniquement)",
+        "Ne garantit jamais qu'un message est sûr à 100 %",
+        "Ne remplace pas les systèmes temps réel de l'application mobile (prototype simulé)"
+      ]
+    },
+    "canvasSection": {
+      "eyebrow": "07 · Modèle",
+      "titleLead": "Business Model",
+      "titleAccent": "Canvas",
+      "blocks": [
+        {
+          "title": "Partenaires clés",
+          "text": "Banques, opérateurs, INJAZ Maroc"
+        },
+        {
+          "title": "Activités clés",
+          "text": "Détection IA, règles, sensibilisation"
+        },
+        {
+          "title": "Proposition de valeur",
+          "text": "Bon réflexe avant l'arnaque"
+        },
+        {
+          "title": "Relation client",
+          "text": "Coach empathique, alertes claires"
+        },
+        {
+          "title": "Segments clients",
+          "text": "Seniors, étudiants, dirigeants PME"
+        },
+        {
+          "title": "Ressources clés",
+          "text": "Moteur hybride, base d'indices"
+        },
+        {
+          "title": "Canaux",
+          "text": "App bancaire mobile, portail web"
+        },
+        {
+          "title": "Structure de coûts",
+          "text": "Hébergement cloud, API IA"
+        },
+        {
+          "title": "Valeur pour la banque",
+          "text": "Moins de fraude, confiance client"
+        }
+      ]
+    },
+    "architectureSection": {
+      "eyebrow": "08 · Architecture simplifiée",
+      "titleLead": "Sécurité par conception,",
+      "titleAccent": "zéro donnée exposée",
+      "nodes": [
+        {
+          "title": "Client",
+          "desc": "SMS, lien, QR ou appel"
+        },
+        {
+          "title": "Masquage PII",
+          "desc": "Retire RIB, carte, OTP"
+        },
+        {
+          "title": "Heuristiques + Gemini",
+          "desc": "Double analyse"
+        },
+        {
+          "title": "Règle de sûreté",
+          "desc": "Un Rouge reste Rouge"
+        },
+        {
+          "title": "Verdict & Réflexe",
+          "desc": "STOP · VÉRIFIER · SIGNALER"
+        }
+      ]
+    },
+    "faqSection": {
+      "eyebrow": "09 · Préparation",
+      "titleLead": "Questions possibles",
+      "titleAccent": "du jury",
+      "items": [
+        {
+          "q": "Et si l'IA se trompe ou est indisponible ?",
+          "a": "Nos règles déterministes prennent immédiatement le relais. L'IA peut élever un niveau de risque, mais ne peut jamais déclasser un verdict Rouge, et nous affichons toujours qu'elle apporte une aide sans garantie absolue."
+        },
+        {
+          "q": "Comment sont protégées les données du client ?",
+          "a": "Toutes les données sensibles (numéros de carte, RIB/IBAN, téléphones, e-mails, codes OTP) sont masquées côté serveur avant tout appel à l'IA, et les liens ne sont jamais ouverts ni téléchargés."
+        },
+        {
+          "q": "Comment la solution s'adapte-t-elle à un senior ?",
+          "a": "Le mode Senior agrandit la police (+20 %), simplifie les phrases sans jargon technique, grossit les boutons STOP/Appeler la banque et active un contrôle renforcé lors d'un nouvel appareil."
+        }
+      ]
+    }
   }
 }

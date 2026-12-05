@@ -7,25 +7,22 @@ import { Navbar } from "@/components/landing/navbar";
 import { ProblemSection } from "@/components/landing/problem-section";
 import { getTeamMembers } from "@/lib/team";
 
-const SolutionSection = dynamic(() =>
-  import("@/components/landing/solution-section").then((m) => m.SolutionSection)
-);
-const FeaturesSection = dynamic(() =>
-  import("@/components/landing/features-section").then((m) => m.FeaturesSection)
+const ModulesSection = dynamic(() =>
+  import("@/components/landing/modules-section").then((m) => m.ModulesSection),
 );
 const LiveDemoSection = dynamic(() =>
-  import("@/components/landing/live-demo-section").then((m) => m.LiveDemoSection)
+  import("@/components/landing/live-demo-section").then((m) => m.LiveDemoSection),
 );
-const ArchitectureSection = dynamic(() =>
-  import("@/components/landing/architecture-section").then(
-    (m) => m.ArchitectureSection
-  )
+const GoldenReflexesSection = dynamic(() =>
+  import("@/components/landing/golden-reflexes-section").then(
+    (m) => m.GoldenReflexesSection,
+  ),
 );
 const TeamSection = dynamic(() =>
-  import("@/components/landing/team-section").then((m) => m.TeamSection)
+  import("@/components/landing/team-section").then((m) => m.TeamSection),
 );
 const SponsorsSection = dynamic(() =>
-  import("@/components/landing/sponsors-section").then((m) => m.SponsorsSection)
+  import("@/components/landing/sponsors-section").then((m) => m.SponsorsSection),
 );
 
 interface HomePageProps {
@@ -46,10 +43,9 @@ export default async function HomePage({
       <main id="main-content" className="flex-1">
         <HeroSection />
         <ProblemSection />
-        <SolutionSection />
-        <FeaturesSection />
+        <ModulesSection />
         <LiveDemoSection />
-        <ArchitectureSection />
+        <GoldenReflexesSection />
         <TeamSection members={members} />
         <SponsorsSection />
       </main>

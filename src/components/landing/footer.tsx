@@ -13,7 +13,7 @@ export async function Footer(): Promise<ReactElement> {
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="flex items-center gap-3">
-            <span className="brand-gradient flex size-9 items-center justify-center rounded-md text-white">
+            <span className="brand-gradient flex size-9 items-center justify-center rounded-xl text-white">
               <Shield className="size-5" strokeWidth={1.75} aria-hidden="true" />
             </span>
             <div>
@@ -28,21 +28,18 @@ export async function Footer(): Promise<ReactElement> {
             aria-label="Footer"
             className="flex flex-wrap items-center gap-4 text-sm text-muted"
           >
-            <a href="#problem" className="hover:text-text">
-              {tFooter("links.problem")}
-            </a>
-            <a href="#solution" className="hover:text-text">
-              {tFooter("links.solution")}
-            </a>
-            <a href="#demo" className="hover:text-text">
+            <Link href="/projet" className="min-h-[44px] inline-flex items-center hover:text-text">
+              {tFooter("links.projet")}
+            </Link>
+            <Link href="/demo" className="min-h-[44px] inline-flex items-center hover:text-text">
               {tFooter("links.demo")}
-            </a>
-            <a href="#team" className="hover:text-text">
-              {tFooter("links.team")}
-            </a>
+            </Link>
+            <Link href="/demo/jury" className="min-h-[44px] inline-flex items-center hover:text-text">
+              {tFooter("links.jury")}
+            </Link>
             <Link
               href="/team/manage"
-              className="text-muted/80 underline-offset-4 hover:text-text hover:underline"
+              className="min-h-[44px] inline-flex items-center text-muted/80 underline-offset-4 hover:text-text hover:underline"
             >
               {tFooter("links.manageTeam")}
             </Link>

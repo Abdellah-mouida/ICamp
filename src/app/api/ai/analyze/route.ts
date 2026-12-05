@@ -3,6 +3,7 @@ import {
   generateJson,
   generateJsonWithImage,
 } from "@/lib/ai/client";
+import { findGoldenSmsResult } from "@/lib/ai/golden";
 import {
   buildHeuristicAnalysisResult,
   heuristicPreScore,
@@ -115,6 +116,29 @@ export async function POST(request: Request): Promise<NextResponse> {
   const { message, channel, locale, image } = parsed.data;
   const { redactedText, maskedItems } = redactPII(message);
   const assessment = heuristicPreScore(redactedText, channel);
+
+  // Instant deterministic golden fixture match (no AI/DB wait for sample fixtures)
+  if (!image) {
+    const golden = findGoldenSmsResult(message, locale);
+    if (golden) {
+      return NextResponse.json(
+        {
+          ...golden,
+          source: "fixture",
+          fallback: false,
+          golden: true,
+          redactedInput: redactedText,
+          maskedItems,
+          matchedSignals: assessment.signals.map((s) => s.id),
+          matchedPhrases: Array.from(
+            new Set(assessment.signals.flatMap((s) => s.matches)),
+          ),
+        },
+        { status: 200 },
+      );
+    }
+  }
+
   const heuristicResult = buildHeuristicAnalysisResult(
     redactedText,
     channel,
@@ -184,6 +208,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       ...finalResult,
       source: aiResponse.meta.source,
       fallback: aiResponse.meta.source !== "ai",
+      golden: false,
       redactedInput: redactedText,
       maskedItems,
       matchedSignals: assessment.signals.map((s) => s.id),
