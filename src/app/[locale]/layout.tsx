@@ -35,9 +35,15 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  title: "Vigilance IA — Un doute ? Vérifiez avant d'agir.",
+  title: "Keno — La pause qui vous protège.",
   description:
-    "Assistant IA bancaire anti-arnaque (Banque Démo) — Gardien de l'appel, AI Coach Bancaire et Mou3ayin Lien & QR. STOP · VÉRIFIER · SIGNALER.",
+    "Assistant IA anti-arnaque bancaire (Banque Démo) — Keno Call, Keno Link & QR et Keno Pause. STOP · VÉRIFIER · SIGNALER.",
+  openGraph: {
+    title: "Keno — La pause qui vous protège.",
+    description:
+      "Un doute ? Vérifiez avant d'agir. Keno Call, Keno Link & QR et Keno Pause dans Banque Démo.",
+    images: [{ url: "/og-keno.png", width: 1200, height: 630, alt: "Keno — La pause qui vous protège." }],
+  },
 };
 
 export function generateStaticParams(): Array<{ locale: string }> {
