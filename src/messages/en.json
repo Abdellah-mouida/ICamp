@@ -1229,5 +1229,110 @@
     "askCoachButton": "Ask Coach",
     "copyButton": "Copy summary",
     "copiedSuccess": "Summary copied to clipboard."
+  },
+  "demoHub": {
+    "eyebrow": "No-login interactive demo",
+    "title": "Explore Vigilance IA in one click",
+    "subtitle": "Guest demo session starts automatically. Launch any of the 3 modules or enter the 3-minute guided jury presentation.",
+    "guestReady": "Guest session ready",
+    "juryCta": "Launch Jury Mode (3 min)",
+    "bankCta": "Open Banque Démo",
+    "resetButton": "Reset demo",
+    "resetSuccess": "Demo session reset.",
+    "projetLink": "Read /projet story",
+    "personaPickerLink": "Switch persona (/login)",
+    "modules": {
+      "link": {
+        "title": "Mou3ayin Lien & QR",
+        "desc": "Inspect any link or QR code before tapping. Zero outbound network requests.",
+        "cta": "Open Mou3ayin"
+      },
+      "call": {
+        "title": "Gardien de l’appel",
+        "desc": "Play a simulated suspicious call and watch the alert block an OTP request.",
+        "cta": "Open Call Guardian"
+      },
+      "coach": {
+        "title": "AI Coach Bancaire",
+        "desc": "Switch client personas and run the Face ID + Digital Fingerprint step-up.",
+        "cta": "Open AI Coach"
+      }
+    }
+  },
+  "juryMode": {
+    "exitButton": "Back to /demo",
+    "startAuto": "Autoplay",
+    "pauseAuto": "Pause",
+    "notesToggle": "Notes (N)",
+    "resetButton": "Reset (R)",
+    "fullscreenButton": "Fullscreen (F)",
+    "offlineReadyBadge": "Precomputed golden results · offline ready",
+    "speakerNotesHeader": "Speaker notes (FR)",
+    "prevButton": "Previous",
+    "nextButton": "Next",
+    "stepsNavLabel": "Presentation steps",
+    "stepWord": "Step",
+    "shortcutsHint": "← / → / Space · N notes · R reset · F fullscreen",
+    "steps": {
+      "s1": {
+        "kicker": "01 · Pitch & Promise",
+        "title": "Vigilance IA — In doubt? Check before you act.",
+        "desc": "One assistant built into the mobile bank with three shields to spot scams, understand risk, and act safely before losing money.",
+        "slogan": "In doubt? Check before you act."
+      },
+      "s2": {
+        "kicker": "02 · Situation 1: Urgent SMS",
+        "title": "An alarming SMS arrives and clues highlight step by step",
+        "clue1": "Artificial urgency (24h)",
+        "clue2": "Account-block threat",
+        "clue3": "Unofficial link"
+      },
+      "s3": {
+        "kicker": "03 · Module 1: Mou3ayin Link",
+        "title": "Static inspection turns Red before any click",
+        "staticBadge": "Static only — We never open the link"
+      },
+      "s4": {
+        "kicker": "04 · Module 1: Mou3ayin QR",
+        "title": "An unknown QR code triggers an Orange alert",
+        "desc": "Local payload decoding before execution."
+      },
+      "s5": {
+        "kicker": "05 · Module 2: Call Guardian",
+        "title": "Real-time alert catches the OTP request",
+        "simBadge": "Mobile prototype simulation",
+        "unverifiedCaller": "Unverified number",
+        "callerLabel": "Caller",
+        "clientLabel": "Client",
+        "alertOverlay": "Never share your secret code",
+        "hangUp": "Hang up",
+        "report": "Report"
+      },
+      "s6": {
+        "kicker": "06 · Module 3: AI Coach & Step-Up",
+        "title": "Persona adaptation + Face ID & Digital Fingerprint",
+        "faceTitle": "Step 1: Face ID (Simulation)",
+        "faceDesc": "Local biometric simulation, zero images stored or sent.",
+        "fpTitle": "Step 2: Digital Fingerprint",
+        "fpDesc": "SHA-256 device hash matched against the enrolled device.",
+        "personaTitle": "Senior / Student / Entrepreneur adaptation",
+        "verifiedBadge": "Trusted device",
+        "personaDesc": "For Senior profiles, font size increases (+20%) and alerts become larger, simpler, and clearer."
+      },
+      "s7": {
+        "kicker": "07 · The 3 Golden Reflexes",
+        "title": "STOP → VERIFY → REPORT",
+        "stop": "Pause immediately when pressured or rushed.",
+        "verify": "Verify only through your official banking app or official channel.",
+        "report": "Report the attempt in Vigilance IA to protect other customers."
+      },
+      "s8": {
+        "kicker": "08 · Team 15 & Sponsors",
+        "title": "Built for Innovation Camp · Team 15",
+        "teamFallback": "Team 15 — Innovation Camp INJAZ Maroc & Fondation Attijariwafa bank.",
+        "projetBtn": "Read /projet",
+        "demoBtn": "Try the modules"
+      }
+    }
   }
 }

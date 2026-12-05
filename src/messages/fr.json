@@ -1229,5 +1229,110 @@
     "askCoachButton": "Demander au Coach",
     "copyButton": "Copier le résumé",
     "copiedSuccess": "Résumé copié dans le presse-papiers."
+  },
+  "demoHub": {
+    "eyebrow": "Démo interactive sans connexion",
+    "title": "Explorez Vigilance IA en un clic",
+    "subtitle": "Session invitée prête automatiquement. Testez les 3 modules ou lancez le mode jury guidé de 3 minutes.",
+    "guestReady": "Session invitée prête",
+    "juryCta": "Lancer le Mode Jury (3 min)",
+    "bankCta": "Ouvrir Banque Démo",
+    "resetButton": "Réinitialiser la démo",
+    "resetSuccess": "Session démo réinitialisée.",
+    "projetLink": "Lire le dossier /projet",
+    "personaPickerLink": "Changer de profil (/login)",
+    "modules": {
+      "link": {
+        "title": "Mou3ayin Lien & QR",
+        "desc": "Analysez un lien ou un QR code avant de cliquer. Zéro ouverture réseau.",
+        "cta": "Tester Mou3ayin"
+      },
+      "call": {
+        "title": "Gardien de l’appel",
+        "desc": "Simulez un appel suspect et observez l’alerte bloquer la demande de code OTP.",
+        "cta": "Simuler un appel"
+      },
+      "coach": {
+        "title": "AI Coach Bancaire",
+        "desc": "Adaptez le langage au profil client et testez la double vérification Face ID + Empreinte.",
+        "cta": "Ouvrir le Coach"
+      }
+    }
+  },
+  "juryMode": {
+    "exitButton": "Quitter vers /demo",
+    "startAuto": "Autoplay",
+    "pauseAuto": "Pause",
+    "notesToggle": "Notes (N)",
+    "resetButton": "Réinitialiser (R)",
+    "fullscreenButton": "Plein écran (F)",
+    "offlineReadyBadge": "Résultats précalculés · fonctionne hors ligne",
+    "speakerNotesHeader": "Notes orateur (FR)",
+    "prevButton": "Précédent",
+    "nextButton": "Suivant",
+    "stepsNavLabel": "Étapes de la présentation",
+    "stepWord": "Étape",
+    "shortcutsHint": "← / → / Espace · N notes · R reset · F plein écran",
+    "steps": {
+      "s1": {
+        "kicker": "01 · Pitch & Promesse",
+        "title": "Vigilance IA — Un doute ? Vérifiez avant d’agir.",
+        "desc": "Un assistant intégré à la banque mobile avec trois boucliers pour repérer l’arnaque, comprendre le risque et adopter le bon réflexe avant d’agir.",
+        "slogan": "Un doute ? Vérifiez avant d’agir."
+      },
+      "s2": {
+        "kicker": "02 · Situation 1 : SMS alarmiste",
+        "title": "Le SMS arrive et les indices s’illuminent un par un",
+        "clue1": "Urgence artificielle (24h)",
+        "clue2": "Menace de blocage",
+        "clue3": "Lien non officiel"
+      },
+      "s3": {
+        "kicker": "03 · Module 1 : Mou3ayin Lien",
+        "title": "Analyse statique : le feu passe au Rouge avant tout clic",
+        "staticBadge": "Analyse statique — Nous n’ouvrons jamais le lien"
+      },
+      "s4": {
+        "kicker": "04 · Module 1 : Mou3ayin QR",
+        "title": "Un QR code inconnu passe au feu Orange",
+        "desc": "Décodage local de la charge utile avant exécution."
+      },
+      "s5": {
+        "kicker": "05 · Module 2 : Gardien de l’appel",
+        "title": "L’alerte intercepte la demande de code OTP",
+        "simBadge": "Simulation prototype mobile",
+        "unverifiedCaller": "Numéro non vérifié",
+        "callerLabel": "Appelant",
+        "clientLabel": "Client",
+        "alertOverlay": "Ne communiquez jamais votre code",
+        "hangUp": "Raccrocher",
+        "report": "Signaler"
+      },
+      "s6": {
+        "kicker": "06 · Module 3 : AI Coach & Double Vérification",
+        "title": "Langage adapté au profil + Face ID & Empreinte numérique",
+        "faceTitle": "Étape 1 : Face ID (Simulation)",
+        "faceDesc": "Vérification biométrique simulée localement, aucune image stockée.",
+        "fpTitle": "Étape 2 : Empreinte numérique",
+        "fpDesc": "Empreinte SHA-256 comparée à l’appareil de confiance.",
+        "personaTitle": "Adaptation Senior / Étudiant / Entrepreneur",
+        "verifiedBadge": "Appareil vérifié",
+        "personaDesc": "Pour un client Senior, la taille du texte augmente (+20 %) et les alertes deviennent encore plus directes et rassurantes."
+      },
+      "s7": {
+        "kicker": "07 · Les 3 Réflexes d’Or",
+        "title": "STOP → VÉRIFIER → SIGNALER",
+        "stop": "Arrêtez toute action sous pression ou urgence.",
+        "verify": "Vérifiez uniquement via l’application officielle ou la banque.",
+        "report": "Signalez la tentative dans Vigilance IA pour protéger les autres clients."
+      },
+      "s8": {
+        "kicker": "08 · Équipe 15 & Partenaires",
+        "title": "Construit pour Innovation Camp · Équipe 15",
+        "teamFallback": "Équipe 15 — Innovation Camp INJAZ Maroc & Fondation Attijariwafa bank.",
+        "projetBtn": "Voir /projet",
+        "demoBtn": "Tester les modules"
+      }
+    }
   }
 }

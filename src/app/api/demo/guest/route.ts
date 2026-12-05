@@ -10,6 +10,7 @@ import { setDemoUserSessionCookie } from "@/lib/session";
 
 const GuestSessionSchema = z.object({
   persona: z.enum(["student", "retiree", "smb"]).default("student"),
+  action: z.enum(["start", "reset"]).default("start"),
 });
 
 export async function POST(request: Request): Promise<NextResponse> {
@@ -31,38 +32,46 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   const parsed = GuestSessionSchema.safeParse(body);
   const persona = parsed.success ? parsed.data.persona : "student";
+  const action = parsed.success ? parsed.data.action : "start";
 
-  if (!isDatabaseConfigured()) {
-    return NextResponse.json(
-      { ok: true, guest: true, persona, dbConfigured: false },
-      { status: 200 },
-    );
-  }
+  if (isDatabaseConfigured()) {
+    try {
+      const user =
+        (await prisma.user.findFirst({
+          where: { persona },
+          select: { id: true, name: true, persona: true, profile: true },
+        })) ??
+        (await prisma.user.findFirst({
+          orderBy: { createdAt: "asc" },
+          select: { id: true, name: true, persona: true, profile: true },
+        }));
 
-  try {
-    const user =
-      (await prisma.user.findFirst({
-        where: { persona },
-        select: { id: true, name: true, persona: true, profile: true },
-      })) ??
-      (await prisma.user.findFirst({
-        orderBy: { createdAt: "asc" },
-        select: { id: true, name: true, persona: true, profile: true },
-      }));
-
-    if (user) {
-      await setDemoUserSessionCookie(user.id);
-      return NextResponse.json(
-        { ok: true, guest: true, user },
-        { status: 200 },
-      );
+      if (user) {
+        await setDemoUserSessionCookie(user.id);
+        return NextResponse.json(
+          { ok: true, guest: true, action, user },
+          { status: 200 },
+        );
+      }
+    } catch (err) {
+      console.warn("[api/demo/guest] Failed to query DB user, using offline guest:", err);
     }
-  } catch (err) {
-    console.warn("[api/demo/guest] Failed to create guest session:", err);
   }
 
+  await setDemoUserSessionCookie("guest-demo");
   return NextResponse.json(
-    { ok: true, guest: true, persona },
+    {
+      ok: true,
+      guest: true,
+      action,
+      offlineFallback: true,
+      user: {
+        id: "guest-demo",
+        name: "Invité Démo",
+        persona,
+        profile: "STUDENT",
+      },
+    },
     { status: 200 },
   );
 }

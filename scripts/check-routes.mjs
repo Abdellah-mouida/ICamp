@@ -45,6 +45,7 @@ for (const locale of locales) {
     { path: `/${locale}/transfer`, expected: [200, 307], label: `[${locale}] Transfer` },
     { path: `/${locale}/academy`, expected: [200, 307], label: `[${locale}] Academy` },
     { path: `/${locale}/reports`, expected: [200, 307], label: `[${locale}] Reports` },
+    { path: `/${locale}/shield`, expected: [301, 308], label: `[${locale}] Shield -> Link Checker redirect` },
   );
 }
 

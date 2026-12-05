@@ -118,14 +118,60 @@ export async function getDemoPersonas(): Promise<{
   }
 }
 
-export async function getBankSessionUser(): Promise<BankUserContext["user"] | null> {
-  if (!isDatabaseConfigured()) {
-    return null;
-  }
+const GUEST_FALLBACK_USER: BankUserContext["user"] = {
+  id: "guest-demo",
+  name: "Invité Démo (Offline)",
+  email: "invite.demo@banque-demo.example",
+  persona: "student",
+  profile: "STUDENT",
+  textScale: 1,
+  enrolledDeviceHash: null,
+  locale: "fr",
+  securityScore: 78,
+};
 
+function buildGuestFallbackContext(): BankUserContext {
+  return {
+    user: GUEST_FALLBACK_USER,
+    accounts: [
+      {
+        id: "guest-acc-1",
+        type: "Compte Démo",
+        iban: "MA6400000000100100000001",
+        balance: 4280.5,
+        currency: "MAD",
+      },
+    ],
+    transactions: [],
+    beneficiaries: [
+      {
+        id: "guest-ben-1",
+        name: "Résidence Universitaire Al Irfane",
+        iban: "MA6400000000900100000101",
+        isNew: false,
+      },
+    ],
+    recentAlerts: [],
+    lastDeviceTrusted: true,
+    stats: {
+      quizCompletedCount: 0,
+      quizCorrectCount: 0,
+      reportsCount: 0,
+      analysesCount: 0,
+      linkChecksCount: 0,
+      callChecksCount: 0,
+    },
+  };
+}
+
+export async function getBankSessionUser(): Promise<BankUserContext["user"] | null> {
   const userId = await getDemoUserSessionId();
   if (!userId) {
     return null;
+  }
+
+  if (!isDatabaseConfigured()) {
+    return userId === "guest-demo" ? GUEST_FALLBACK_USER : null;
   }
 
   try {
@@ -143,10 +189,13 @@ export async function getBankSessionUser(): Promise<BankUserContext["user"] | nu
         securityScore: true,
       },
     });
+    if (!user && userId === "guest-demo") {
+      return GUEST_FALLBACK_USER;
+    }
     return user;
   } catch (err) {
     console.error("[bank] Failed to verify demo session user:", err);
-    return null;
+    return userId === "guest-demo" ? GUEST_FALLBACK_USER : null;
   }
 }
 
@@ -164,7 +213,9 @@ export async function getBankUserContext(
   userId: string,
 ): Promise<{ data: BankUserContext | null; dbError: boolean }> {
   if (!isDatabaseConfigured()) {
-    return { data: null, dbError: true };
+    return userId === "guest-demo"
+      ? { data: buildGuestFallbackContext(), dbError: false }
+      : { data: null, dbError: true };
   }
 
   try {
@@ -181,7 +232,9 @@ export async function getBankUserContext(
     });
 
     if (!user) {
-      return { data: null, dbError: false };
+      return userId === "guest-demo"
+        ? { data: buildGuestFallbackContext(), dbError: false }
+        : { data: null, dbError: false };
     }
 
     const accountIds = user.accounts.map((a) => a.id);
