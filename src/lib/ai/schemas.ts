@@ -97,7 +97,7 @@ export const AnalyzeRequestSchema = z
 
 export type AnalyzeRequest = z.infer<typeof AnalyzeRequestSchema>;
 
-// --- Mou3ayin Lien & QR schemas ---
+// --- Keno Link & QR schemas ---
 
 export const LinkInputTypeSchema = z.enum(["link", "qr"]);
 export type LinkInputType = z.infer<typeof LinkInputTypeSchema>;
@@ -146,7 +146,7 @@ export const LinkCheckRequestSchema = z.object({
 });
 export type LinkCheckRequest = z.infer<typeof LinkCheckRequestSchema>;
 
-// --- Gardien de l'appel schemas ---
+// --- Keno Call schemas ---
 
 export const CallAnalysisResultSchema = z.object({
   riskScore: z.number().int().min(0).max(100),
@@ -170,7 +170,7 @@ export const CallCheckRequestSchema = z.object({
 });
 export type CallCheckRequest = z.infer<typeof CallCheckRequestSchema>;
 
-// --- Transaction Guard schemas (unified SAFE / SUSPICIOUS / DANGEROUS) ---
+// --- Keno Pause schemas (unified SAFE / SUSPICIOUS / DANGEROUS) ---
 
 export const GuardVerdictSchema = UnifiedRiskLevelSchema;
 export type GuardVerdictType = z.infer<typeof GuardVerdictSchema>;
@@ -184,6 +184,7 @@ export const GuardResultSchema = z.object({
 });
 
 export type GuardResult = z.infer<typeof GuardResultSchema>;
+export type PauseResult = GuardResult;
 
 export const GuardContextSchema = z.object({
   someoneCalledMe: z.boolean().default(false),
@@ -191,9 +192,14 @@ export const GuardContextSchema = z.object({
   askedToKeepSecret: z.boolean().default(false),
   newBeneficiary: z.boolean().default(false),
   askedForCode: z.boolean().default(false),
+  unusualAmount: z.boolean().optional(),
+  unusualHour: z.boolean().optional(),
+  newDevice: z.boolean().optional(),
 });
 
 export type GuardContext = z.infer<typeof GuardContextSchema>;
+export const PauseContextSchema = GuardContextSchema;
+export type PauseContext = GuardContext;
 
 export const GuardRequestSchema = z.object({
   amount: z.number().positive().max(1_000_000),
@@ -210,12 +216,17 @@ export const GuardRequestSchema = z.object({
     newBeneficiary: false,
     askedForCode: false,
   }),
-  userDecision: z.enum(["PROCEEDED", "CANCELLED", "VERIFIED_FIRST"]).optional(),
+  userDecision: z
+    .enum(["PROCEEDED", "CANCELLED", "VERIFIED_FIRST", "REPORTED"])
+    .optional(),
+  decisionAfterMs: z.number().int().min(0).max(3_600_000).optional(),
 });
 
 export type GuardRequest = z.infer<typeof GuardRequestSchema>;
+export const PauseRequestSchema = GuardRequestSchema;
+export type PauseRequest = GuardRequest;
 
-// --- AI Coach Bancaire schemas ---
+// --- Ask Keno schemas ---
 
 export const CoachModeSchema = z.enum(["coach", "scammer-roleplay"]);
 export type CoachMode = z.infer<typeof CoachModeSchema>;

@@ -143,3 +143,70 @@ export function findGoldenCallResult(
       })),
   };
 }
+
+export function findGoldenPauseResult(locale: AiLocale): {
+  verdict: UnifiedRiskLevel;
+  riskScore: number;
+  pauseSeconds: number;
+  signals: string[];
+  reasons: string[];
+} {
+  if (locale === "ar") {
+    return {
+      verdict: "DANGEROUS",
+      riskScore: 92,
+      pauseSeconds: 60,
+      signals: [
+        "call_in_progress",
+        "told_to_hurry",
+        "asked_to_keep_secret",
+        "new_beneficiary",
+        "unusual_amount",
+      ],
+      reasons: [
+        "مكالمة واردة توجهك لإجراء هذا التحويل.",
+        "ضغط استعجال يدفعك لاتخاذ قرار سريع.",
+        "طُلب منك إبقاء هذا التحويل سرياً.",
+        "هذا المستفيد جديد ولم يسبق لك التحويل إليه.",
+      ],
+    };
+  }
+  if (locale === "en") {
+    return {
+      verdict: "DANGEROUS",
+      riskScore: 92,
+      pauseSeconds: 60,
+      signals: [
+        "call_in_progress",
+        "told_to_hurry",
+        "asked_to_keep_secret",
+        "new_beneficiary",
+        "unusual_amount",
+      ],
+      reasons: [
+        "An incoming caller is guiding you to send this transfer.",
+        "Urgency pressure is pushing you to act quickly.",
+        "You were asked to keep this transfer secret.",
+        "This is a new beneficiary you have not paid before.",
+      ],
+    };
+  }
+  return {
+    verdict: "DANGEROUS",
+    riskScore: 92,
+    pauseSeconds: 60,
+    signals: [
+      "call_in_progress",
+      "told_to_hurry",
+      "asked_to_keep_secret",
+      "new_beneficiary",
+      "unusual_amount",
+    ],
+    reasons: [
+      "Un appel entrant vous guide vers ce virement.",
+      "Une pression d'urgence vous pousse à décider vite.",
+      "On vous demande de garder ce virement secret.",
+      "Ce bénéficiaire est nouveau et n'a jamais reçu de virement de votre part.",
+    ],
+  };
+}

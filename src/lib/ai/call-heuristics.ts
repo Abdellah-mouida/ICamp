@@ -197,7 +197,7 @@ export interface CallChunkAssessment {
 }
 
 /**
- * Deterministic per-line evaluation used during playback in Gardien de l'appel
+ * Deterministic per-line evaluation used during playback in Keno Call
  * (zero AI calls per line so playback stays instant and smooth).
  */
 export function analyzeCallChunk(
@@ -351,7 +351,7 @@ function buildFinalCallResult(
         {
           phase: "REPORT",
           action:
-            "Signalez le numéro et le scénario dans Vigilance IA.",
+            "Signalez le numéro et le scénario dans Keno.",
         },
       ],
       en: [
@@ -369,7 +369,7 @@ function buildFinalCallResult(
         },
         {
           phase: "REPORT",
-          action: "Report the caller and scenario inside Vigilance IA.",
+          action: "Report the caller and scenario inside Keno.",
         },
       ],
       ar: [
@@ -386,7 +386,7 @@ function buildFinalCallResult(
         },
         {
           phase: "REPORT",
-          action: "أبلغ عن المكالمة داخل Vigilance IA.",
+          action: "أبلغ عن المكالمة داخل Keno.",
         },
       ],
     };
@@ -410,9 +410,9 @@ function buildFinalCallResult(
   };
 
   const reportToByLocale: Record<AiLocale, string> = {
-    fr: `Signalez dans Vigilance IA et contactez la banque via ${officialUrl}`,
-    en: `Report in Vigilance IA and contact the bank via ${officialUrl}`,
-    ar: `أبلغ عبر Vigilance IA وتواصل مع البنك عبر ${officialUrl}`,
+    fr: `Signalez dans Keno et contactez la banque via ${officialUrl}`,
+    en: `Report in Keno and contact the bank via ${officialUrl}`,
+    ar: `أبلغ عبر Keno وتواصل مع البنك عبر ${officialUrl}`,
   };
 
   return {

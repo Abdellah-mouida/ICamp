@@ -112,4 +112,24 @@ describe("evaluateGuardHeuristics", () => {
     expect(guard.verdict).toBe("SAFE");
     expect(guard.coolingOffSeconds).toBe(0);
   });
+
+  it("triggers SUSPICIOUS adaptive pause (12s) on newDevice + unusualHour", () => {
+    const guard = evaluateGuardHeuristics({
+      amount: 1200,
+      beneficiaryName: "Karim Demo",
+      isNewBeneficiary: false,
+      locale: "fr",
+      context: {
+        someoneCalledMe: false,
+        toldToHurry: false,
+        askedToKeepSecret: false,
+        newBeneficiary: false,
+        askedForCode: false,
+        newDevice: true,
+        unusualHour: true,
+      },
+    });
+    expect(guard.verdict).toBe("SUSPICIOUS");
+    expect(guard.coolingOffSeconds).toBe(12);
+  });
 });

@@ -33,12 +33,12 @@ function buildCoachHeuristicFallback(
 ): string {
   if (mode === "scammer-roleplay") {
     if (locale === "fr") {
-      return "Simulation locale (IA indisponible) : « Bonjour, service sécurité. Un virement suspect est en cours. Quel est votre code reçu par SMS ? » — Bon réflexe : ARRÊTEZ, la banque ne vous demandera jamais votre code confidentiel, VÉRIFIEZ via l'application officielle, SIGNALEZ dans Vigilance IA.";
+      return "Simulation locale (IA indisponible) : « Bonjour, service sécurité. Un virement suspect est en cours. Quel est votre code reçu par SMS ? » — Bon réflexe : ARRÊTEZ, la banque ne vous demandera jamais votre code confidentiel, VÉRIFIEZ via l'application officielle, SIGNALEZ dans Keno.";
     }
     if (locale === "ar") {
-      return "وضع المحاكاة المحلي (الذكاء الاصطناعي غير متاح حالياً): « مرحباً، معك قسم الأمن. هناك تحويل مشبوه، ما هو الرمز الذي وصلك عبر SMS؟ » — تذكر: توقف، لن يطلب البنك منك رمزك السري أبداً، تحقق عبر التطبيق الرسمي، أبلغ في Vigilance IA.";
+      return "وضع المحاكاة المحلي (الذكاء الاصطناعي غير متاح حالياً): « مرحباً، معك قسم الأمن. هناك تحويل مشبوه، ما هو الرمز الذي وصلك عبر SMS؟ » — تذكر: توقف، لن يطلب البنك منك رمزك السري أبداً، تحقق عبر التطبيق الرسمي، أبلغ في Keno.";
     }
-    return "Local simulation fallback (AI unavailable): \"Hello, security desk here. A suspicious transfer is running—read me your SMS code.\" — Reflex: STOP, your bank will never ask for your confidential code, VERIFY in the official app, REPORT in Vigilance IA.";
+    return "Local simulation fallback (AI unavailable): \"Hello, security desk here. A suspicious transfer is running—read me your SMS code.\" — Reflex: STOP, your bank will never ask for your confidential code, VERIFY in the official app, REPORT in Keno.";
   }
 
   const assessment = heuristicPreScore(lastUserText, "SMS");
@@ -51,21 +51,21 @@ function buildCoachHeuristicFallback(
   if (locale === "fr") {
     if (isRisky || hasBehaviorAlerts) {
       return seniorTone
-        ? `Restez calme, vous faites bien de vérifier. Des signaux de prudence apparaissent. 1) ARRÊTEZ tout de suite. 2) La banque ne vous demandera jamais votre code confidentiel. 3) VÉRIFIEZ avec votre application officielle ou ${officialUrl}, puis SIGNALEZ dans Vigilance IA.`
-        : `Signaux détectés : prudence recommandée. Appliquez STOP → VÉRIFIER → SIGNALER : ne partagez aucun code OTP ou RIB, utilisez votre vérification double (Face ID + Empreinte appareil) si besoin, vérifiez via ${officialUrl} et signalez dans Vigilance IA.`;
+        ? `Restez calme, vous faites bien de vérifier. Des signaux de prudence apparaissent. 1) ARRÊTEZ tout de suite. 2) La banque ne vous demandera jamais votre code confidentiel. 3) VÉRIFIEZ avec votre application officielle ou ${officialUrl}, puis SIGNALEZ dans Keno.`
+        : `Signaux détectés : prudence recommandée. Appliquez STOP → VÉRIFIER → SIGNALER : ne partagez aucun code OTP ou RIB, utilisez votre vérification double (Face ID + Empreinte appareil) si besoin, vérifiez via ${officialUrl} et signalez dans Keno.`;
     }
-    return `Je vous accompagne pour vérifier toute situation avant d'agir. Règle d'or : 1) STOP si on vous presse, 2) VÉRIFIER par le canal officiel (${officialUrl}), 3) SIGNALER dans Vigilance IA. La banque ne vous demandera jamais votre code confidentiel.`;
+    return `Je vous accompagne pour vérifier toute situation avant d'agir. Règle d'or : 1) STOP si on vous presse, 2) VÉRIFIER par le canal officiel (${officialUrl}), 3) SIGNALER dans Keno. La banque ne vous demandera jamais votre code confidentiel.`;
   }
   if (locale === "ar") {
     if (isRisky || hasBehaviorAlerts) {
-      return `تنبيه مهم: توجد مؤشرات تستوجب الحذر. طبّق قاعدة توقف ← تحقق ← أبلغ: لن يطلب البنك منك رمزك السري أبداً، تحقق عبر التطبيق الرسمي أو ${officialUrl}، ثم أبلغ داخل Vigilance IA.`;
+      return `تنبيه مهم: توجد مؤشرات تستوجب الحذر. طبّق قاعدة توقف ← تحقق ← أبلغ: لن يطلب البنك منك رمزك السري أبداً، تحقق عبر التطبيق الرسمي أو ${officialUrl}، ثم أبلغ داخل Keno.`;
     }
-    return `أنا هنا لمساعدتك قبل التصرف. القاعدة الذهبية: 1) توقف عند أي استعجال، 2) تحقق عبر القناة الرسمية (${officialUrl})، 3) أبلغ في Vigilance IA.`;
+    return `أنا هنا لمساعدتك قبل التصرف. القاعدة الذهبية: 1) توقف عند أي استعجال، 2) تحقق عبر القناة الرسمية (${officialUrl})، 3) أبلغ في Keno.`;
   }
   if (isRisky || hasBehaviorAlerts) {
-    return `Caution advised: warning indicators are active. Follow STOP → VERIFY → REPORT: your bank will never ask for your confidential code, verify through your official app or ${officialUrl}, and report inside Vigilance IA.`;
+    return `Caution advised: warning indicators are active. Follow STOP → VERIFY → REPORT: your bank will never ask for your confidential code, verify through your official app or ${officialUrl}, and report inside Keno.`;
   }
-  return `I am here to help you verify before acting. Golden reflex: 1) STOP if pressured, 2) VERIFY via official channels (${officialUrl}), and 3) REPORT in Vigilance IA.`;
+  return `I am here to help you verify before acting. Golden reflex: 1) STOP if pressured, 2) VERIFY via official channels (${officialUrl}), and 3) REPORT in Keno.`;
 }
 
 function encodeSseEvent(payload: Record<string, unknown>): Uint8Array {

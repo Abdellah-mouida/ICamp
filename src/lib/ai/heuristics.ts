@@ -359,7 +359,7 @@ export function buildHeuristicAnalysisResult(
       {
         phase: "REPORT",
         action:
-          "Signalez ce message dans l'espace Signalements de Vigilance IA pour aider à protéger d'autres clients.",
+          "Signalez ce message dans l'espace Signalements de Keno pour aider à protéger d'autres clients.",
       },
     ],
     en: [
@@ -378,7 +378,7 @@ export function buildHeuristicAnalysisResult(
       {
         phase: "REPORT",
         action:
-          "Report this situation in Vigilance IA Reports so other customers stay protected.",
+          "Report this situation in Keno Reports so other customers stay protected.",
       },
     ],
     ar: [
@@ -397,7 +397,7 @@ export function buildHeuristicAnalysisResult(
       {
         phase: "REPORT",
         action:
-          "أبلغ عن هذه الحالة في قسم البلاغات داخل Vigilance IA لحماية عملاء آخرين.",
+          "أبلغ عن هذه الحالة في قسم البلاغات داخل Keno لحماية عملاء آخرين.",
       },
     ],
   };
@@ -421,9 +421,9 @@ export function buildHeuristicAnalysisResult(
   };
 
   const reportToByLocale: Record<AiLocale, string> = {
-    fr: `Utilisez les signalements Vigilance IA et contactez votre banque uniquement via ${officialUrl}`,
-    en: `Use Vigilance IA Reports and contact your bank only via ${officialUrl}`,
-    ar: `استخدم بلاغات Vigilance IA وتواصل مع بنكك فقط عبر ${officialUrl}`,
+    fr: `Utilisez les signalements Keno et contactez votre banque uniquement via ${officialUrl}`,
+    en: `Use Keno Reports and contact your bank only via ${officialUrl}`,
+    ar: `استخدم بلاغات Keno وتواصل مع بنكك فقط عبر ${officialUrl}`,
   };
 
   return {
@@ -438,6 +438,22 @@ export function buildHeuristicAnalysisResult(
     confidence: assessment.signals.length > 0 ? 0.78 : 0.62,
     language: locale,
   };
+}
+
+export function extractPauseSignals(input: GuardRequest): string[] {
+  const signals: string[] = [];
+  const isNew = input.isNewBeneficiary || input.context.newBeneficiary;
+  if (input.context.askedForCode) signals.push("asked_for_code");
+  if (input.context.askedToKeepSecret) signals.push("asked_to_keep_secret");
+  if (input.context.someoneCalledMe) signals.push("call_in_progress");
+  if (input.context.toldToHurry) signals.push("told_to_hurry");
+  if (isNew) signals.push("new_beneficiary");
+  if (input.context.newDevice) signals.push("new_device");
+  if (input.context.unusualHour) signals.push("unusual_hour");
+  if (input.context.unusualAmount || input.amount >= 5000) {
+    signals.push("unusual_amount");
+  }
+  return signals;
 }
 
 export function evaluateGuardHeuristics(input: GuardRequest): GuardResult {
@@ -502,14 +518,36 @@ export function evaluateGuardHeuristics(input: GuardRequest): GuardResult {
     );
   }
 
-  if (input.amount >= 5000) {
+  if (input.context.newDevice) {
+    score += 22;
+    reasons.push(
+      loc === "fr"
+        ? "Cet appareil n'a pas encore été confirmé comme appareil de confiance."
+        : loc === "ar"
+          ? "هذا الجهاز غير مؤكد بعد كجهاز موثوق."
+          : "This device is not yet verified as a trusted device.",
+    );
+  }
+
+  if (input.context.unusualHour) {
+    score += 14;
+    reasons.push(
+      loc === "fr"
+        ? "Heure inhabituelle pour ce type d'opération."
+        : loc === "ar"
+          ? "توقيت غير معتاد لهذا النوع من العمليات."
+          : "Unusual hour for this kind of transfer.",
+    );
+  }
+
+  if (input.context.unusualAmount || input.amount >= 5000) {
     score += 15;
     reasons.push(
       loc === "fr"
-        ? "Montant élevé (≥ 5 000 MAD) nécessitant une double vérification."
+        ? "Montant élevé (≥ 5 000 MAD) nécessitant une pause de vérification."
         : loc === "ar"
-          ? "مبلغ مرتفع (≥ 5000 درهم) يستوجب تحققاً إضافياً."
-          : "High transfer amount (≥ 5,000 MAD) warrants a calm double-check.",
+          ? "مبلغ مرتفع (≥ 5000 درهم) يستوجب وقفة تحقق."
+          : "High or unusual transfer amount warrants a calm pause.",
     );
   } else if (input.amount >= 2000 && isNew) {
     score += 10;
@@ -538,7 +576,7 @@ export function evaluateGuardHeuristics(input: GuardRequest): GuardResult {
     coolingOffSeconds = 60;
   } else if (riskScore >= 30) {
     verdict = "SUSPICIOUS";
-    coolingOffSeconds = 15;
+    coolingOffSeconds = 12;
   }
 
   if (reasons.length === 0) {
@@ -559,7 +597,7 @@ export function evaluateGuardHeuristics(input: GuardRequest): GuardResult {
             action:
               verdict === "SAFE"
                 ? "Prenez 3 secondes pour relire le nom du bénéficiaire et le montant."
-                : "Mettez le virement en pause tant que le doute subsiste.",
+                : "Faites une pause : ne validez pas sous la pression.",
           },
           {
             phase: "VERIFY",
@@ -569,7 +607,7 @@ export function evaluateGuardHeuristics(input: GuardRequest): GuardResult {
           {
             phase: "REPORT",
             action:
-              "En cas de pression ou de demande de code, annulez et signalez dans Vigilance IA.",
+              "En cas de pression ou de demande de code, annulez et signalez dans Keno.",
           },
         ]
       : loc === "ar"
@@ -579,7 +617,7 @@ export function evaluateGuardHeuristics(input: GuardRequest): GuardResult {
               action:
                 verdict === "SAFE"
                   ? "تأكد بهدوء من اسم المستفيد والمبلغ قبل التأكيد."
-                  : "أوقف التحويل مؤقتاً طالما هناك أي شك.",
+                  : "خذ لحظة توقف: لا تؤكد تحت الضغط.",
             },
             {
               phase: "VERIFY",
@@ -589,7 +627,7 @@ export function evaluateGuardHeuristics(input: GuardRequest): GuardResult {
             {
               phase: "REPORT",
               action:
-                "في حال وجود ضغط أو طلب رمز سري، ألغِ العملية وأبلغ داخل Vigilance IA.",
+                "في حال وجود ضغط أو طلب رمز سري، ألغِ العملية وأبلغ داخل Keno.",
             },
           ]
         : [
@@ -598,7 +636,7 @@ export function evaluateGuardHeuristics(input: GuardRequest): GuardResult {
               action:
                 verdict === "SAFE"
                   ? "Take 3 seconds to confirm the beneficiary name and exact amount."
-                  : "Pause this transfer while any doubt remains.",
+                  : "Take a pause: never confirm a transfer under pressure.",
             },
             {
               phase: "VERIFY",
@@ -608,7 +646,7 @@ export function evaluateGuardHeuristics(input: GuardRequest): GuardResult {
             {
               phase: "REPORT",
               action:
-                "If anyone pressured you or asked for a code, cancel and report in Vigilance IA.",
+                "If anyone pressured you or asked for a code, cancel and report in Keno.",
             },
           ];
 
@@ -620,3 +658,5 @@ export function evaluateGuardHeuristics(input: GuardRequest): GuardResult {
     coolingOffSeconds,
   };
 }
+
+export const evaluatePauseHeuristics = evaluateGuardHeuristics;

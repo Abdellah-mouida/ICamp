@@ -15,7 +15,7 @@ import {
 } from "@/lib/ai/merge";
 import { buildHeuristicAnalysisResult } from "@/lib/ai/heuristics";
 
-describe("Vigilance IA fixture accuracy", () => {
+describe("Keno fixture accuracy", () => {
   it("matches expected risk level on all 40 LINK_FIXTURES", () => {
     for (const fixture of LINK_FIXTURES) {
       const result = analyzeLinkStatic({

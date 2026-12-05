@@ -898,7 +898,7 @@ function finalizeLinkResult(params: {
         {
           phase: "REPORT",
           action:
-            "Signalez ce lien suspect dans Vigilance IA pour protéger les autres clients.",
+            "Signalez ce lien suspect dans Keno pour protéger les autres clients.",
         },
       ],
       en: [
@@ -917,7 +917,7 @@ function finalizeLinkResult(params: {
         {
           phase: "REPORT",
           action:
-            "Report this suspicious link inside Vigilance IA to help protect other customers.",
+            "Report this suspicious link inside Keno to help protect other customers.",
         },
       ],
       ar: [
@@ -936,7 +936,7 @@ function finalizeLinkResult(params: {
         {
           phase: "REPORT",
           action:
-            "أبلغ عن هذا الرابط المشبوه داخل Vigilance IA لحماية باقي الزبائن.",
+            "أبلغ عن هذا الرابط المشبوه داخل Keno لحماية باقي الزبائن.",
         },
       ],
     };
@@ -957,9 +957,9 @@ function finalizeLinkResult(params: {
   };
 
   const reportToByLocale: Record<AiLocale, string> = {
-    fr: `Signalez dans Vigilance IA et contactez la banque via ${officialUrl}`,
-    en: `Report in Vigilance IA and contact the bank via ${officialUrl}`,
-    ar: `أبلغ عبر Vigilance IA وتواصل مع البنك عبر ${officialUrl}`,
+    fr: `Signalez dans Keno et contactez la banque via ${officialUrl}`,
+    en: `Report in Keno and contact the bank via ${officialUrl}`,
+    ar: `أبلغ عبر Keno وتواصل مع البنك عبر ${officialUrl}`,
   };
 
   return {
