@@ -11,35 +11,38 @@
   --card: #FFFFFF;
   --border: rgba(43, 47, 54, 0.12);
   --text: #2B2F36;
-  --muted: #5A606B;
+  --muted: #4F545E;
 
   /* Glass Surface — Light */
   --glass-bg: rgba(255, 255, 255, 0.84);
   --glass-border: rgba(43, 47, 54, 0.08);
 
   /* Brand & Identity */
-  --brand: #E8442E;
-  --brand-hover: #D23621;
+  --brand: #C82D1A;
+  --brand-hover: #B02413;
   --brand-soft: rgba(232, 68, 46, 0.10);
   --brand-gold: #F6B21B;
   --brand-gold-soft: rgba(246, 178, 27, 0.14);
-  --brand-teal: #0F8B8D;
+  --brand-teal: #096365;
   --brand-teal-soft: rgba(15, 139, 141, 0.12);
 
   /* Legacy alias tokens mapped cleanly to brand */
-  --brand-from: #E8442E;
-  --brand-to: #D23621;
+  --brand-from: #D23621;
+  --brand-to: #B91C1C;
   --brand-accent: #F6B21B;
-  --brand-gradient: linear-gradient(135deg, #E8442E 0%, #D23621 100%);
+  --brand-gradient: linear-gradient(135deg, #D23621 0%, #B91C1C 100%);
 
-  /* Semantic Risk Tokens (Strictly reserved for risk & verification states) */
-  --safe: #2E9E5B;
+  /* Semantic Risk Tokens (WCAG AA >= 4.5:1 text + vivid dot tokens) */
+  --safe: #1D7843;
+  --safe-dot: #2E9E5B;
   --safe-soft: rgba(46, 158, 91, 0.12);
-  --suspicious: #F28C28;
+  --suspicious: #9B5106;
+  --suspicious-dot: #F28C28;
   --suspicious-soft: rgba(242, 140, 40, 0.14);
-  --dangerous: #D62828;
+  --dangerous: #B31D1D;
+  --dangerous-dot: #D62828;
   --dangerous-soft: rgba(214, 40, 40, 0.12);
-  --info: #0F8B8D;
+  --info: #096365;
   --info-soft: rgba(15, 139, 141, 0.12);
 
   /* Focus Ring */
@@ -107,22 +110,25 @@
   --glass-border: rgba(250, 247, 242, 0.10);
 
   /* Brand — Dark */
-  --brand: #E8442E;
-  --brand-hover: #F25A45;
-  --brand-soft: rgba(232, 68, 46, 0.18);
+  --brand: #FF7866;
+  --brand-hover: #FF9485;
+  --brand-soft: rgba(232, 68, 46, 0.22);
   --brand-gold: #F6B21B;
-  --brand-gold-soft: rgba(246, 178, 27, 0.18);
-  --brand-teal: #18A8AA;
-  --brand-teal-soft: rgba(24, 168, 170, 0.18);
+  --brand-gold-soft: rgba(246, 178, 27, 0.20);
+  --brand-teal: #38D4D6;
+  --brand-teal-soft: rgba(24, 168, 170, 0.22);
 
   /* Semantic Soft Tints — Dark */
-  --safe: #34B368;
+  --safe: #4ADE80;
+  --safe-dot: #2E9E5B;
   --safe-soft: rgba(52, 179, 104, 0.18);
-  --suspicious: #F59E42;
+  --suspicious: #FBBF24;
+  --suspicious-dot: #F28C28;
   --suspicious-soft: rgba(245, 158, 66, 0.18);
-  --dangerous: #EF4444;
+  --dangerous: #FF8080;
+  --dangerous-dot: #D62828;
   --dangerous-soft: rgba(239, 68, 68, 0.18);
-  --info: #18A8AA;
+  --info: #38D4D6;
   --info-soft: rgba(24, 168, 170, 0.18);
 
   /* shadcn/ui semantic bridge — Dark */
@@ -132,7 +138,7 @@
   --popover: var(--surface);
   --popover-foreground: var(--text);
   --primary: var(--brand);
-  --primary-foreground: #FFFFFF;
+  --primary-foreground: #12151C;
   --secondary: #2A303E;
   --secondary-foreground: var(--text);
   --muted-foreground: var(--muted);
@@ -166,6 +172,7 @@
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-text: var(--text);
   --color-surface: var(--surface);
   --color-background: var(--background);
   --color-foreground: var(--foreground);

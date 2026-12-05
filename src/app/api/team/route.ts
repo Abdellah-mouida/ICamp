@@ -11,7 +11,7 @@ import {
 } from "@/lib/team-schemas";
 
 function revalidateTeamCaches(): void {
-  revalidateTag(TEAM_MEMBERS_CACHE_TAG);
+  revalidateTag(TEAM_MEMBERS_CACHE_TAG, { expire: 0 });
   for (const locale of routing.locales) {
     revalidatePath(`/${locale}`);
     revalidatePath(`/${locale}/team/manage`);

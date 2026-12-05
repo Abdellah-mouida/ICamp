@@ -103,7 +103,7 @@ export function ModulesSection(): ReactElement {
                     "w-full rounded-2xl border p-5 text-start transition-all duration-300",
                     isActive
                       ? "border-brand/60 bg-card shadow-md"
-                      : "border-border bg-bg/70 opacity-85 hover:opacity-100",
+                      : "border-border bg-bg hover:border-brand/40",
                   )}
                 >
                   <div className="flex items-start justify-between gap-3">

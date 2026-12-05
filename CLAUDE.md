@@ -30,7 +30,7 @@
 
 | Layer | Technology |
 | --- | --- |
-| Framework | Next.js 15 (App Router) |
+| Framework | Next.js 16 (App Router, `proxy.ts`, Turbopack) |
 | Language | TypeScript (`strict: true`) |
 | Styling & UI | Tailwind CSS v4, `shadcn/ui`, `lucide-react` |
 | Animation & Smooth Scroll | Framer Motion, GSAP + ScrollTrigger, Lenis |

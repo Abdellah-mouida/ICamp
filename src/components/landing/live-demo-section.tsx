@@ -78,16 +78,16 @@ export function LiveDemoSection(): ReactElement {
     };
   });
 
+  const effectiveRevealedSteps = prefersReducedMotion ? 3 : revealedSteps;
+
   useEffect(() => {
-    if (prefersReducedMotion) {
-      setRevealedSteps(3);
-      return;
-    }
-    setRevealedSteps(0);
+    if (prefersReducedMotion) return;
+    const t0 = window.setTimeout(() => setRevealedSteps(0), 0);
     const t1 = window.setTimeout(() => setRevealedSteps(1), 350);
     const t2 = window.setTimeout(() => setRevealedSteps(2), 950);
     const t3 = window.setTimeout(() => setRevealedSteps(3), 1550);
     return () => {
+      window.clearTimeout(t0);
       window.clearTimeout(t1);
       window.clearTimeout(t2);
       window.clearTimeout(t3);
@@ -158,10 +158,10 @@ export function LiveDemoSection(): ReactElement {
     { label: t("clues.unofficialLink"), severity: "high" },
   ];
 
-  const isStepSequenceDone = revealedSteps >= 3;
+  const isStepSequenceDone = effectiveRevealedSteps >= 3;
   const activeLight: TrafficLightState = isStepSequenceDone
     ? result.riskLevel
-    : revealedSteps >= 1
+    : effectiveRevealedSteps >= 1
       ? "SUSPICIOUS"
       : "SAFE";
 
@@ -214,11 +214,13 @@ export function LiveDemoSection(): ReactElement {
                   <div className="flex items-center justify-between text-xs font-semibold text-muted">
                     <span>{t("redFlagsTitle")}</span>
                     <span>
-                      {t("stepIndicator", { step: Math.min(3, revealedSteps) })}
+                      {t("stepIndicator", {
+                        step: Math.min(3, effectiveRevealedSteps),
+                      })}
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {stepClues.slice(0, revealedSteps).map((clue) => (
+                    {stepClues.slice(0, effectiveRevealedSteps).map((clue) => (
                       <ClueChip
                         key={clue.label}
                         label={clue.label}

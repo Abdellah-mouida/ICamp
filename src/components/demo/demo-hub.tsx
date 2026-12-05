@@ -27,7 +27,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 
 export function DemoHub(): ReactElement {
   const t = useTranslations("demoHub");
-  const tControls = useTranslations("controls");
+  const tBrand = useTranslations("brand");
   const router = useRouter();
 
   const [sessionReady, setSessionReady] = useState(false);
@@ -53,7 +53,24 @@ export function DemoHub(): ReactElement {
   }
 
   useEffect(() => {
-    ensurePromiseRef.current = initGuestSession("start");
+    let active = true;
+    const promise = fetch("/api/demo/guest", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ persona: "student", action: "start" }),
+    })
+      .then((res) => {
+        if (res.ok && active) {
+          setSessionReady(true);
+          return true;
+        }
+        return false;
+      })
+      .catch(() => false);
+    ensurePromiseRef.current = promise;
+    return () => {
+      active = false;
+    };
   }, []);
 
   async function launchModule(href: string): Promise<void> {
@@ -127,7 +144,7 @@ export function DemoHub(): ReactElement {
               <span>Vigilance IA</span>
             </Link>
             <Badge className="rounded-full bg-info-soft px-3 py-1 text-[11px] font-semibold text-info">
-              {tControls("demoBadge")}
+              {tBrand("demoBadge")}
             </Badge>
           </div>
 

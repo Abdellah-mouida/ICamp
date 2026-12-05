@@ -29,11 +29,7 @@ export function CountUp({
   const [value, setValue] = useState<number>(0);
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      setValue(to);
-      return;
-    }
-    if (!inView) return;
+    if (prefersReducedMotion || !inView) return;
 
     let frameId = 0;
     const start = performance.now();
@@ -54,6 +50,8 @@ export function CountUp({
     return () => cancelAnimationFrame(frameId);
   }, [inView, to, durationMs, prefersReducedMotion]);
 
+  const displayedValue = prefersReducedMotion ? to : value;
+
   const formatter = useMemo(() => {
     const numberLocale =
       locale === "ar" ? "ar-MA-u-nu-latn" : locale === "en" ? "en-US" : "fr-MA";
@@ -65,8 +63,8 @@ export function CountUp({
 
   const formatted =
     decimals > 0
-      ? formatter.format(Number(value.toFixed(decimals)))
-      : formatter.format(Math.round(value));
+      ? formatter.format(Number(displayedValue.toFixed(decimals)))
+      : formatter.format(Math.round(displayedValue));
 
   return (
     <span ref={ref} className={cn("tabular-nums", className)}>

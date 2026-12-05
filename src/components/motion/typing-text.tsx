@@ -18,32 +18,35 @@ export function TypingText({
   showCursor = true,
 }: TypingTextProps): ReactElement {
   const prefersReducedMotion = useReducedMotion();
-  const [visibleCount, setVisibleCount] = useState<number>(
-    prefersReducedMotion ? text.length : 0
-  );
+  const [progress, setProgress] = useState<{ text: string; count: number }>({
+    text,
+    count: 0,
+  });
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      setVisibleCount(text.length);
-      return;
-    }
+    if (prefersReducedMotion) return;
 
-    setVisibleCount(0);
     const step = Math.max(1, Math.ceil(text.length / 80));
     const timer = window.setInterval(() => {
-      setVisibleCount((prev) => {
-        const next = prev + step;
+      setProgress((prev) => {
+        const base = prev.text === text ? prev.count : 0;
+        const next = base + step;
         if (next >= text.length) {
           window.clearInterval(timer);
-          return text.length;
+          return { text, count: text.length };
         }
-        return next;
+        return { text, count: next };
       });
     }, speedMs);
 
     return () => window.clearInterval(timer);
   }, [text, speedMs, prefersReducedMotion]);
 
+  const visibleCount = prefersReducedMotion
+    ? text.length
+    : progress.text === text
+      ? progress.count
+      : 0;
   const isTyping = !prefersReducedMotion && visibleCount < text.length;
 
   return (

@@ -1,14 +1,16 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { headers } from "next/headers";
 import { z } from "zod";
+import { routing } from "@/i18n/routing";
 import { getClientIp, rateLimiter } from "@/lib/rate-limit";
 import {
   clearTeamAdminSessionCookie,
   setTeamAdminSessionCookie,
   verifyTeamAdminPasscode,
 } from "@/lib/session";
+import { TEAM_MEMBERS_CACHE_TAG } from "@/lib/team";
 
 const passcodeSchema = z.object({
   code: z.string().trim().min(1).max(128),
@@ -69,4 +71,12 @@ export async function logoutTeamAdminAction(): Promise<void> {
   revalidatePath("/fr/team/manage");
   revalidatePath("/en/team/manage");
   revalidatePath("/ar/team/manage");
+}
+
+export async function refreshTeamCacheAction(): Promise<void> {
+  updateTag(TEAM_MEMBERS_CACHE_TAG);
+  for (const locale of routing.locales) {
+    revalidatePath(`/${locale}`);
+    revalidatePath(`/${locale}/team/manage`);
+  }
 }

@@ -89,9 +89,9 @@ export function ReportsView({
   const [reportNote, setReportNote] = useState<string>("");
   const [linkedAnalysisId, setLinkedAnalysisId] = useState<string>("NONE");
   const [submittingReport, setSubmittingReport] = useState<boolean>(false);
+  const [nowMs] = useState<number>(() => Date.now());
 
   const filteredAnalyses = useMemo(() => {
-    const now = Date.now();
     return analyses.filter((item) => {
       if (riskFilter !== "ALL" && item.riskLevel !== riskFilter) {
         return false;
@@ -100,15 +100,15 @@ export function ReportsView({
         return false;
       }
       if (dateFilter === "7D") {
-        const age = now - new Date(item.createdAt).getTime();
+        const age = nowMs - new Date(item.createdAt).getTime();
         if (age > 7 * 86_400_000) return false;
       } else if (dateFilter === "30D") {
-        const age = now - new Date(item.createdAt).getTime();
+        const age = nowMs - new Date(item.createdAt).getTime();
         if (age > 30 * 86_400_000) return false;
       }
       return true;
     });
-  }, [analyses, riskFilter, channelFilter, dateFilter]);
+  }, [analyses, riskFilter, channelFilter, dateFilter, nowMs]);
 
   const totalPages = Math.max(1, Math.ceil(filteredAnalyses.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);

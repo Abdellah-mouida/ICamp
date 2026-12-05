@@ -1,6 +1,6 @@
 # Vigilance IA — Vercel Deployment Checklist
 
-Production deployment guide for **Vigilance IA** (Next.js 15 App Router + Neon Postgres + Prisma 7 + Google Gemini via `@google/genai`).
+Production deployment guide for **Vigilance IA** (Next.js 16 App Router + Neon Postgres + Prisma 7 + Google Gemini via `@google/genai`).
 
 > **Architecture note:** Neon Postgres (via Prisma) is the only database/backend service. Sessions use signed `httpOnly` cookies (`SESSION_SECRET`). All money, accounts, SMS, URLs, and customers are fictional demo data (`Démo – données fictives`).
 
@@ -66,7 +66,7 @@ In **Vercel Project → Settings → Environment Variables**, add the following 
 
 1. **Connect Repo**: Import the GitHub repository in Vercel.
    - **Framework Preset**: Next.js
-   - **Node.js Version**: `20.x` or `22.x` (`package.json` `engines.node` is `>=20.9.0 <23.0.0`)
+   - **Node.js Version**: `22.x` (`package.json` `engines.node` is `22.x`)
    - **Install Command**: `pnpm install` (triggers `postinstall` → `prisma generate`)
    - **Build Command**: `pnpm run build` (runs `scripts/safe-migrate.mjs` → `prisma migrate deploy` when `VERCEL=1`, then `next build`)
 2. **Region & Timeouts (`vercel.json` + Route Exports)**:

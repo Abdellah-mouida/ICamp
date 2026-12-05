@@ -441,7 +441,7 @@ export function LinkChecker({
                           className={cn(
                             "rounded-full px-2.5 py-1 font-semibold",
                             inputType === "link"
-                              ? "bg-primary text-white"
+                              ? "bg-primary text-primary-foreground"
                               : "text-muted",
                           )}
                         >
@@ -453,7 +453,7 @@ export function LinkChecker({
                           className={cn(
                             "rounded-full px-2.5 py-1 font-semibold",
                             inputType === "qr"
-                              ? "bg-primary text-white"
+                              ? "bg-primary text-primary-foreground"
                               : "text-muted",
                           )}
                         >

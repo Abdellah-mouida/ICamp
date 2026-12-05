@@ -20,7 +20,11 @@ export default async function TeamManagePage({
 
   const authenticated = await isTeamAdminAuthenticated();
   if (!authenticated) {
-    return <PasscodeGate />;
+    return (
+      <main id="main-content">
+        <PasscodeGate />
+      </main>
+    );
   }
 
   let members: TeamMemberItem[] = [];
@@ -44,5 +48,9 @@ export default async function TeamManagePage({
     }
   }
 
-  return <TeamManager initialMembers={members} />;
+  return (
+    <main id="main-content">
+      <TeamManager initialMembers={members} />
+    </main>
+  );
 }

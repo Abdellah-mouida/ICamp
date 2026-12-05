@@ -1127,28 +1127,42 @@
     "cluesTitle": "Signaux repérés dans l’appel"
   },
   "stepUp": {
+    "stepIndicator": "Étape {step}/3",
     "title": "Double vérification d’identité",
-    "subtitle": "Simulation de protection renforcée : reconnaissance faciale (Face ID) + empreinte numérique de l’appareil.",
-    "privacyNote": "Confidentialité : l’aperçu caméra reste 100% local (aucune image envoyée ni stockée) et l’empreinte appareil est hachée en SHA-256 côté client.",
-    "step1Title": "Étape 1 · Vérification faciale (Face ID)",
-    "step1Desc": "Simulation de scan facial (caméra locale optionnelle, repli automatique si refusée).",
+    "privacyConsent": "Confidentialité : l’aperçu caméra reste 100 % local (aucune image envoyée ni stockée) et l’empreinte appareil est hachée en SHA-256 côté client.",
+    "faceScanning": "Analyse faciale simulée en cours…",
+    "faceReady": "Prêt pour la vérification faciale (Face ID)",
+    "faceHint": "Simulation Web : activez l’aperçu local ou lancez directement le scan facial simulé.",
     "enableCamera": "Tester l’aperçu caméra local",
+    "stopCamera": "Arrêter la caméra",
     "cameraDeniedFallback": "Caméra indisponible ou refusée — mode simulation activé.",
-    "runFaceScan": "Lancer le scan facial simulé",
-    "faceScanPassed": "Vérification faciale simulée réussie",
-    "step2Title": "Étape 2 · Empreinte numérique de l’appareil (SHA-256)",
-    "step2Desc": "Compare le hash SHA-256 des signaux de cet appareil avec l’appareil de confiance enregistré.",
-    "simulateNewDevice": "Simuler un nouvel appareil inconnu",
-    "deviceHashLabel": "Empreinte SHA-256 calculée",
-    "verifyButton": "Valider la double vérification",
-    "verifying": "Vérification en cours...",
+    "simulateFaceFail": "Simuler un échec facial",
+    "confirmFaceStep": "Lancer la vérification Face ID",
+    "fingerprintTitle": "Empreinte numérique de l’appareil (SHA-256)",
+    "newDeviceBadge": "Nouvel appareil détecté",
+    "knownDeviceBadge": "Appareil reconnu",
+    "shaLabel": "Empreinte SHA-256 calculée",
+    "enrolledLabel": "Appareil enregistré",
+    "simulateNewDeviceLabel": "Simuler un nouvel appareil inconnu",
+    "back": "Retour",
+    "verifyNow": "Valider la double vérification",
+    "verifyError": "Impossible de finaliser la vérification.",
     "outcomes": {
-      "VERIFIED": "Identité vérifiée (Face ID + appareil reconnu)",
-      "CHALLENGE": "Défi supplémentaire requis (nouvel appareil ou signal inhabituel)",
-      "BLOCKED": "Opération bloquée par sécurité (risque cumulé trop élevé)"
+      "VERIFIED": {
+        "title": "Identité vérifiée",
+        "desc": "Face ID simulé validé et empreinte numérique reconnue."
+      },
+      "CHALLENGE": {
+        "title": "Défi supplémentaire requis",
+        "desc": "Nouvel appareil ou comportement inhabituel : vérifiez par le canal officiel avant de continuer."
+      },
+      "BLOCKED": {
+        "title": "Opération bloquée par sécurité",
+        "desc": "Vérification faciale échouée ou risque cumulé trop élevé."
+      }
     },
-    "doneButton": "Continuer",
-    "closeButton": "Fermer"
+    "hashedOnlyNote": "Seule l’empreinte hachée SHA-256 est enregistrée en base — aucune photo biométrique.",
+    "done": "Continuer"
   },
   "callGuardianPage": {
     "eyebrow": "Gardien de l’appel",

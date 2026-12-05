@@ -28,8 +28,13 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  turbopack: {},
   images: {
     formats: ["image/avif", "image/webp"],
+    localPatterns: [
+      { pathname: "/logos/**" },
+      { pathname: "/api/team/*/photo" },
+    ],
   },
   async redirects() {
     return [

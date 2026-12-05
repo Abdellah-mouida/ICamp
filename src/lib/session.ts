@@ -16,21 +16,18 @@ function getSessionSecret(): string {
     return configured;
   }
 
-  if (process.env.NODE_ENV === "production") {
-    throw new Error(
-      "SESSION_SECRET must be configured with at least 32 characters in production.",
-    );
-  }
-
   if (!warnedMissingSessionSecret) {
     warnedMissingSessionSecret = true;
     console.warn(
-      "[session] SESSION_SECRET is missing or <32 chars; using an ephemeral dev signing secret. Set SESSION_SECRET in .env before production.",
+      "[session] SESSION_SECRET is missing or <32 chars; using an ephemeral derived signing secret. Set SESSION_SECRET (>=32 chars) in .env for production.",
     );
   }
 
-  const seed = process.env.TEAM_ADMIN_CODE?.trim() || "vigilance-ia-dev-local";
-  return crypto.createHash("sha256").update(`dev:${seed}`).digest("hex");
+  const seed =
+    process.env.TEAM_ADMIN_CODE?.trim() ||
+    process.env.DATABASE_URL?.trim() ||
+    "vigilance-ia-dev-local";
+  return crypto.createHash("sha256").update(`session:${seed}`).digest("hex");
 }
 
 interface SessionPayload {

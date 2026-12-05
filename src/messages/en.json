@@ -1127,28 +1127,42 @@
     "cluesTitle": "Signals spotted in the call"
   },
   "stepUp": {
+    "stepIndicator": "Step {step}/3",
     "title": "Double identity verification",
-    "subtitle": "Step-up protection simulation: facial verification (Face ID) + SHA-256 device fingerprint.",
-    "privacyNote": "Privacy: camera preview stays 100% local (never stored or sent) and device signals are SHA-256 hashed client-side.",
-    "step1Title": "Step 1 · Facial verification (Face ID)",
-    "step1Desc": "Simulated face scan (optional local camera preview, falls back cleanly if denied).",
+    "privacyConsent": "Privacy: camera preview stays 100% local (never stored or sent) and device signals are SHA-256 hashed client-side.",
+    "faceScanning": "Running simulated face scan…",
+    "faceReady": "Ready for facial verification (Face ID)",
+    "faceHint": "Web simulation: enable the optional local preview or launch the simulated Face ID scan.",
     "enableCamera": "Try local camera preview",
+    "stopCamera": "Stop camera",
     "cameraDeniedFallback": "Camera unavailable or denied — simulation mode active.",
-    "runFaceScan": "Run simulated face scan",
-    "faceScanPassed": "Simulated facial check passed",
-    "step2Title": "Step 2 · Digital Device Fingerprint (SHA-256)",
-    "step2Desc": "Compares this device SHA-256 hash against the enrolled trusted device.",
-    "simulateNewDevice": "Simulate an unknown new device",
-    "deviceHashLabel": "Computed SHA-256 hash",
-    "verifyButton": "Complete double verification",
-    "verifying": "Verifying...",
+    "simulateFaceFail": "Simulate face check failure",
+    "confirmFaceStep": "Run Face ID verification",
+    "fingerprintTitle": "Digital Device Fingerprint (SHA-256)",
+    "newDeviceBadge": "New device detected",
+    "knownDeviceBadge": "Recognized device",
+    "shaLabel": "Computed SHA-256 hash",
+    "enrolledLabel": "Enrolled device",
+    "simulateNewDeviceLabel": "Simulate an unknown new device",
+    "back": "Back",
+    "verifyNow": "Complete double verification",
+    "verifyError": "Unable to complete verification.",
     "outcomes": {
-      "VERIFIED": "Identity verified (Face ID + trusted device)",
-      "CHALLENGE": "Extra challenge required (unrecognized device or unusual signal)",
-      "BLOCKED": "Action blocked for safety (combined risk too high)"
+      "VERIFIED": {
+        "title": "Identity verified",
+        "desc": "Simulated Face ID passed and device fingerprint matched."
+      },
+      "CHALLENGE": {
+        "title": "Extra challenge required",
+        "desc": "Unrecognized device or unusual signal: verify via official channel before proceeding."
+      },
+      "BLOCKED": {
+        "title": "Blocked for your safety",
+        "desc": "Facial check failed or combined risk is too high."
+      }
     },
-    "doneButton": "Continue",
-    "closeButton": "Close"
+    "hashedOnlyNote": "Only the SHA-256 device hash is saved in the database — zero biometric images.",
+    "done": "Continue"
   },
   "callGuardianPage": {
     "eyebrow": "Call Guardian",

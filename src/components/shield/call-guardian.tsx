@@ -81,13 +81,17 @@ export function CallGuardian({
 
   useEffect(() => {
     if (!playing || !activeScenario || hungUp) return;
-    if (visibleLines >= activeScenario.lines.length) {
-      setPlaying(false);
-      return;
-    }
+    const total = activeScenario.lines.length;
+    if (visibleLines >= total) return;
     const timer = window.setTimeout(
       () => {
-        setVisibleLines((n) => Math.min(activeScenario.lines.length, n + 1));
+        setVisibleLines((n) => {
+          const next = Math.min(total, n + 1);
+          if (next >= total) {
+            setPlaying(false);
+          }
+          return next;
+        });
       },
       Math.round(1500 / speed),
     );
@@ -369,7 +373,7 @@ export function CallGuardian({
                             className={cn(
                               "rounded-lg px-2 py-1 font-semibold tabular-nums",
                               speed === spd
-                                ? "bg-primary text-white"
+                                ? "bg-primary text-primary-foreground"
                                 : "text-muted",
                             )}
                           >

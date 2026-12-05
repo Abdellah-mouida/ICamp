@@ -87,8 +87,9 @@ export function JuryPresentation({
   teamMembers,
 }: JuryPresentationProps): ReactElement {
   const t = useTranslations("juryMode");
-  const tControls = useTranslations("controls");
+  const tBrand = useTranslations("brand");
   const tDemo = useTranslations("demo");
+  const tMandatory = useTranslations("mandatory");
   const locale = useLocale() as "fr" | "en" | "ar";
 
   const [step, setStep] = useState(0);
@@ -101,9 +102,9 @@ export function JuryPresentation({
 
   const trafficLabels = useMemo(
     () => ({
-      safe: tDemo("riskLevels.SAFE"),
-      suspicious: tDemo("riskLevels.SUSPICIOUS"),
-      dangerous: tDemo("riskLevels.DANGEROUS"),
+      safe: tDemo("riskLevels.safe"),
+      suspicious: tDemo("riskLevels.suspicious"),
+      dangerous: tDemo("riskLevels.dangerous"),
     }),
     [tDemo],
   );
@@ -171,10 +172,11 @@ export function JuryPresentation({
   // Step 2 SMS progressive clue highlight
   useEffect(() => {
     if (step !== 1) return;
-    setSmsCluePhase(1);
+    const t0 = setTimeout(() => setSmsCluePhase(1), 0);
     const t1 = setTimeout(() => setSmsCluePhase(2), 550);
     const t2 = setTimeout(() => setSmsCluePhase(3), 1100);
     return () => {
+      clearTimeout(t0);
       clearTimeout(t1);
       clearTimeout(t2);
     };
@@ -274,7 +276,7 @@ export function JuryPresentation({
               </Link>
             </Button>
             <Badge className="rounded-full bg-info-soft px-3 py-1 text-[11px] font-semibold text-info">
-              {tControls("demoBadge")}
+              {tBrand("demoBadge")}
             </Badge>
             <Badge variant="outline" className="border-border bg-card text-xs font-bold tabular-nums">
               {step + 1} / {TOTAL_STEPS}
@@ -396,7 +398,7 @@ export function JuryPresentation({
               <SponsorLogos size="md" />
             </div>
             <div className="flex justify-center lg:col-span-5">
-              <PhoneFrame badgeText={tControls("demoBadge")}>
+              <PhoneFrame badgeText={tBrand("demoBadge")}>
                 <div className="flex flex-col items-center justify-center gap-4 py-8 text-center">
                   <div className="brand-gradient flex size-16 items-center justify-center rounded-3xl text-white shadow-md">
                     <ShieldCheck className="size-8" strokeWidth={1.75} aria-hidden="true" />
@@ -592,7 +594,7 @@ export function JuryPresentation({
             <Card className="rounded-3xl border-border bg-card shadow-sm">
               <CardContent className="space-y-4 p-6">
                 <Badge className="bg-info-soft text-xs font-semibold text-info">
-                  {tControls("simulationLabel")}
+                  {tMandatory("simulationLabel")}
                 </Badge>
                 <div className="flex items-center gap-3">
                   <div className="flex size-12 items-center justify-center rounded-2xl bg-info/10 text-info">

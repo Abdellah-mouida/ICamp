@@ -39,7 +39,7 @@ export async function Footer(): Promise<ReactElement> {
             </Link>
             <Link
               href="/team/manage"
-              className="min-h-[44px] inline-flex items-center text-muted/80 underline-offset-4 hover:text-text hover:underline"
+              className="min-h-[44px] inline-flex items-center text-muted underline-offset-4 hover:text-text hover:underline"
             >
               {tFooter("links.manageTeam")}
             </Link>

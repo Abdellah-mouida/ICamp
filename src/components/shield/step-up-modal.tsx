@@ -73,7 +73,7 @@ export function StepUpModal({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
 
-  function stopCamera(): void {
+  const stopCamera = (): void => {
     if (streamRef.current) {
       for (const track of streamRef.current.getTracks()) {
         track.stop();
@@ -81,10 +81,24 @@ export function StepUpModal({
       streamRef.current = null;
     }
     setCameraActive(false);
-  }
+  };
 
   useEffect(() => {
     if (!open) {
+      return () => {
+        if (streamRef.current) {
+          for (const track of streamRef.current.getTracks()) {
+            track.stop();
+          }
+          streamRef.current = null;
+        }
+      };
+    }
+    return undefined;
+  }, [open]);
+
+  function handleDialogOpenChange(nextOpen: boolean): void {
+    if (!nextOpen) {
       stopCamera();
       setStep(1);
       setFaceScanning(false);
@@ -93,7 +107,8 @@ export function StepUpModal({
       setResult(null);
       setCameraDenied(false);
     }
-  }, [open]);
+    onOpenChange(nextOpen);
+  }
 
   useEffect(() => {
     if (!open || step !== 2) return;
@@ -195,7 +210,7 @@ export function StepUpModal({
     : "…";
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleDialogOpenChange}>
       <DialogContent className="max-w-lg rounded-3xl border-border bg-card p-6 text-text">
         <DialogHeader className="space-y-2 text-start">
           <div className="flex flex-wrap items-center gap-2">

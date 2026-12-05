@@ -1,4 +1,4 @@
-import { unstable_cache } from "next/cache";
+import { cache } from "react";
 import { isDatabaseConfigured, prisma } from "@/lib/prisma";
 
 export const TEAM_MEMBERS_CACHE_TAG = "team-members";
@@ -33,7 +33,7 @@ export const DEV_PREVIEW_TEAM_MEMBERS: TeamMemberItem[] = [
     id: "dev-member-2",
     fullName: "Youssef El Amrani",
     role: "Full-Stack Architect",
-    bio: "Builds the Next.js App Router bank shell and Transaction Guard APIs.",
+    bio: "Builds the Next.js App Router bank shell and verification APIs.",
     photoUrl: null,
     linkedin: "https://linkedin.com",
     github: "https://github.com",
@@ -43,7 +43,7 @@ export const DEV_PREVIEW_TEAM_MEMBERS: TeamMemberItem[] = [
     id: "dev-member-3",
     fullName: "Kenza Tazi",
     role: "Product & UX Designer",
-    bio: "Crafts calm, accessible STOP → VERIFY → REPORT experiences in FR/EN/AR.",
+    bio: "Crafts calm, accessible STOP → VÉRIFIER → SIGNALER experiences in FR/EN/AR.",
     photoUrl: null,
     linkedin: "https://linkedin.com",
     github: null,
@@ -71,7 +71,7 @@ export const DEV_PREVIEW_TEAM_MEMBERS: TeamMemberItem[] = [
   },
 ];
 
-const fetchCachedTeamMembers = unstable_cache(
+const fetchTeamMembersDeduped = cache(
   async (): Promise<TeamMemberItem[]> => {
     const rows = await prisma.teamMember.findMany({
       orderBy: [{ order: "asc" }, { createdAt: "asc" }],
@@ -88,16 +88,11 @@ const fetchCachedTeamMembers = unstable_cache(
     });
     return rows;
   },
-  ["team-members-list"],
-  {
-    tags: [TEAM_MEMBERS_CACHE_TAG],
-    revalidate: 60,
-  },
 );
 
 /**
- * Loads Team 15 members from Postgres ordered by `order` with Next.js cache tag
- * `team-members`. Returns `[]` gracefully if DATABASE_URL is missing or DB is unreachable.
+ * Loads Team 15 members from Postgres ordered by `order`.
+ * Returns `[]` gracefully if DATABASE_URL is missing or DB is unreachable.
  */
 export async function getTeamMembers(): Promise<TeamMemberItem[]> {
   if (!isDatabaseConfigured()) {
@@ -107,7 +102,7 @@ export async function getTeamMembers(): Promise<TeamMemberItem[]> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     return await Promise.race([
-      fetchCachedTeamMembers(),
+      fetchTeamMembersDeduped(),
       new Promise<TeamMemberItem[]>((_, reject) => {
         timer = setTimeout(() => reject(new Error("team_db_timeout")), 2000);
       }),

@@ -1,17 +1,17 @@
-# Vigilance IA — Master Pivot Progress
+# Keno — Master Refactor Progress
 
-Checklist for the pivot to **Vigilance IA** ("Un doute ? Vérifiez avant d'agir.") — iCamp Team 15.
+Checklist for refactoring to **Keno** (*"La pause qui vous protège."*) on Next.js 16 + React 19 — iCamp Team 15.
 
-- [x] **Step A**: Diagnose Vercel route issue (`next build` vs `--turbopack`, `vercel.json` invalid `functions` glob, `(bank)` `force-dynamic`, `team.ts` 2s timeout guard, `robots.ts` & `sitemap.ts`, `scripts/check-routes.mjs`), create `PROGRESS.md`
-- [x] **Step B**: Skills inventory; update `CLAUDE.md` and `DESIGN.md` for Vigilance IA concept, palette, typography, and rules
-- [x] **Step C**: Process sponsor logos with `sharp` (`trim()`), save PNGs with real dimensions, remove root originals & placeholder SVGs, build `<SponsorLogos />` & iCamp typographic wordmark
-- [x] **Step D**: Rebuild design system (`globals.css`, Tailwind tokens, Montserrat/Open Sans/Cairo) & shared components (`PhoneFrame`, `TrafficLight`, `RiskBadge`, `ClueChip`, `ReflexPanel`, `StepTimeline`, `BeforeAfterSplit`, `PersonaCard`, `CanvasGrid`, `Marquee`, `Reveal`, `Tilt`, `CountUp`, `PageTransition`)
-- [x] **Step E**: Prisma schema migration (`LinkCheck`, `CallCheck`, `IdentityCheck`, `User.profile` & `textScale`, `Channel` enum `CALL`/`LINK`/`QR`, `RiskLevel` `SAFE`/`SUSPICIOUS`/`DANGEROUS`), `fixtures/` (40 links, 10 QR, 15 SMS, 12 call scripts), updated seed
-- [x] **Step F**: Heuristics, Zod schemas, Gemini prompts, API routes for link/QR, call, and coach; golden fixture results
-- [x] **Step G**: Build Landing (`/`) and `/projet` (story, personas, situations, journey, before/after, limits, Business Model Canvas, architecture, jury Q&A)
-- [x] **Step H**: Build & restyle App pages (`/login`, `/dashboard`, `/call-guardian`, `/coach` with Face ID + Digital Fingerprint step-up, `/link-checker` with QR scan/upload, `/transfer`, `/academy`, `/reports`, 301 redirects)
-- [x] **Step I**: Build `/demo` hub and `/demo/jury` (keyboard shortcuts, speaker notes, 3-minute timer, offline golden fixtures)
-- [x] **Step J**: Complete & proofread FR, EN, and AR translations (RTL pass, number & date formatting)
-- [x] **Step K**: Quality polish (axe & `jsx-a11y`, Lighthouse performance, security headers & CSP, error boundaries/404/500, `README.md`, `DEMO_SCRIPT.md`)
-- [x] **Phase 9**: Deployment verification (`postinstall`, safe `prisma migrate deploy`, Node `engines`, `DEPLOY.md`, `/api/health`, live `scripts/check-routes.mjs`)
-- [ ] **Phase 10**: Complete testing suite (Vitest ≥ 80% coverage, fixture accuracy, API failure mocks, component tests, Playwright E2E + 20x jury run + visual + axe, Lighthouse, security audit, GitHub Actions CI, `TEST_REPORT.md`)
+- [x] **Step A**: Upgrade to Next.js 16.5.0 + React 19.3.1 + ESLint flat config (`proxy.ts`, async params/cookies/headers, `updateTag`/`revalidateTag`, top-level `turbopack`, `next typegen`, `vercel.json`/`CLAUDE.md`/`DEPLOY.md`), verify `typecheck`, `lint`, `vitest`, `build`, and `scripts/check-routes.mjs` (47/47 routes)
+- [ ] **Step B**: Skills inventory; rewrite `CLAUDE.md` and `DESIGN.md` for Keno (navy/blue/yellow, blur guardrails, Keno Call / Keno Link & QR / Keno Pause)
+- [ ] **Step C**: Process `/public/logos/keno.png` with `sharp` (trim, sample blue & yellow tokens), build animated `KenoMark`, generate favicon, apple-touch-icon, 1200x630 OG image, verify `<SponsorLogos />` & iCamp wordmark
+- [ ] **Step D**: Keno Design System (`globals.css`, aurora/radial/blur guardrails) & shared components (`GlassCard`, `SpotlightCard`, `PauseCard`, `PhoneFrame`, `TrafficLight`, `RiskBadge`, `ReflexPanel`, `ClueChip`, `StepTimeline`, `BeforeAfterSplit`, `PersonaCard`, `CanvasGrid`, `Marquee`, `Reveal`, `Tilt`, `CountUp`, `GradientText`, `AuroraBackground`)
+- [ ] **Step E**: Prisma schema migration (`PauseCheck` replacing `GuardCheck` with trigger signals, `pauseSeconds`, `userDecision`, `decisionAfterMs`; `LinkCheck`, `CallCheck`, `IdentityCheck`, `User.profile`/`textScale`, `Channel` enum `CALL`/`LINK`/`QR`, `RiskLevel` `SAFE`/`SUSPICIOUS`/`DANGEROUS`), fixtures & seed update
+- [ ] **Step F**: Heuristics, Zod schemas, Keno prompts (*"pause then choose"*), API routes (`/api/ai/link`, `/api/ai/call`, `/api/ai/pause`, `/api/ai/coach`, `/api/ai/analyze`), and golden fixture results
+- [ ] **Step G**: Home `/` (flagship dark-first landing) and `/projet` (personas, situations, Avant/Après, limits, 9-block BMC, architecture, jury Q&A)
+- [ ] **Step H**: Bank & module pages (`/login`, `/bank` dashboard + Scenario Director, `/keno-call`, `/keno-link`, `/keno-pause`, `/transfer`, `/ask`, `/academy`, `/reports`, 301 redirects)
+- [ ] **Step I**: `/demo` hub and `/demo/jury` (keyboard shortcuts, 3-minute timer, speaker notes, offline golden fixtures)
+- [ ] **Step J**: Complete & proofread FR, EN, AR translations (retire all old names, RTL pass, locale formatting)
+- [ ] **Step K**: Polish (axe & `jsx-a11y`, blur/backdrop mobile budget, security headers/CSP, error/404/500, `README.md`, `DEMO_SCRIPT.md`)
+- [ ] **Phase 9**: Deployment verification (`postinstall`, `prisma migrate deploy`, Node 22, `DEPLOY.md`, `/api/health`, live `scripts/check-routes.mjs`)
+- [ ] **Phase 10**: Complete testing suite (Vitest ≥80%, fixture accuracy, API/Next 16 tests, component tests, Playwright E2E + Scenario Director + 20x jury run, visual regression, axe, Lighthouse mobile + Slow 4G + 4x CPU, security audit, CI, `TEST_REPORT.md`)

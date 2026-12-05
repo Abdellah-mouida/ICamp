@@ -14,7 +14,7 @@ const PROTECTED_BANK_SEGMENTS = new Set([
   "reports",
 ]);
 
-export default function middleware(request: NextRequest): NextResponse {
+export function proxy(request: NextRequest): NextResponse {
   const { pathname } = request.nextUrl;
   const parts = pathname.split("/").filter(Boolean);
 

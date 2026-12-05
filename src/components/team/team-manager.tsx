@@ -33,7 +33,10 @@ import { useState, useTransition, type ReactElement } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
-import { logoutTeamAdminAction } from "@/app/[locale]/team/manage/actions";
+import {
+  logoutTeamAdminAction,
+  refreshTeamCacheAction,
+} from "@/app/[locale]/team/manage/actions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -304,6 +307,7 @@ export function TeamManager({ initialMembers }: TeamManagerProps): ReactElement 
 
       setFormOpen(false);
       setEditingMember(null);
+      await refreshTeamCacheAction();
       router.refresh();
     } catch {
       toast.error(t("toasts.error"));
@@ -330,6 +334,7 @@ export function TeamManager({ initialMembers }: TeamManagerProps): ReactElement 
       setMembers((prev) => prev.filter((m) => m.id !== deletingMember.id));
       toast.success(t("toasts.deleted"));
       setDeletingMember(null);
+      await refreshTeamCacheAction();
       router.refresh();
     } catch {
       toast.error(t("toasts.error"));
@@ -367,6 +372,7 @@ export function TeamManager({ initialMembers }: TeamManagerProps): ReactElement 
         return;
       }
       toast.success(t("toasts.reordered"));
+      await refreshTeamCacheAction();
       router.refresh();
     } catch {
       setMembers(previous);

@@ -59,7 +59,7 @@ const ITEMS: Array<{
     activeBg: "bg-safe-soft border-safe/40",
     activeRing: "shadow-[0_0_0_4px_var(--safe-soft)]",
     activeText: "text-safe",
-    dotColor: "bg-safe",
+    dotColor: "bg-[var(--safe-dot)]",
   },
   {
     key: "SUSPICIOUS",
@@ -68,7 +68,7 @@ const ITEMS: Array<{
     activeBg: "bg-suspicious-soft border-suspicious/40",
     activeRing: "shadow-[0_0_0_4px_var(--suspicious-soft)]",
     activeText: "text-suspicious",
-    dotColor: "bg-suspicious",
+    dotColor: "bg-[var(--suspicious-dot)]",
   },
   {
     key: "DANGEROUS",
@@ -77,7 +77,7 @@ const ITEMS: Array<{
     activeBg: "bg-dangerous-soft border-dangerous/40",
     activeRing: "shadow-[0_0_0_4px_var(--dangerous-soft)]",
     activeText: "text-dangerous",
-    dotColor: "bg-dangerous",
+    dotColor: "bg-[var(--dangerous-dot)]",
   },
 ];
 
@@ -120,8 +120,7 @@ export function TrafficLight({
               prefersReducedMotion
                 ? undefined
                 : {
-                    scale: isActive ? 1.02 : 0.98,
-                    opacity: isActive ? 1 : 0.45,
+                    scale: isActive ? 1.02 : 0.99,
                   }
             }
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
@@ -130,7 +129,7 @@ export function TrafficLight({
               padSize,
               isActive
                 ? `${item.activeBg} ${item.activeRing} font-bold ${item.activeText}`
-                : "border-transparent bg-transparent font-medium text-muted opacity-50",
+                : "border-transparent bg-transparent font-medium text-muted",
             )}
           >
             <span
@@ -138,7 +137,7 @@ export function TrafficLight({
               className={cn(
                 "shrink-0 rounded-full",
                 dotSize,
-                isActive ? item.dotColor : "bg-muted/35",
+                isActive ? item.dotColor : "bg-muted/35 opacity-60",
               )}
             />
             <Icon className="size-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
