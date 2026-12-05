@@ -22,13 +22,27 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+    value: "camera=(self), microphone=(), geolocation=(), browsing-topics=()",
   },
 ];
 
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
+  },
+  async redirects() {
+    return [
+      {
+        source: "/:locale(fr|en|ar)/shield",
+        destination: "/:locale/link-checker",
+        permanent: true,
+      },
+      {
+        source: "/shield",
+        destination: "/fr/link-checker",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [

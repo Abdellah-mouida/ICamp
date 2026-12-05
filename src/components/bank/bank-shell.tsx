@@ -8,7 +8,9 @@ import {
   GraduationCap,
   Home,
   LayoutDashboard,
+  Link2,
   LogOut,
+  PhoneCall,
   Shield,
   ShieldCheck,
   Users,
@@ -39,6 +41,8 @@ interface BankShellUser {
   name: string;
   email: string;
   persona: string;
+  profile?: "SENIOR" | "STUDENT" | "ENTREPRENEUR";
+  textScale?: number;
   securityScore: number;
 }
 
@@ -68,9 +72,10 @@ export function BankShell({
 
   const navItems = [
     { href: "/dashboard", label: t("dashboard"), icon: LayoutDashboard },
-    { href: "/transfer", label: t("transfer"), icon: ArrowLeftRight },
-    { href: "/shield", label: t("shield"), icon: Shield },
+    { href: "/link-checker", label: t("linkChecker"), icon: Link2 },
+    { href: "/call-guardian", label: t("callGuardian"), icon: PhoneCall },
     { href: "/coach", label: t("coach"), icon: BotMessageSquare },
+    { href: "/transfer", label: t("transfer"), icon: ArrowLeftRight },
     { href: "/academy", label: t("academy"), icon: GraduationCap },
     { href: "/reports", label: t("reports"), icon: Flag },
   ] as const;
@@ -302,7 +307,13 @@ export function BankShell({
           </div>
         </aside>
 
-        <main id="main-content" className="min-w-0 flex-1 pb-24 lg:pb-10">
+        <main
+          id="main-content"
+          className={cn(
+            "min-w-0 flex-1 pb-24 lg:pb-10",
+            user.profile === "SENIOR" && "text-[1.08rem]",
+          )}
+        >
           <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
             <div className="mb-4 flex items-center justify-between gap-2 md:hidden">
               <Badge

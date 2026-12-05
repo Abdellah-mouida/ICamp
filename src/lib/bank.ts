@@ -40,23 +40,41 @@ export interface BankBeneficiaryView {
   isNew: boolean;
 }
 
+export type UserProfileType = "SENIOR" | "STUDENT" | "ENTREPRENEUR";
+
+export interface RecentAlertSummary {
+  id: string;
+  source: "LINK" | "CALL" | "SMS";
+  title: string;
+  riskLevel: "SAFE" | "SUSPICIOUS" | "DANGEROUS";
+  riskScore: number;
+  createdAt: string;
+}
+
 export interface BankUserContext {
   user: {
     id: string;
     name: string;
     email: string;
     persona: string;
+    profile: UserProfileType;
+    textScale: number;
+    enrolledDeviceHash: string | null;
     locale: string;
     securityScore: number;
   };
   accounts: BankAccountView[];
   transactions: BankTransactionView[];
   beneficiaries: BankBeneficiaryView[];
+  recentAlerts: RecentAlertSummary[];
+  lastDeviceTrusted: boolean;
   stats: {
     quizCompletedCount: number;
     quizCorrectCount: number;
     reportsCount: number;
     analysesCount: number;
+    linkChecksCount: number;
+    callChecksCount: number;
   };
 }
 
@@ -118,6 +136,9 @@ export async function getBankSessionUser(): Promise<BankUserContext["user"] | nu
         name: true,
         email: true,
         persona: true,
+        profile: true,
+        textScale: true,
+        enrolledDeviceHash: true,
         locale: true,
         securityScore: true,
       },
@@ -166,27 +187,70 @@ export async function getBankUserContext(
     const accountIds = user.accounts.map((a) => a.id);
     const accountTypeMap = new Map(user.accounts.map((a) => [a.id, a.type]));
 
-    const [transactions, quizResults, reportsCount, analysesCount] =
-      await Promise.all([
-        accountIds.length > 0
-          ? prisma.transaction.findMany({
-              where: { accountId: { in: accountIds } },
-              orderBy: { createdAt: "desc" },
-              take: 30,
-            })
-          : Promise.resolve([]),
-        prisma.quizResult.findMany({
-          where: { userId },
-          select: { scenarioId: true, correct: true },
-        }),
-        prisma.scamReport.count({ where: { userId } }),
-        prisma.scamAnalysis.count({ where: { userId } }),
-      ]);
+    const [
+      transactions,
+      quizResults,
+      reportsCount,
+      analysesCount,
+      linkChecks,
+      callChecks,
+      latestIdentity,
+    ] = await Promise.all([
+      accountIds.length > 0
+        ? prisma.transaction.findMany({
+            where: { accountId: { in: accountIds } },
+            orderBy: { createdAt: "desc" },
+            take: 30,
+          })
+        : Promise.resolve([]),
+      prisma.quizResult.findMany({
+        where: { userId },
+        select: { scenarioId: true, correct: true },
+      }),
+      prisma.scamReport.count({ where: { userId } }),
+      prisma.scamAnalysis.count({ where: { userId } }),
+      prisma.linkCheck.findMany({
+        where: { OR: [{ userId }, { userId: null }] },
+        orderBy: { createdAt: "desc" },
+        take: 4,
+      }),
+      prisma.callCheck.findMany({
+        where: { OR: [{ userId }, { userId: null }] },
+        orderBy: { createdAt: "desc" },
+        take: 4,
+      }),
+      prisma.identityCheck.findFirst({
+        where: { userId },
+        orderBy: { createdAt: "desc" },
+        select: { trusted: true },
+      }),
+    ]);
 
     const correctScenarioIds = new Set(
       quizResults.filter((q) => q.correct).map((q) => q.scenarioId),
     );
     const attemptedScenarioIds = new Set(quizResults.map((q) => q.scenarioId));
+
+    const recentAlerts: RecentAlertSummary[] = [
+      ...linkChecks.map((l) => ({
+        id: l.id,
+        source: "LINK" as const,
+        title: l.normalizedDomain || l.rawInputRedacted.slice(0, 48),
+        riskLevel: l.level,
+        riskScore: l.score,
+        createdAt: l.createdAt.toISOString(),
+      })),
+      ...callChecks.map((c) => ({
+        id: c.id,
+        source: "CALL" as const,
+        title: c.scenarioId ?? c.redactedTranscript.slice(0, 48),
+        riskLevel: c.level,
+        riskScore: c.score,
+        createdAt: c.createdAt.toISOString(),
+      })),
+    ]
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .slice(0, 5);
 
     return {
       dbError: false,
@@ -196,6 +260,9 @@ export async function getBankUserContext(
           name: user.name,
           email: user.email,
           persona: user.persona,
+          profile: user.profile,
+          textScale: user.textScale,
+          enrolledDeviceHash: user.enrolledDeviceHash,
           locale: user.locale,
           securityScore: user.securityScore,
         },
@@ -222,11 +289,15 @@ export async function getBankUserContext(
           iban: b.iban,
           isNew: b.isNew,
         })),
+        recentAlerts,
+        lastDeviceTrusted: latestIdentity?.trusted ?? Boolean(user.enrolledDeviceHash),
         stats: {
           quizCompletedCount: attemptedScenarioIds.size,
           quizCorrectCount: correctScenarioIds.size,
           reportsCount,
           analysesCount,
+          linkChecksCount: linkChecks.length,
+          callChecksCount: callChecks.length,
         },
       },
     };

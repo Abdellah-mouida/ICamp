@@ -20,6 +20,7 @@ import { type ReactElement, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { ReflexPanel } from "@/components/shield/reflex-panel";
 import { RiskGauge } from "@/components/shield/risk-gauge";
+import { StepUpModal } from "@/components/shield/step-up-modal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -35,6 +36,7 @@ interface TransferWizardProps {
   accounts: BankAccountView[];
   beneficiaries: BankBeneficiaryView[];
   officialContactUrl: string;
+  enrolledDeviceHash?: string | null;
 }
 
 interface GuardApiResponse extends GuardResult {
@@ -57,6 +59,7 @@ export function TransferWizard({
   accounts,
   beneficiaries,
   officialContactUrl,
+  enrolledDeviceHash = null,
 }: TransferWizardProps): ReactElement {
   const t = useTranslations("bank.transfer");
   const locale = useLocale() as "fr" | "en" | "ar";
@@ -88,6 +91,7 @@ export function TransferWizard({
   const [guardResult, setGuardResult] = useState<GuardApiResponse | null>(null);
   const [cooldownLeft, setCooldownLeft] = useState(0);
   const [submittingDecision, setSubmittingDecision] = useState(false);
+  const [stepUpOpen, setStepUpOpen] = useState(false);
   const [outcome, setOutcome] = useState<{
     executed: boolean;
     decision: "PROCEEDED" | "CANCELLED" | "VERIFIED_FIRST";
@@ -899,7 +903,7 @@ export function TransferWizard({
                       <Button
                         type="button"
                         disabled={submittingDecision}
-                        onClick={() => void submitTransferDecision("PROCEEDED")}
+                        onClick={() => setStepUpOpen(true)}
                         className="min-h-[44px] border border-border bg-card text-text hover:bg-surface"
                       >
                         {t("actions.proceedAnyway")}
@@ -963,7 +967,7 @@ export function TransferWizard({
                         type="button"
                         variant="ghost"
                         disabled={submittingDecision || cooldownLeft > 0}
-                        onClick={() => void submitTransferDecision("PROCEEDED")}
+                        onClick={() => setStepUpOpen(true)}
                         className="min-h-[44px] text-xs text-muted hover:text-dangerous"
                       >
                         {cooldownLeft > 0
@@ -978,6 +982,22 @@ export function TransferWizard({
           </motion.div>
         </AnimatePresence>
       )}
+
+      <StepUpModal
+        open={stepUpOpen}
+        onOpenChange={setStepUpOpen}
+        suspiciousBehaviorCount={
+          Object.values(contextFlags).filter(Boolean).length
+        }
+        enrolledDeviceHash={enrolledDeviceHash}
+        onComplete={(res) => {
+          if (res.outcome === "BLOCKED") {
+            toast.error(t("errors.stepUpBlocked"));
+            return;
+          }
+          void submitTransferDecision("PROCEEDED");
+        }}
+      />
     </div>
   );
 }

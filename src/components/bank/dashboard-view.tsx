@@ -7,10 +7,13 @@ import {
   ArrowUpRight,
   BotMessageSquare,
   CreditCard,
+  Fingerprint,
   Flag,
   GraduationCap,
   HeartPulse,
   Home,
+  Link2,
+  PhoneCall,
   RefreshCw,
   Shield,
   ShieldAlert,
@@ -34,6 +37,7 @@ import {
   YAxis,
 } from "recharts";
 import { CountUp } from "@/components/motion/count-up";
+import { RiskBadge } from "@/components/shield/risk-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -140,17 +144,17 @@ export function DashboardView({ context }: DashboardViewProps): ReactElement {
 
   const quickActions = [
     {
-      href: "/transfer",
-      label: t("quickActions.transfer"),
-      desc: t("quickActions.transferDesc"),
-      icon: ArrowLeftRight,
+      href: "/link-checker",
+      label: t("quickActions.linkChecker"),
+      desc: t("quickActions.linkCheckerDesc"),
+      icon: Link2,
       tone: "bg-primary/10 text-primary",
     },
     {
-      href: "/shield",
-      label: t("quickActions.shield"),
-      desc: t("quickActions.shieldDesc"),
-      icon: Shield,
+      href: "/call-guardian",
+      label: t("quickActions.callGuardian"),
+      desc: t("quickActions.callGuardianDesc"),
+      icon: PhoneCall,
       tone: "bg-dangerous-soft text-dangerous",
     },
     {
@@ -161,10 +165,10 @@ export function DashboardView({ context }: DashboardViewProps): ReactElement {
       tone: "bg-info-soft text-info",
     },
     {
-      href: "/academy",
-      label: t("quickActions.academy"),
-      desc: t("quickActions.academyDesc"),
-      icon: GraduationCap,
+      href: "/transfer",
+      label: t("quickActions.transfer"),
+      desc: t("quickActions.transferDesc"),
+      icon: ArrowLeftRight,
       tone: "bg-safe-soft text-safe",
     },
   ] as const;
@@ -273,7 +277,7 @@ export function DashboardView({ context }: DashboardViewProps): ReactElement {
                     <div className="flex items-center gap-2">
                       <Shield className="size-5" strokeWidth={1.75} aria-hidden="true" />
                       <span className="font-heading text-sm font-bold">
-                        Wafa Shield
+                        Vigilance IA
                       </span>
                     </div>
                     <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-semibold">
@@ -386,6 +390,14 @@ export function DashboardView({ context }: DashboardViewProps): ReactElement {
                         : t("scoreLevels.needsAttention")}
                   </span>
                 </div>
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-0.5 font-medium text-text">
+                  <Fingerprint className="size-3.5 text-info" strokeWidth={1.75} aria-hidden="true" />
+                  <span>
+                    {context.lastDeviceTrusted
+                      ? t("deviceTrustedBadge")
+                      : t("deviceUnverifiedBadge")}
+                  </span>
+                </div>
                 <p className="text-muted">
                   {t("scoreBreakdown", {
                     quizzes: context.stats.quizCorrectCount,
@@ -442,6 +454,38 @@ export function DashboardView({ context }: DashboardViewProps): ReactElement {
           );
         })}
       </div>
+
+      {/* Recent Vigilance Alerts */}
+      {context.recentAlerts.length > 0 ? (
+        <Card className="rounded-3xl border-border bg-card shadow-sm">
+          <CardHeader className="pb-3">
+            <CardTitle className="font-heading text-base font-bold text-text">
+              {t("recentAlertsTitle")}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {context.recentAlerts.map((alert) => (
+              <div
+                key={alert.id}
+                className="flex items-center justify-between gap-2 rounded-2xl border border-border bg-surface p-3"
+              >
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold uppercase text-muted">
+                    {alert.source}
+                  </p>
+                  <p className="truncate text-xs font-semibold text-text">
+                    {alert.title}
+                  </p>
+                </div>
+                <RiskBadge
+                  level={alert.riskLevel}
+                  label={`${alert.riskScore}/100`}
+                />
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      ) : null}
 
       {/* Spending Chart + Recent Transactions */}
       <div className="grid gap-6 lg:grid-cols-12">

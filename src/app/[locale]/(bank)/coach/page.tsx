@@ -18,5 +18,12 @@ export default async function CoachPage({
   const user = await requireBankUser(locale);
   const lastAnalysis = await getLatestUserAnalysis(user.id, analysisId);
 
-  return <AiCoach lastAnalysis={lastAnalysis} />;
+  return (
+    <AiCoach
+      lastAnalysis={lastAnalysis}
+      initialProfile={user.profile}
+      initialSecurityScore={user.securityScore}
+      enrolledDeviceHash={user.enrolledDeviceHash}
+    />
+  );
 }

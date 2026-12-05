@@ -1,20 +1,12 @@
-import { setRequestLocale } from "next-intl/server";
-import { type ReactElement } from "react";
-import { ScamAnalyzer } from "@/components/shield/scam-analyzer";
-import { getOfficialBankContactUrl } from "@/lib/ai/prompts";
-import { requireBankUser } from "@/lib/bank";
+import { permanentRedirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
-export default async function ShieldPage({
+export default async function LegacyShieldRedirectPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}): Promise<ReactElement> {
+}): Promise<never> {
   const { locale } = await params;
-  setRequestLocale(locale);
-  await requireBankUser(locale);
-  const officialContactUrl = getOfficialBankContactUrl();
-
-  return <ScamAnalyzer officialContactUrl={officialContactUrl} />;
+  permanentRedirect(`/${locale}/link-checker`);
 }

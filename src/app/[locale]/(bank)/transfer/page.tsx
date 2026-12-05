@@ -35,6 +35,7 @@ export default async function TransferPage({
       accounts={data.accounts}
       beneficiaries={data.beneficiaries}
       officialContactUrl={officialContactUrl}
+      enrolledDeviceHash={data.user.enrolledDeviceHash}
     />
   );
 }

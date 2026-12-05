@@ -53,14 +53,6 @@ interface ReportsViewProps {
   officialContactUrl: string;
 }
 
-function mapRiskLevel(
-  level: StoredAnalysisSummary["riskLevel"],
-): "safe" | "suspicious" | "dangerous" {
-  if (level === "DANGEROUS") return "dangerous";
-  if (level === "SUSPICIOUS") return "suspicious";
-  return "safe";
-}
-
 function parseAnalysisJson(raw: unknown): AnalysisResult | null {
   if (!raw || typeof raw !== "object") return null;
   const candidate = raw as Partial<AnalysisResult>;
@@ -315,10 +307,8 @@ export function ReportsView({
                         <div className="min-w-0 space-y-1.5">
                           <div className="flex flex-wrap items-center gap-2">
                             <RiskBadge
-                              level={mapRiskLevel(item.riskLevel)}
-                              label={tDemo(
-                                `riskLevels.${mapRiskLevel(item.riskLevel)}`,
-                              )}
+                              level={item.riskLevel}
+                              label={tDemo(`riskLevels.${item.riskLevel}`)}
                             />
                             <Badge variant="outline" className="border-border bg-surface text-xs">
                               {item.channel}
@@ -405,9 +395,9 @@ export function ReportsView({
                           </Badge>
                           {rep.analysis ? (
                             <RiskBadge
-                              level={mapRiskLevel(rep.analysis.riskLevel)}
+                              level={rep.analysis.riskLevel}
                               label={tDemo(
-                                `riskLevels.${mapRiskLevel(rep.analysis.riskLevel)}`,
+                                `riskLevels.${rep.analysis.riskLevel}`,
                               )}
                             />
                           ) : null}
@@ -505,10 +495,8 @@ export function ReportsView({
               <SheetHeader>
                 <div className="flex flex-wrap items-center justify-between gap-2 pe-6">
                   <RiskBadge
-                    level={mapRiskLevel(selectedAnalysis.riskLevel)}
-                    label={tDemo(
-                      `riskLevels.${mapRiskLevel(selectedAnalysis.riskLevel)}`,
-                    )}
+                    level={selectedAnalysis.riskLevel}
+                    label={tDemo(`riskLevels.${selectedAnalysis.riskLevel}`)}
                   />
                   <Button
                     type="button"
@@ -531,10 +519,8 @@ export function ReportsView({
 
               <RiskGauge
                 score={selectedAnalysis.riskScore}
-                level={mapRiskLevel(selectedAnalysis.riskLevel)}
-                levelLabel={tDemo(
-                  `riskLevels.${mapRiskLevel(selectedAnalysis.riskLevel)}`,
-                )}
+                level={selectedAnalysis.riskLevel}
+                levelLabel={tDemo(`riskLevels.${selectedAnalysis.riskLevel}`)}
                 scoreLabel={tDemo("scoreLabel")}
               />
 
@@ -572,7 +558,7 @@ export function ReportsView({
       {selectedAnalysis ? (
         <div className="hidden print:block print:space-y-4">
           <h1 className="text-xl font-bold">
-            Wafa Shield — {selectedAnalysis.channel} ({selectedAnalysis.riskScore}/100)
+            Vigilance IA — {selectedAnalysis.channel} ({selectedAnalysis.riskScore}/100)
           </h1>
           <p className="text-xs">{formatDate(selectedAnalysis.createdAt)}</p>
           <p className="border p-3 text-sm">{selectedAnalysis.redactedInput}</p>

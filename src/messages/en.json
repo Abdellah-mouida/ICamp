@@ -323,13 +323,15 @@
       "dashboard": "Dashboard",
       "transfer": "Transfer",
       "shield": "Scam Shield",
-      "coach": "AI Coach",
+      "coach": "AI Bank Coach",
       "academy": "Academy",
       "reports": "Reports",
       "securityScore": "Security Score",
       "switchPersona": "Switch demo persona",
       "backHome": "Back to landing",
-      "logout": "Leave demo bank"
+      "logout": "Leave demo bank",
+      "linkChecker": "Mou3ayin Link & QR",
+      "callGuardian": "Call Guardian"
     },
     "login": {
       "noPasswordBadge": "Instant passwordless demo sign-in",
@@ -399,13 +401,17 @@
       "loadError": "Could not load your demo bank workspace.",
       "quickActions": {
         "transfer": "Make a transfer",
-        "transferDesc": "Protected by Transaction Guard",
+        "transferDesc": "Protected by Transaction Guard + step-up",
         "shield": "Analyze a message",
         "shieldDesc": "SMS, call, link, or screenshot",
-        "coach": "Talk to AI Coach",
-        "coachDesc": "Calm advice or scam role-play",
+        "coach": "AI Bank Coach",
+        "coachDesc": "Adaptive guidance + double check",
         "academy": "Academy training",
-        "academyDesc": "12 anti-scam scenarios"
+        "academyDesc": "12 anti-scam scenarios",
+        "linkChecker": "Mou3ayin Link & QR",
+        "linkCheckerDesc": "Inspect a link or QR before opening",
+        "callGuardian": "Call Guardian",
+        "callGuardianDesc": "Spot OTP code requests in real time"
       },
       "categories": {
         "food": "Food",
@@ -424,7 +430,10 @@
         "maintenance": "Maintenance",
         "insurance": "Insurance",
         "other": "Other"
-      }
+      },
+      "deviceTrustedBadge": "Trusted device",
+      "deviceUnverifiedBadge": "Unverified device",
+      "recentAlertsTitle": "Recent Vigilance IA alerts"
     },
     "transfer": {
       "title": "Protected transfer · Transaction Guard",
@@ -515,7 +524,8 @@
         "invalidAmount": "Please enter a valid positive amount.",
         "insufficientFunds": "Insufficient fictional balance in this account.",
         "guardFailed": "Could not run Transaction Guard.",
-        "transferFailed": "Could not complete demo transfer."
+        "transferFailed": "Could not complete demo transfer.",
+        "stepUpBlocked": "Identity verification blocked: the transfer remains protected."
       }
     }
   },
@@ -615,7 +625,51 @@
     "inputPlaceholderCoach": "Describe what someone is asking you to do...",
     "inputPlaceholderRoleplay": "Reply to the scammer or type \"end\" for feedback...",
     "stopButton": "Stop",
-    "sendButton": "Send"
+    "sendButton": "Send",
+    "personaSwitcherTitle": "Adapt Coach to customer profile",
+    "personaSwitcherDesc": "Adjusts language level, alert size, and security prompts.",
+    "seniorScaleActive": "Senior mode active: larger text (+20%) and high-clarity alerts.",
+    "personas": {
+      "SENIOR": "Senior (+20% text)",
+      "STUDENT": "Student",
+      "ENTREPRENEUR": "Entrepreneur"
+    },
+    "personaPrompts": {
+      "SENIOR": {
+        "p1": "Someone called asking for my SMS code, what should I do?",
+        "p2": "How do I tell if a bank SMS is real?",
+        "p3": "My relative texted from a new number asking for money"
+      },
+      "ENTREPRENEUR": {
+        "p1": "A supplier emailed a new IBAN urgently, how should I verify?",
+        "p2": "Urgent invoice sent on WhatsApp before end of day",
+        "p3": "How can I safeguard my business transfers?"
+      }
+    },
+    "behaviorPanel": {
+      "title": "Suspicious behavior signals",
+      "desc": "Toggle unusual conditions to see the Coach proactive warning.",
+      "verdicts": {
+        "SAFE": "Routine activity detected. No active risk signal.",
+        "SUSPICIOUS": "Unusual context detected. Step-up identity check recommended.",
+        "DANGEROUS": "High-risk combination (e.g. active call + unusual transfer). Double verification required."
+      }
+    },
+    "behaviors": {
+      "newDevice": "New unrecognized device",
+      "newBeneficiary": "New beneficiary added",
+      "unusualAmount": "Unusual transfer amount",
+      "activeCall": "Active phone call in progress",
+      "unusualHour": "Unusual time of day"
+    },
+    "stepUpCta": "Run double verification (Face ID + Fingerprint)",
+    "lastVerificationLabel": "Last verification",
+    "dailyTipTitle": "Today’s security tip",
+    "dailyTips": {
+      "SENIOR": "Always pause for 10 seconds before acting: your bank will never ask for your confidential PIN or an SMS code.",
+      "STUDENT": "Watch out for fake 20 MAD parcel fees or grant links asking for your bank card.",
+      "ENTREPRENEUR": "Whenever a supplier sends a new IBAN by email, always call their known number back before paying."
+    }
   },
   "academyPage": {
     "eyebrow": "Anti-Scam Academy",
@@ -995,5 +1049,185 @@
         }
       ]
     }
+  },
+  "linkChecker": {
+    "eyebrow": "Mou3ayin Link & QR",
+    "title": "Check a link or QR code before opening it",
+    "subtitle": "100% static inspection (URL, domain lookalikes, homoglyphs, QR payload) without ever fetching the target page.",
+    "staticOnlyNotice": "SSRF protection: we never fetch or open the submitted URL. Analysis is strictly static.",
+    "tabs": {
+      "paste": "Paste link / text",
+      "camera": "Camera QR",
+      "upload": "QR image"
+    },
+    "inputLabel": "Link, message containing a link, or QR payload",
+    "inputPlaceholder": "Paste a link (e.g. https://banqve-demo.example/login) or full SMS...",
+    "analyzeButton": "Inspect before opening",
+    "analyzing": "Running static inspection...",
+    "samplesTitle": "Fictional sample links (1-click)",
+    "qrSamplesTitle": "Locally generated fictional QR codes",
+    "cameraStart": "Start camera",
+    "cameraStop": "Stop camera",
+    "cameraUnsupported": "Camera unavailable or denied: use image upload or the sample QR codes below.",
+    "uploadLabel": "Upload an image containing a QR code (PNG, JPEG, WebP)",
+    "uploadButton": "Choose QR image",
+    "qrDecoded": "QR code decoded",
+    "qrNotFound": "No QR code found in this image.",
+    "errorEmpty": "Paste a URL or message of at least 3 characters.",
+    "errorGeneric": "Unable to analyze this link right now.",
+    "scoreLabel": "Risk score",
+    "fallbackNotice": "Local static rules used (AI unavailable). Traffic-light classification remains reliable.",
+    "normalizedUrlLabel": "Inspected URL (suspicious segments highlighted)",
+    "cluesTitle": "Detected clues",
+    "noCluesSafe": "No alert signal detected on this domain or structure.",
+    "doNotTitle": "Never do this",
+    "actions": {
+      "report": "Report",
+      "reportedToast": "Saved to your Vigilance reports.",
+      "askCoach": "Ask Coach",
+      "copySummary": "Copy summary",
+      "copiedToast": "Summary copied to clipboard."
+    },
+    "emptyTitle": "Ready to inspect a link or QR code",
+    "emptyDesc": "Pick a fictional sample or paste a link to get an instant traffic-light verdict."
+  },
+  "callGuardian": {
+    "eyebrow": "Call Guardian",
+    "title": "Spot a fake bank advisor before sharing a code",
+    "subtitle": "Live detection of OTP theft, safe-account pressure, and remote-control scams.",
+    "simulationNotice": "Web simulation: browsers cannot intercept real phone calls. In the Banque Démo mobile app, screening runs privately on-device.",
+    "tabs": {
+      "simulation": "Scripted calls (8)",
+      "custom": "Test your transcript"
+    },
+    "callerUnverified": "Unverified number",
+    "callerVerified": "Verified by bank",
+    "play": "Play",
+    "pause": "Pause",
+    "step": "Next line",
+    "reset": "Reset",
+    "speedLabel": "Speed",
+    "liveMeterLabel": "Live call risk meter",
+    "criticalOverlayTitle": "STOP — Never share your secret code",
+    "criticalOverlayDesc": "The bank will never ask you for your confidential code or SMS OTP over a phone call.",
+    "actions": {
+      "hangUp": "Hang up",
+      "hungUpToast": "Simulated call ended safely. No code shared.",
+      "report": "Report call",
+      "reportedToast": "Suspicious call reported.",
+      "contactOfficial": "Contact bank (official channel)"
+    },
+    "customLabel": "Paste a suspicious call transcript (fictional)",
+    "customPlaceholder": "E.g. \"Hello, bank fraud desk. Read me the SMS code to block the transfer.\"",
+    "customAnalyzeButton": "Analyze transcript",
+    "customAnalyzing": "Analyzing...",
+    "customError": "Paste at least 6 characters to analyze.",
+    "fallbackNotice": "Local heuristic analysis used (AI unavailable).",
+    "cluesTitle": "Signals spotted in the call"
+  },
+  "stepUp": {
+    "title": "Double identity verification",
+    "subtitle": "Step-up protection simulation: facial verification (Face ID) + SHA-256 device fingerprint.",
+    "privacyNote": "Privacy: camera preview stays 100% local (never stored or sent) and device signals are SHA-256 hashed client-side.",
+    "step1Title": "Step 1 · Facial verification (Face ID)",
+    "step1Desc": "Simulated face scan (optional local camera preview, falls back cleanly if denied).",
+    "enableCamera": "Try local camera preview",
+    "cameraDeniedFallback": "Camera unavailable or denied — simulation mode active.",
+    "runFaceScan": "Run simulated face scan",
+    "faceScanPassed": "Simulated facial check passed",
+    "step2Title": "Step 2 · Digital Device Fingerprint (SHA-256)",
+    "step2Desc": "Compares this device SHA-256 hash against the enrolled trusted device.",
+    "simulateNewDevice": "Simulate an unknown new device",
+    "deviceHashLabel": "Computed SHA-256 hash",
+    "verifyButton": "Complete double verification",
+    "verifying": "Verifying...",
+    "outcomes": {
+      "VERIFIED": "Identity verified (Face ID + trusted device)",
+      "CHALLENGE": "Extra challenge required (unrecognized device or unusual signal)",
+      "BLOCKED": "Action blocked for safety (combined risk too high)"
+    },
+    "doneButton": "Continue",
+    "closeButton": "Close"
+  },
+  "callGuardianPage": {
+    "eyebrow": "Call Guardian",
+    "title": "Spot a fake advisor before sharing a code",
+    "honestyLine": "Web simulation: browsers cannot intercept real phone calls. Inside the Banque Démo mobile app, audio screening runs privately on-device.",
+    "tabs": {
+      "scenarios": "Scripted calls (8)",
+      "custom": "Test your transcript"
+    },
+    "scenariosTitle": "Choose a call scenario",
+    "verifiedBadge": "Verified by bank",
+    "unverifiedBadge": "Unverified number",
+    "phoneTitle": "Call Guardian",
+    "play": "Play",
+    "pause": "Pause",
+    "step": "Next line",
+    "reset": "Reset",
+    "callerSpeaker": "Caller",
+    "clientSpeaker": "Client",
+    "criticalAlertTitle": "Never share your secret code",
+    "hungUpToast": "Simulated call ended safely. No code shared.",
+    "hangUpButton": "Hang up",
+    "reportButton": "Report",
+    "officialChannelButton": "Contact bank (official channel)",
+    "reportSuccess": "Report saved to your history.",
+    "reportError": "Unable to save report.",
+    "callEndedSafe": "Call ended. You kept your account protected.",
+    "customTitle": "Test your own call transcript",
+    "customLabel": "Call transcript or script (fictional data only)",
+    "customPlaceholder": "E.g. \"Hello, bank fraud desk. Read me your SMS code to block the transfer.\"",
+    "analyzing": "Analyzing...",
+    "analyzeCustomButton": "Analyze call",
+    "customTooShort": "Enter at least 10 characters.",
+    "customError": "Unable to analyze transcript.",
+    "fallbackNotice": "Local heuristic analysis used (AI unavailable).",
+    "customEmptyTitle": "Ready to inspect a call script",
+    "customEmptyDesc": "Paste a suspicious call transcript to spot OTP requests and social engineering."
+  },
+  "linkCheckerPage": {
+    "eyebrow": "Mou3ayin Link & QR",
+    "title": "Check a link or QR code before opening",
+    "subtitle": "100% static inspection (domain, lookalikes, redirects, QR payload) without opening the target page.",
+    "neverOpensBadge": "We never open the link",
+    "inputCardTitle": "Inspect a link or QR code",
+    "tabs": {
+      "paste": "Paste link / text",
+      "camera": "Camera QR",
+      "upload": "QR image"
+    },
+    "inputLabel": "URL, SMS containing a link, or QR text",
+    "typeLink": "Link / SMS",
+    "typeQr": "QR",
+    "placeholder": "Paste a link (e.g. https://banqve-demo.example/login) or full SMS...",
+    "analyzeButton": "Inspect before opening",
+    "analyzing": "Running static inspection...",
+    "tooShort": "Enter at least 3 characters.",
+    "error": "Unable to analyze this link right now.",
+    "fallbackNotice": "Local static rules used (AI unavailable).",
+    "cameraUnavailable": "Camera unavailable here: use image upload or the sample QR codes below.",
+    "cameraDenied": "Camera permission denied: use image upload or sample QR codes.",
+    "cameraHint": "Point your camera at a QR code to inspect it without opening it.",
+    "startCamera": "Start camera",
+    "stopCamera": "Stop camera",
+    "uploadTitle": "Upload a QR code image",
+    "uploadHint": "PNG, JPEG, or WebP — decoded locally in your browser",
+    "invalidImageType": "Unsupported format (PNG, JPEG, or WebP only).",
+    "qrDecodedSuccess": "QR code decoded — static inspection started.",
+    "qrNotFound": "No QR code found in this image.",
+    "sampleLinksTitle": "6 fictional sample links",
+    "sampleQrsTitle": "4 locally generated sample QR codes",
+    "emptyTitle": "Ready to inspect before opening",
+    "emptyDesc": "Pick a sample or paste a link to get the traffic-light verdict.",
+    "greenSafeNote": "No alert signal detected — AI supports vigilance without a 100% guarantee.",
+    "inspectedUrlLabel": "Inspected payload (suspicious parts highlighted)",
+    "cluesTitle": "Detected clues",
+    "reportButton": "Report",
+    "reportSuccess": "Report saved.",
+    "reportError": "Failed to save report.",
+    "askCoachButton": "Ask Coach",
+    "copyButton": "Copy summary",
+    "copiedSuccess": "Summary copied to clipboard."
   }
 }

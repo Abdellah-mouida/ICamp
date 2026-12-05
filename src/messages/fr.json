@@ -323,13 +323,15 @@
       "dashboard": "Tableau de bord",
       "transfer": "Virement",
       "shield": "Scam Shield",
-      "coach": "Coach IA",
+      "coach": "AI Coach Bancaire",
       "academy": "Académie",
       "reports": "Signalements",
       "securityScore": "Score sécurité",
       "switchPersona": "Changer de profil démo",
       "backHome": "Retour à l'accueil",
-      "logout": "Quitter la démo"
+      "logout": "Quitter la démo",
+      "linkChecker": "Mou3ayin Lien & QR",
+      "callGuardian": "Gardien de l’appel"
     },
     "login": {
       "noPasswordBadge": "Connexion instantanée sans mot de passe",
@@ -399,13 +401,17 @@
       "loadError": "Impossible de charger votre espace de démonstration.",
       "quickActions": {
         "transfer": "Effectuer un virement",
-        "transferDesc": "Protégé par Transaction Guard",
+        "transferDesc": "Protégé par Transaction Guard + step-up",
         "shield": "Analyser un message",
         "shieldDesc": "SMS, appel, lien ou capture",
-        "coach": "Parler au Coach IA",
-        "coachDesc": "Conseils calmes ou simulation",
+        "coach": "AI Coach Bancaire",
+        "coachDesc": "Conseils adaptés + double vérification",
         "academy": "Entraînement Académie",
-        "academyDesc": "12 scénarios anti-arnaque"
+        "academyDesc": "12 scénarios anti-arnaque",
+        "linkChecker": "Mou3ayin Lien & QR",
+        "linkCheckerDesc": "Inspecter un lien ou QR avant d’ouvrir",
+        "callGuardian": "Gardien de l’appel",
+        "callGuardianDesc": "Détecter les demandes de code OTP"
       },
       "categories": {
         "food": "Repas",
@@ -424,7 +430,10 @@
         "maintenance": "Entretien",
         "insurance": "Assurance",
         "other": "Autre"
-      }
+      },
+      "deviceTrustedBadge": "Appareil reconnu",
+      "deviceUnverifiedBadge": "Appareil non vérifié",
+      "recentAlertsTitle": "Alertes récentes Vigilance IA"
     },
     "transfer": {
       "title": "Virement sécurisé · Transaction Guard",
@@ -515,7 +524,8 @@
         "invalidAmount": "Saisissez un montant positif valide.",
         "insufficientFunds": "Solde fictif insuffisant sur ce compte.",
         "guardFailed": "Erreur lors du contrôle Transaction Guard.",
-        "transferFailed": "Impossible de finaliser le virement démo."
+        "transferFailed": "Impossible de finaliser le virement démo.",
+        "stepUpBlocked": "Vérification d’identité bloquée : le virement reste protégé."
       }
     }
   },
@@ -615,7 +625,51 @@
     "inputPlaceholderCoach": "Décrivez ce qu'on vous demande (ex : appel urgent, lien reçu)...",
     "inputPlaceholderRoleplay": "Répondez à l'escroc ou tapez « fin » pour recevoir votre bilan...",
     "stopButton": "Arrêter",
-    "sendButton": "Envoyer"
+    "sendButton": "Envoyer",
+    "personaSwitcherTitle": "Adapter le Coach au profil",
+    "personaSwitcherDesc": "Ajuste le niveau de langage, la taille des alertes et les conseils.",
+    "seniorScaleActive": "Mode Senior actif : texte agrandi (+20%) et alertes renforcées.",
+    "personas": {
+      "SENIOR": "Senior (texte +20%)",
+      "STUDENT": "Étudiant",
+      "ENTREPRENEUR": "Entrepreneur"
+    },
+    "personaPrompts": {
+      "SENIOR": {
+        "p1": "J’ai reçu un appel qui demande mon code SMS, que faire ?",
+        "p2": "Comment vérifier si un SMS de ma banque est vrai ?",
+        "p3": "Mon enfant me demande de l’argent sur un nouveau numéro"
+      },
+      "ENTREPRENEUR": {
+        "p1": "Un fournisseur change soudainement de RIB par e-mail, comment vérifier ?",
+        "p2": "Facture urgente reçue par WhatsApp avant fermeture",
+        "p3": "Comment protéger les virements de mon atelier ?"
+      }
+    },
+    "behaviorPanel": {
+      "title": "Comportements suspects",
+      "desc": "Simulez un contexte inhabituel pour voir l’alerte proactive du Coach.",
+      "verdicts": {
+        "SAFE": "Activité habituelle détectée. Aucun signal suspect actif.",
+        "SUSPICIOUS": "Contexte inhabituel. Vérification d’identité recommandée avant toute opération.",
+        "DANGEROUS": "Combinaison à haut risque (ex. appel actif + virement inhabituel). Double vérification requise."
+      }
+    },
+    "behaviors": {
+      "newDevice": "Nouvel appareil détecté",
+      "newBeneficiary": "Nouveau bénéficiaire ajouté",
+      "unusualAmount": "Montant inhabituel",
+      "activeCall": "Appel téléphonique en cours",
+      "unusualHour": "Opération à une heure inhabituelle"
+    },
+    "stepUpCta": "Lancer la double vérification (Face ID + Empreinte)",
+    "lastVerificationLabel": "Dernière vérification",
+    "dailyTipTitle": "Conseil sécurité du jour",
+    "dailyTips": {
+      "SENIOR": "Prenez toujours 10 secondes avant d’agir : la banque ne vous demandera jamais votre code confidentiel ni un code reçu par SMS.",
+      "STUDENT": "Méfiez-vous des faux colis à 20 MAD ou bourses d’études demandant votre carte bancaire sur un lien court.",
+      "ENTREPRENEUR": "En cas de changement de RIB d’un fournisseur, rappelez toujours son numéro habituel avant de valider le virement."
+    }
   },
   "academyPage": {
     "eyebrow": "Académie Anti-Arnaque",
@@ -995,5 +1049,185 @@
         }
       ]
     }
+  },
+  "linkChecker": {
+    "eyebrow": "Mou3ayin Lien & QR",
+    "title": "Vérifiez un lien ou un QR code avant de cliquer",
+    "subtitle": "Analyse statique complète (URL, domaine, homoglyphes, charge QR) sans jamais ouvrir la page cible.",
+    "staticOnlyNotice": "Sécurité SSRF : nous n’ouvrons ni ne chargeons jamais le lien soumis. L’inspection est 100% statique.",
+    "tabs": {
+      "paste": "Coller lien / SMS",
+      "camera": "Caméra QR",
+      "upload": "Image QR"
+    },
+    "inputLabel": "Lien, message contenant un lien ou contenu QR",
+    "inputPlaceholder": "Collez un lien (ex. https://banqve-demo.example/verif) ou un SMS complet...",
+    "analyzeButton": "Analyser avant d’ouvrir",
+    "analyzing": "Analyse statique en cours...",
+    "samplesTitle": "Exemples fictifs à tester en 1 clic",
+    "qrSamplesTitle": "QR codes fictifs générés localement",
+    "cameraStart": "Activer la caméra",
+    "cameraStop": "Arrêter la caméra",
+    "cameraUnsupported": "Caméra indisponible ou permission refusée : utilisez l’import d’image ou les QR d’exemple ci-dessous.",
+    "uploadLabel": "Importer une capture contenant un QR code (PNG, JPEG, WebP)",
+    "uploadButton": "Choisir une image QR",
+    "qrDecoded": "QR code décodé avec succès",
+    "qrNotFound": "Aucun QR code détecté dans cette image.",
+    "errorEmpty": "Collez un lien ou du texte d’au moins 3 caractères.",
+    "errorGeneric": "Impossible d’analyser ce lien pour le moment.",
+    "scoreLabel": "Score de risque",
+    "fallbackNotice": "Analyse statique locale utilisée (IA indisponible). Le feu reste fiable grâce aux règles déterministes.",
+    "normalizedUrlLabel": "Lien inspecté (segments suspects surlignés)",
+    "cluesTitle": "Indices détectés",
+    "noCluesSafe": "Aucun signal d’alerte détecté sur ce domaine ou cette structure.",
+    "doNotTitle": "À ne jamais faire",
+    "actions": {
+      "report": "Signaler",
+      "reportedToast": "Signalement enregistré dans vos rapports.",
+      "askCoach": "Demander au Coach",
+      "copySummary": "Copier le résumé",
+      "copiedToast": "Résumé copié dans le presse-papiers."
+    },
+    "emptyTitle": "Prêt à inspecter un lien ou un QR code",
+    "emptyDesc": "Choisissez un exemple fictif ou collez un lien pour obtenir le feu tricolore instantané."
+  },
+  "callGuardian": {
+    "eyebrow": "Gardien de l’appel",
+    "title": "Repérer un faux conseiller avant de donner un code",
+    "subtitle": "Détecte en direct les demandes de code OTP, les faux comptes sécurisés et les outils de prise en main.",
+    "simulationNotice": "Simulation web : un navigateur ne peut pas intercepter vos appels téléphoniques réels. Dans l’application mobile Banque Démo, ce module analyse l’audio en local sur l’appareil.",
+    "tabs": {
+      "simulation": "Scénarios simulés (8)",
+      "custom": "Tester votre transcription"
+    },
+    "callerUnverified": "Numéro non vérifié",
+    "callerVerified": "Appel vérifié par la banque",
+    "play": "Lecture",
+    "pause": "Pause",
+    "step": "Ligne suivante",
+    "reset": "Réinitialiser",
+    "speedLabel": "Vitesse",
+    "liveMeterLabel": "Niveau de risque détecté en direct",
+    "criticalOverlayTitle": "STOP — Ne communiquez jamais votre code",
+    "criticalOverlayDesc": "La banque ne vous demandera jamais votre code confidentiel ou SMS par téléphone.",
+    "actions": {
+      "hangUp": "Raccrocher",
+      "hungUpToast": "Appel simulé raccroché en sécurité. Aucun code partagé.",
+      "report": "Signaler l’appel",
+      "reportedToast": "Tentative d’appel frauduleux signalée.",
+      "contactOfficial": "Contacter la banque (canal officiel)"
+    },
+    "customLabel": "Collez une transcription d’appel suspecte (fictive)",
+    "customPlaceholder": "Ex. « Bonjour, service fraude. Dictez-moi le code reçu par SMS pour bloquer le virement. »",
+    "customAnalyzeButton": "Analyser la transcription",
+    "customAnalyzing": "Analyse en cours...",
+    "customError": "Collez au moins 6 caractères pour analyser la transcription.",
+    "fallbackNotice": "Analyse heuristique locale utilisée (IA indisponible).",
+    "cluesTitle": "Signaux repérés dans l’appel"
+  },
+  "stepUp": {
+    "title": "Double vérification d’identité",
+    "subtitle": "Simulation de protection renforcée : reconnaissance faciale (Face ID) + empreinte numérique de l’appareil.",
+    "privacyNote": "Confidentialité : l’aperçu caméra reste 100% local (aucune image envoyée ni stockée) et l’empreinte appareil est hachée en SHA-256 côté client.",
+    "step1Title": "Étape 1 · Vérification faciale (Face ID)",
+    "step1Desc": "Simulation de scan facial (caméra locale optionnelle, repli automatique si refusée).",
+    "enableCamera": "Tester l’aperçu caméra local",
+    "cameraDeniedFallback": "Caméra indisponible ou refusée — mode simulation activé.",
+    "runFaceScan": "Lancer le scan facial simulé",
+    "faceScanPassed": "Vérification faciale simulée réussie",
+    "step2Title": "Étape 2 · Empreinte numérique de l’appareil (SHA-256)",
+    "step2Desc": "Compare le hash SHA-256 des signaux de cet appareil avec l’appareil de confiance enregistré.",
+    "simulateNewDevice": "Simuler un nouvel appareil inconnu",
+    "deviceHashLabel": "Empreinte SHA-256 calculée",
+    "verifyButton": "Valider la double vérification",
+    "verifying": "Vérification en cours...",
+    "outcomes": {
+      "VERIFIED": "Identité vérifiée (Face ID + appareil reconnu)",
+      "CHALLENGE": "Défi supplémentaire requis (nouvel appareil ou signal inhabituel)",
+      "BLOCKED": "Opération bloquée par sécurité (risque cumulé trop élevé)"
+    },
+    "doneButton": "Continuer",
+    "closeButton": "Fermer"
+  },
+  "callGuardianPage": {
+    "eyebrow": "Gardien de l’appel",
+    "title": "Repérer un faux conseiller avant de donner un code",
+    "honestyLine": "Simulation web : un navigateur ne peut pas intercepter vos appels réels. Dans l’application mobile Banque Démo, l’analyse audio reste privée sur l’appareil.",
+    "tabs": {
+      "scenarios": "Scénarios simulés (8)",
+      "custom": "Tester votre transcription"
+    },
+    "scenariosTitle": "Choisir un scénario d’appel",
+    "verifiedBadge": "Appel vérifié par la banque",
+    "unverifiedBadge": "Numéro non vérifié",
+    "phoneTitle": "Gardien de l’appel",
+    "play": "Lecture",
+    "pause": "Pause",
+    "step": "Suivant",
+    "reset": "Réinitialiser",
+    "callerSpeaker": "Interlocuteur",
+    "clientSpeaker": "Client",
+    "criticalAlertTitle": "Ne communiquez jamais votre code",
+    "hungUpToast": "Appel simulé raccroché en sécurité. Aucun code partagé.",
+    "hangUpButton": "Raccrocher",
+    "reportButton": "Signaler",
+    "officialChannelButton": "Contacter la banque (canal officiel)",
+    "reportSuccess": "Signalement enregistré dans vos rapports.",
+    "reportError": "Impossible d’enregistrer le signalement.",
+    "callEndedSafe": "Appel interrompu. Vous avez protégé votre compte.",
+    "customTitle": "Tester votre propre transcription",
+    "customLabel": "Transcription ou script d’appel (données fictives uniquement)",
+    "customPlaceholder": "Ex. « Bonjour, service fraude. Dictez-moi le code reçu par SMS pour bloquer le virement. »",
+    "analyzing": "Analyse en cours...",
+    "analyzeCustomButton": "Analyser l’appel",
+    "customTooShort": "Entrez au moins 10 caractères.",
+    "customError": "Impossible d’analyser la transcription.",
+    "fallbackNotice": "Analyse heuristique locale utilisée (IA indisponible).",
+    "customEmptyTitle": "Prêt à analyser un script d’appel",
+    "customEmptyDesc": "Collez une conversation suspecte pour détecter demandes d’OTP et manipulation."
+  },
+  "linkCheckerPage": {
+    "eyebrow": "Mou3ayin Lien & QR",
+    "title": "Vérifiez un lien ou un QR code avant de cliquer",
+    "subtitle": "Inspection 100% statique (domaine, homoglyphes, redirections, charge QR) avant ouverture.",
+    "neverOpensBadge": "Nous n’ouvrons jamais le lien",
+    "inputCardTitle": "Inspecter un lien ou un QR code",
+    "tabs": {
+      "paste": "Coller lien / SMS",
+      "camera": "Caméra QR",
+      "upload": "Image QR"
+    },
+    "inputLabel": "URL, SMS contenant un lien ou texte QR",
+    "typeLink": "Lien / SMS",
+    "typeQr": "QR",
+    "placeholder": "Collez un lien (ex. https://banqve-demo.example/login) ou un SMS complet...",
+    "analyzeButton": "Analyser avant d’ouvrir",
+    "analyzing": "Inspection statique en cours...",
+    "tooShort": "Entrez au moins 3 caractères.",
+    "error": "Impossible d’analyser ce lien pour le moment.",
+    "fallbackNotice": "Analyse statique locale utilisée (IA indisponible).",
+    "cameraUnavailable": "Caméra indisponible sur ce navigateur : utilisez l’import d’image ou les QR ci-dessous.",
+    "cameraDenied": "Permission caméra refusée : utilisez l’import d’image ou les exemples QR.",
+    "cameraHint": "Pointez la caméra vers un QR code pour l’inspecter sans l’ouvrir.",
+    "startCamera": "Activer la caméra",
+    "stopCamera": "Arrêter la caméra",
+    "uploadTitle": "Importer une capture de QR code",
+    "uploadHint": "PNG, JPEG ou WebP — décodage local dans votre navigateur",
+    "invalidImageType": "Format non supporté (PNG, JPEG ou WebP uniquement).",
+    "qrDecodedSuccess": "QR code décodé — analyse statique lancée.",
+    "qrNotFound": "Aucun QR code détecté dans cette image.",
+    "sampleLinksTitle": "6 liens fictifs à tester",
+    "sampleQrsTitle": "4 QR codes fictifs générés",
+    "emptyTitle": "Prêt à inspecter avant d’ouvrir",
+    "emptyDesc": "Sélectionnez un exemple ou collez un lien pour afficher le feu tricolore.",
+    "greenSafeNote": "Aucun signal d’alerte détecté — l’IA aide à la vigilance sans garantir à 100%.",
+    "inspectedUrlLabel": "Contenu analysé (segments suspects surlignés)",
+    "cluesTitle": "Indices détectés",
+    "reportButton": "Signaler",
+    "reportSuccess": "Signalement enregistré.",
+    "reportError": "Erreur lors du signalement.",
+    "askCoachButton": "Demander au Coach",
+    "copyButton": "Copier le résumé",
+    "copiedSuccess": "Résumé copié dans le presse-papiers."
   }
 }

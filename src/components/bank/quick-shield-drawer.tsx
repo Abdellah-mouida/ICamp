@@ -4,6 +4,7 @@ import { Info, Loader2, ScanSearch, Shield, ShieldAlert } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, type ReactElement, useState } from "react";
 import { toast } from "sonner";
+import { MandatoryNotices } from "@/components/shared/mandatory-notices";
 import { ReflexPanel } from "@/components/shield/reflex-panel";
 import { RiskGauge } from "@/components/shield/risk-gauge";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
-import type { AnalysisResult } from "@/lib/ai/schemas";
+import type { AnalysisResult, UnifiedRiskLevel } from "@/lib/ai/schemas";
 
 interface QuickShieldDrawerProps {
   officialContactUrl: string;
@@ -26,6 +27,12 @@ interface QuickShieldDrawerProps {
 interface AnalyzeApiResponse extends AnalysisResult {
   source: "ai" | "heuristics";
   fallback: boolean;
+}
+
+function toUnified(level: AnalysisResult["riskLevel"]): UnifiedRiskLevel {
+  if (level === "dangerous") return "DANGEROUS";
+  if (level === "suspicious") return "SUSPICIOUS";
+  return "SAFE";
 }
 
 export function QuickShieldDrawer({
@@ -79,6 +86,8 @@ export function QuickShieldDrawer({
     }
   }
 
+  const unifiedLevel = result ? toUnified(result.riskLevel) : "SAFE";
+
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
@@ -118,14 +127,14 @@ export function QuickShieldDrawer({
               maxLength={2500}
               rows={4}
               placeholder={t("placeholder")}
-              className="resize-none border-border bg-card text-text"
+              className="resize-none rounded-2xl border-border bg-card text-text"
             />
           </div>
 
           <Button
             type="submit"
             disabled={loading}
-            className="brand-gradient min-h-[44px] w-full rounded-md font-semibold text-white"
+            className="brand-gradient min-h-[44px] w-full rounded-xl font-semibold text-white"
           >
             {loading ? (
               <Loader2
@@ -147,7 +156,7 @@ export function QuickShieldDrawer({
         {result ? (
           <div className="mt-6 space-y-4">
             {result.fallback ? (
-              <div className="flex items-start gap-2 rounded-md border border-info/30 bg-info-soft p-3 text-xs text-text">
+              <div className="flex items-start gap-2 rounded-xl border border-info/30 bg-info-soft p-3 text-xs text-text">
                 <Info
                   className="mt-0.5 size-4 shrink-0 text-info"
                   strokeWidth={1.75}
@@ -159,14 +168,14 @@ export function QuickShieldDrawer({
 
             <RiskGauge
               score={result.riskScore}
-              level={result.riskLevel}
-              levelLabel={tDemo(`riskLevels.${result.riskLevel}`)}
+              level={unifiedLevel}
+              levelLabel={tDemo(`riskLevels.${unifiedLevel}`)}
               scoreLabel={tDemo("scoreLabel")}
               subtitle={result.whatTheyWant}
             />
 
             {result.redFlags.length > 0 ? (
-              <div className="space-y-2 rounded-lg border border-border bg-card p-3.5">
+              <div className="space-y-2 rounded-2xl border border-border bg-card p-3.5">
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted">
                   {tDemo("redFlagsTitle")}
                 </p>
@@ -187,6 +196,8 @@ export function QuickShieldDrawer({
               steps={result.recommendedReflex}
               officialContactUrl={officialContactUrl}
             />
+
+            <MandatoryNotices />
           </div>
         ) : null}
       </SheetContent>
